@@ -1,0 +1,937 @@
+Added file[0]: [33m/ssd0/bz_realbox_line_200m_cluster5_1111/line_200m_cluster5/line_200m_cluster5-pci26/2024-11-11-11-16-02_line_200m_cluster5-pci26_port0.pcapng arg_copy:/ssd0/bz_realbox_line_200m_cluster5_1111/line_200m_cluster5/line_200m_cluster5-pci26/2024-11-11-11-16-02_line_200m_cluster5-pci26_port0.pcapng[0m
+	token:/ssd0/bz_realbox_line_200m_cluster5_1111/line_200m_cluster5/line_200m_cluster5-pci26/2024-11-11-11-16-02_line_200m_cluster5-pci26_port1.pcapng
+Added file[1]: [33m/ssd0/bz_realbox_line_200m_cluster5_1111/line_200m_cluster5/line_200m_cluster5-pci26/2024-11-11-11-16-02_line_200m_cluster5-pci26_port1.pcapng arg_copy:/ssd0/bz_realbox_line_200m_cluster5_1111/line_200m_cluster5/line_200m_cluster5-pci26/2024-11-11-11-16-02_line_200m_cluster5-pci26_port0.pcapng[0m
+	token:/ssd0/bz_realbox_line_200m_cluster5_1111/line_200m_cluster5/line_200m_cluster5-pci26/2024-11-11-11-16-02_line_200m_cluster5-pci26_port2.pcapng
+Added file[2]: [33m/ssd0/bz_realbox_line_200m_cluster5_1111/line_200m_cluster5/line_200m_cluster5-pci26/2024-11-11-11-16-02_line_200m_cluster5-pci26_port2.pcapng arg_copy:/ssd0/bz_realbox_line_200m_cluster5_1111/line_200m_cluster5/line_200m_cluster5-pci26/2024-11-11-11-16-02_line_200m_cluster5-pci26_port0.pcapng[0m
+	token:(null)
+Initializing port 0... done
+Port 0 modified RSS hash function based on hardware support,requested:0x3bffc configured:0x3afbc
+Port 0 MAC: 74 3a 20 fe db 2b
+Initializing port 1... done
+Port 1 modified RSS hash function based on hardware support,requested:0x3bffc configured:0x3afbc
+Port 1 MAC: 74 3a 20 fe db 2c
+Initializing port 2... done
+Port 2 modified RSS hash function based on hardware support,requested:0x3bffc configured:0x3afbc
+Port 2 MAC: 74 3a 20 fe da 81
+
+Skipping disabled port 3
+Distributor on core 3
+Rx on core 5
+Tx on core 7
+ tx id 7, dist id 3, rx id 5
+Starting thread 0 as worker, lcore_id 9
+Starting thread 1 as worker, lcore_id 11
+Starting thread 2 as worker, lcore_id 13
+TX thread:
+ - Dequeued:     0.00
+Port 0 Pktsout: 0
+Port 1 Pktsout: 0
+Port 2 Pktsout: 0
+Port 3 Pktsout: 0
+ - Transmitted: 0
+Port 0 Pktsdrop: 0
+Port 1 Pktsdrop: 0
+Port 2 Pktsdrop: 82980
+Port 3 Pktsdrop: 0
+ - Dropped:     [31m 0.00[0m
+Worker 00 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 01 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 02 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Port 0, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 1, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 2, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 3, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+TX thread:
+ - Dequeued:     0.00
+Port 0 Pktsout: 0
+Port 1 Pktsout: 0
+Port 2 Pktsout: 0
+Port 3 Pktsout: 0
+ - Transmitted: 0
+Port 0 Pktsdrop: 0
+Port 1 Pktsdrop: 0
+Port 2 Pktsdrop: 82980
+Port 3 Pktsdrop: 0
+ - Dropped:     [31m 0.00[0m
+Worker 00 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 01 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 02 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Port 0, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 1, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 2, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 3, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+TX thread:
+ - Dequeued:     0.00
+Port 0 Pktsout: 0
+Port 1 Pktsout: 0
+Port 2 Pktsout: 0
+Port 3 Pktsout: 0
+ - Transmitted: 0
+Port 0 Pktsdrop: 0
+Port 1 Pktsdrop: 0
+Port 2 Pktsdrop: 82980
+Port 3 Pktsdrop: 0
+ - Dropped:     [31m 0.00[0m
+Worker 00 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 01 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 02 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Port 0, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 1, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 2, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 3, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+TX thread:
+ - Dequeued:     0.00
+Port 0 Pktsout: 0
+Port 1 Pktsout: 0
+Port 2 Pktsout: 0
+Port 3 Pktsout: 0
+ - Transmitted: 0
+Port 0 Pktsdrop: 0
+Port 1 Pktsdrop: 0
+Port 2 Pktsdrop: 82980
+Port 3 Pktsdrop: 0
+ - Dropped:     [31m 0.00[0m
+Worker 00 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 01 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 02 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Port 0, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 1, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 2, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 3, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Core 11 doing packet TX. [33m port:1[0m  [32mfilename[1]:/ssd0/bz_realbox_line_200m_cluster5_1111/line_200m_cluster5/line_200m_cluster5-pci26/2024-11-11-11-16-02_line_200m_cluster5-pci26_port1.pcapng[0m parse_complete_count:0 cache pcapng successful!!!
+TX thread:
+ - Dequeued:     0.00
+Port 0 Pktsout: 0
+Port 1 Pktsout: 0
+Port 2 Pktsout: 0
+Port 3 Pktsout: 0
+ - Transmitted: 0
+Port 0 Pktsdrop: 0
+Port 1 Pktsdrop: 0
+Port 2 Pktsdrop: 82980
+Port 3 Pktsdrop: 0
+ - Dropped:     [31m 0.00[0m
+Worker 00 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 01 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 02 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Port 0, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 1, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 2, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 3, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+TX thread:
+ - Dequeued:     0.00
+Port 0 Pktsout: 0
+Port 1 Pktsout: 0
+Port 2 Pktsout: 0
+Port 3 Pktsout: 0
+ - Transmitted: 0
+Port 0 Pktsdrop: 0
+Port 1 Pktsdrop: 0
+Port 2 Pktsdrop: 82980
+Port 3 Pktsdrop: 0
+ - Dropped:     [31m 0.00[0m
+Worker 00 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 01 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 02 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Port 0, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 1, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 2, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 3, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+TX thread:
+ - Dequeued:     0.00
+Port 0 Pktsout: 0
+Port 1 Pktsout: 0
+Port 2 Pktsout: 0
+Port 3 Pktsout: 0
+ - Transmitted: 0
+Port 0 Pktsdrop: 0
+Port 1 Pktsdrop: 0
+Port 2 Pktsdrop: 82980
+Port 3 Pktsdrop: 0
+ - Dropped:     [31m 0.00[0m
+Worker 00 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 01 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 02 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Port 0, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 1, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 2, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 3, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Core 13 doing packet TX. [33m port:2[0m  [32mfilename[2]:/ssd0/bz_realbox_line_200m_cluster5_1111/line_200m_cluster5/line_200m_cluster5-pci26/2024-11-11-11-16-02_line_200m_cluster5-pci26_port2.pcapng[0m parse_complete_count:1 cache pcapng successful!!!
+TX thread:
+ - Dequeued:     0.00
+Port 0 Pktsout: 0
+Port 1 Pktsout: 0
+Port 2 Pktsout: 0
+Port 3 Pktsout: 0
+ - Transmitted: 0
+Port 0 Pktsdrop: 0
+Port 1 Pktsdrop: 0
+Port 2 Pktsdrop: 82980
+Port 3 Pktsdrop: 0
+ - Dropped:     [31m 0.00[0m
+Worker 00 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 01 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 02 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Port 0, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 1, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 2, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 3, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Core 9 doing packet TX. [33m port:0[0m  [32mfilename[0]:/ssd0/bz_realbox_line_200m_cluster5_1111/line_200m_cluster5/line_200m_cluster5-pci26/2024-11-11-11-16-02_line_200m_cluster5-pci26_port0.pcapng[0m parse_complete_count:2 cache pcapng successful!!!
+=======The data of Port 1 has been cached!!! worker 1 start send connect request======
+=======The data of Port 0 has been cached!!! worker 0 start send connect request======
+=======The data of Port 2 has been cached!!! worker 2 start send connect request======
+TX thread:
+ - Dequeued:     0.00
+Port 0 Pktsout: 32767
+Port 1 Pktsout: 90296
+Port 2 Pktsout: 98596
+Port 3 Pktsout: 0
+ - Transmitted: 222030
+Port 0 Pktsdrop: 0
+Port 1 Pktsdrop: 0
+Port 2 Pktsdrop: 82980
+Port 3 Pktsdrop: 0
+ - Dropped:     [31m 0.00[0m
+Worker 00 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 01 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 02 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Port 0, eth_stats.ipackets 0, eth_stats.opackets 32767, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 1, eth_stats.ipackets 0, eth_stats.opackets 91032, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 2, eth_stats.ipackets 0, eth_stats.opackets 98596, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 3, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+TX thread:
+ - Dequeued:     0.00
+Port 0 Pktsout: 229959
+Port 1 Pktsout: 229960
+Port 2 Pktsout: 295788
+Port 3 Pktsout: 0
+ - Transmitted: 755707
+Port 0 Pktsdrop: 0
+Port 1 Pktsdrop: 0
+Port 2 Pktsdrop: 82980
+Port 3 Pktsdrop: 0
+ - Dropped:     [31m 0.00[0m
+Worker 00 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 01 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 02 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Port 0, eth_stats.ipackets 0, eth_stats.opackets 229959, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 1, eth_stats.ipackets 0, eth_stats.opackets 229960, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 2, eth_stats.ipackets 0, eth_stats.opackets 295788, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 3, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+TX thread:
+ - Dequeued:     0.00
+Port 0 Pktsout: 427151
+Port 1 Pktsout: 328556
+Port 2 Pktsout: 492980
+Port 3 Pktsout: 0
+ - Transmitted: 1248687
+Port 0 Pktsdrop: 0
+Port 1 Pktsdrop: 0
+Port 2 Pktsdrop: 82980
+Port 3 Pktsdrop: 0
+ - Dropped:     [31m 0.00[0m
+Worker 00 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 01 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 02 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Port 0, eth_stats.ipackets 0, eth_stats.opackets 427151, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 1, eth_stats.ipackets 0, eth_stats.opackets 328556, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 2, eth_stats.ipackets 0, eth_stats.opackets 492980, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 3, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+TX thread:
+ - Dequeued:     0.00
+Port 0 Pktsout: 722288
+Port 1 Pktsout: 427152
+Port 2 Pktsout: 690172
+Port 3 Pktsout: 0
+ - Transmitted: 1839612
+Port 0 Pktsdrop: 0
+Port 1 Pktsdrop: 0
+Port 2 Pktsdrop: 82980
+Port 3 Pktsdrop: 0
+ - Dropped:     [31m 0.00[0m
+Worker 00 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 01 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 02 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Port 0, eth_stats.ipackets 0, eth_stats.opackets 722288, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 1, eth_stats.ipackets 0, eth_stats.opackets 427152, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 2, eth_stats.ipackets 0, eth_stats.opackets 690172, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 3, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+TX thread:
+ - Dequeued:     0.00
+Port 0 Pktsout: 962064
+Port 1 Pktsout: 525748
+Port 2 Pktsout: 887364
+Port 3 Pktsout: 0
+ - Transmitted: 2375822
+Port 0 Pktsdrop: 0
+Port 1 Pktsdrop: 0
+Port 2 Pktsdrop: 82980
+Port 3 Pktsdrop: 0
+ - Dropped:     [31m 0.00[0m
+Worker 00 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 01 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 02 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Port 0, eth_stats.ipackets 0, eth_stats.opackets 962725, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 1, eth_stats.ipackets 0, eth_stats.opackets 525748, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 2, eth_stats.ipackets 0, eth_stats.opackets 887364, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 3, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+TX thread:
+ - Dequeued:     0.00
+Port 0 Pktsout: 1215919
+Port 1 Pktsout: 525748
+Port 2 Pktsout: 1183152
+Port 3 Pktsout: 0
+ - Transmitted: 2924819
+Port 0 Pktsdrop: 0
+Port 1 Pktsdrop: 0
+Port 2 Pktsdrop: 82980
+Port 3 Pktsdrop: 0
+ - Dropped:     [31m 0.00[0m
+Worker 00 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 01 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 02 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Port 0, eth_stats.ipackets 0, eth_stats.opackets 1215919, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 1, eth_stats.ipackets 0, eth_stats.opackets 525748, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 2, eth_stats.ipackets 0, eth_stats.opackets 1183152, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 3, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+TX thread:
+ - Dequeued:     0.00
+Port 0 Pktsout: 1413111
+Port 1 Pktsout: 678569
+Port 2 Pktsout: 1380344
+Port 3 Pktsout: 0
+ - Transmitted: 3472645
+Port 0 Pktsdrop: 0
+Port 1 Pktsdrop: 0
+Port 2 Pktsdrop: 82980
+Port 3 Pktsdrop: 0
+ - Dropped:     [31m 0.00[0m
+Worker 00 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 01 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 02 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Port 0, eth_stats.ipackets 0, eth_stats.opackets 1413111, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 1, eth_stats.ipackets 0, eth_stats.opackets 679842, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 2, eth_stats.ipackets 0, eth_stats.opackets 1380344, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 3, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+TX thread:
+ - Dequeued:     0.00
+Port 0 Pktsout: 1631414
+Port 1 Pktsout: 821536
+Port 2 Pktsout: 1577536
+Port 3 Pktsout: 0
+ - Transmitted: 4031208
+Port 0 Pktsdrop: 0
+Port 1 Pktsdrop: 0
+Port 2 Pktsdrop: 82980
+Port 3 Pktsdrop: 0
+ - Dropped:     [31m 0.00[0m
+Worker 00 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 01 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 02 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Port 0, eth_stats.ipackets 0, eth_stats.opackets 1632148, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 1, eth_stats.ipackets 0, eth_stats.opackets 821536, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 2, eth_stats.ipackets 0, eth_stats.opackets 1577536, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 3, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+TX thread:
+ - Dequeued:     0.00
+Port 0 Pktsout: 1905437
+Port 1 Pktsout: 920132
+Port 2 Pktsout: 1774728
+Port 3 Pktsout: 0
+ - Transmitted: 4600297
+Port 0 Pktsdrop: 0
+Port 1 Pktsdrop: 0
+Port 2 Pktsdrop: 82980
+Port 3 Pktsdrop: 0
+ - Dropped:     [31m 0.00[0m
+Worker 00 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 01 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 02 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Port 0, eth_stats.ipackets 0, eth_stats.opackets 1905437, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 1, eth_stats.ipackets 0, eth_stats.opackets 920132, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 2, eth_stats.ipackets 0, eth_stats.opackets 1774728, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 3, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+TX thread:
+ - Dequeued:     0.00
+Port 0 Pktsout: 2201879
+Port 1 Pktsout: 1018728
+Port 2 Pktsout: 1971920
+Port 3 Pktsout: 0
+ - Transmitted: 5192527
+Port 0 Pktsdrop: 0
+Port 1 Pktsdrop: 0
+Port 2 Pktsdrop: 82980
+Port 3 Pktsdrop: 0
+ - Dropped:     [31m 0.00[0m
+Worker 00 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 01 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 02 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Port 0, eth_stats.ipackets 0, eth_stats.opackets 2201879, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 1, eth_stats.ipackets 0, eth_stats.opackets 1018728, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 2, eth_stats.ipackets 0, eth_stats.opackets 1971920, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 3, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+TX thread:
+ - Dequeued:     0.00
+Port 0 Pktsout: 2399071
+Port 1 Pktsout: 1117324
+Port 2 Pktsout: 2196491
+Port 3 Pktsout: 0
+ - Transmitted: 5713463
+Port 0 Pktsdrop: 0
+Port 1 Pktsdrop: 0
+Port 2 Pktsdrop: 82980
+Port 3 Pktsdrop: 0
+ - Dropped:     [31m 0.00[0m
+Worker 00 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 01 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 02 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Port 0, eth_stats.ipackets 0, eth_stats.opackets 2399071, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 1, eth_stats.ipackets 0, eth_stats.opackets 1117324, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 2, eth_stats.ipackets 0, eth_stats.opackets 2198181, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 3, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+TX thread:
+ - Dequeued:     0.00
+Port 0 Pktsout: 2596263
+Port 1 Pktsout: 1215920
+Port 2 Pktsout: 2464900
+Port 3 Pktsout: 0
+ - Transmitted: 6277083
+Port 0 Pktsdrop: 0
+Port 1 Pktsdrop: 0
+Port 2 Pktsdrop: 82980
+Port 3 Pktsdrop: 0
+ - Dropped:     [31m 0.00[0m
+Worker 00 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 01 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 02 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Port 0, eth_stats.ipackets 0, eth_stats.opackets 2596263, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 1, eth_stats.ipackets 0, eth_stats.opackets 1215920, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 2, eth_stats.ipackets 0, eth_stats.opackets 2464900, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 3, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+TX thread:
+ - Dequeued:     0.00
+Port 0 Pktsout: 2891395
+Port 1 Pktsout: 1314516
+Port 2 Pktsout: 2662092
+Port 3 Pktsout: 0
+ - Transmitted: 6868003
+Port 0 Pktsdrop: 0
+Port 1 Pktsdrop: 0
+Port 2 Pktsdrop: 82980
+Port 3 Pktsdrop: 0
+ - Dropped:     [31m 0.00[0m
+Worker 00 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 01 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 02 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Port 0, eth_stats.ipackets 0, eth_stats.opackets 2891395, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 1, eth_stats.ipackets 0, eth_stats.opackets 1314516, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 2, eth_stats.ipackets 0, eth_stats.opackets 2662092, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 3, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+TX thread:
+ - Dequeued:     0.00
+Port 0 Pktsout: 3187839
+Port 1 Pktsout: 1413112
+Port 2 Pktsout: 2859284
+Port 3 Pktsout: 0
+ - Transmitted: 7460235
+Port 0 Pktsdrop: 0
+Port 1 Pktsdrop: 0
+Port 2 Pktsdrop: 82980
+Port 3 Pktsdrop: 0
+ - Dropped:     [31m 0.00[0m
+Worker 00 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 01 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 02 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Port 0, eth_stats.ipackets 0, eth_stats.opackets 3187839, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 1, eth_stats.ipackets 0, eth_stats.opackets 1413112, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 2, eth_stats.ipackets 0, eth_stats.opackets 2859284, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 3, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+TX thread:
+ - Dequeued:     0.00
+Port 0 Pktsout: 3385031
+Port 1 Pktsout: 1511708
+Port 2 Pktsout: 3056476
+Port 3 Pktsout: 0
+ - Transmitted: 7953215
+Port 0 Pktsdrop: 0
+Port 1 Pktsdrop: 0
+Port 2 Pktsdrop: 82980
+Port 3 Pktsdrop: 0
+ - Dropped:     [31m 0.00[0m
+Worker 00 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 01 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 02 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Port 0, eth_stats.ipackets 0, eth_stats.opackets 3385031, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 1, eth_stats.ipackets 0, eth_stats.opackets 1511708, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 2, eth_stats.ipackets 0, eth_stats.opackets 3056476, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 3, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+TX thread:
+ - Dequeued:     0.00
+Port 0 Pktsout: 3582223
+Port 1 Pktsout: 1610304
+Port 2 Pktsout: 3352264
+Port 3 Pktsout: 0
+ - Transmitted: 8544791
+Port 0 Pktsdrop: 0
+Port 1 Pktsdrop: 0
+Port 2 Pktsdrop: 82980
+Port 3 Pktsdrop: 0
+ - Dropped:     [31m 0.00[0m
+Worker 00 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 01 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 02 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Port 0, eth_stats.ipackets 0, eth_stats.opackets 3582223, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 1, eth_stats.ipackets 0, eth_stats.opackets 1610304, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 2, eth_stats.ipackets 0, eth_stats.opackets 3352264, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 3, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+TX thread:
+ - Dequeued:     0.00
+Port 0 Pktsout: 3877357
+Port 1 Pktsout: 1708900
+Port 2 Pktsout: 3549456
+Port 3 Pktsout: 0
+ - Transmitted: 9135713
+Port 0 Pktsdrop: 0
+Port 1 Pktsdrop: 0
+Port 2 Pktsdrop: 82980
+Port 3 Pktsdrop: 0
+ - Dropped:     [31m 0.00[0m
+Worker 00 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 01 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 02 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Port 0, eth_stats.ipackets 0, eth_stats.opackets 3877357, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 1, eth_stats.ipackets 0, eth_stats.opackets 1708900, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 2, eth_stats.ipackets 0, eth_stats.opackets 3549456, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 3, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+TX thread:
+ - Dequeued:     0.00
+Port 0 Pktsout: 4173799
+Port 1 Pktsout: 1807496
+Port 2 Pktsout: 3746648
+Port 3 Pktsout: 0
+ - Transmitted: 9727943
+Port 0 Pktsdrop: 0
+Port 1 Pktsdrop: 0
+Port 2 Pktsdrop: 82980
+Port 3 Pktsdrop: 0
+ - Dropped:     [31m 0.00[0m
+Worker 00 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 01 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 02 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Port 0, eth_stats.ipackets 0, eth_stats.opackets 4173799, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 1, eth_stats.ipackets 0, eth_stats.opackets 1807496, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 2, eth_stats.ipackets 0, eth_stats.opackets 3746648, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 3, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+TX thread:
+ - Dequeued:     0.00
+Port 0 Pktsout: 4370991
+Port 1 Pktsout: 1906092
+Port 2 Pktsout: 3943840
+Port 3 Pktsout: 0
+ - Transmitted: 10220923
+Port 0 Pktsdrop: 0
+Port 1 Pktsdrop: 0
+Port 2 Pktsdrop: 82980
+Port 3 Pktsdrop: 0
+ - Dropped:     [31m 0.00[0m
+Worker 00 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 01 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 02 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Port 0, eth_stats.ipackets 0, eth_stats.opackets 4370991, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 1, eth_stats.ipackets 0, eth_stats.opackets 1906092, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 2, eth_stats.ipackets 0, eth_stats.opackets 3943840, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 3, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+TX thread:
+ - Dequeued:     0.00
+Port 0 Pktsout: 4568183
+Port 1 Pktsout: 2004688
+Port 2 Pktsout: 4239628
+Port 3 Pktsout: 0
+ - Transmitted: 10812499
+Port 0 Pktsdrop: 0
+Port 1 Pktsdrop: 0
+Port 2 Pktsdrop: 82980
+Port 3 Pktsdrop: 0
+ - Dropped:     [31m 0.00[0m
+Worker 00 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 01 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 02 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Port 0, eth_stats.ipackets 0, eth_stats.opackets 4568183, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 1, eth_stats.ipackets 0, eth_stats.opackets 2004688, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 2, eth_stats.ipackets 0, eth_stats.opackets 4239628, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 3, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+TX thread:
+ - Dequeued:     0.00
+Port 0 Pktsout: 4765375
+Port 1 Pktsout: 2103284
+Port 2 Pktsout: 4441490
+Port 3 Pktsout: 0
+ - Transmitted: 11310690
+Port 0 Pktsdrop: 0
+Port 1 Pktsdrop: 0
+Port 2 Pktsdrop: 82980
+Port 3 Pktsdrop: 0
+ - Dropped:     [31m 0.00[0m
+Worker 00 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 01 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 02 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Port 0, eth_stats.ipackets 0, eth_stats.opackets 4765375, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 1, eth_stats.ipackets 0, eth_stats.opackets 2103284, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 2, eth_stats.ipackets 0, eth_stats.opackets 4442923, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 3, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+TX thread:
+ - Dequeued:     0.00
+Port 0 Pktsout: 4962567
+Port 1 Pktsout: 2201880
+Port 2 Pktsout: 4732608
+Port 3 Pktsout: 0
+ - Transmitted: 11897055
+Port 0 Pktsdrop: 0
+Port 1 Pktsdrop: 0
+Port 2 Pktsdrop: 82980
+Port 3 Pktsdrop: 0
+ - Dropped:     [31m 0.00[0m
+Worker 00 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 01 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 02 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Port 0, eth_stats.ipackets 0, eth_stats.opackets 4962567, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 1, eth_stats.ipackets 0, eth_stats.opackets 2201880, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 2, eth_stats.ipackets 0, eth_stats.opackets 4732608, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 3, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+TX thread:
+ - Dequeued:     0.00
+Port 0 Pktsout: 5356951
+Port 1 Pktsout: 2300476
+Port 2 Pktsout: 4831204
+Port 3 Pktsout: 0
+ - Transmitted: 12488631
+Port 0 Pktsdrop: 0
+Port 1 Pktsdrop: 0
+Port 2 Pktsdrop: 82980
+Port 3 Pktsdrop: 0
+ - Dropped:     [31m 0.00[0m
+Worker 00 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 01 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 02 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Port 0, eth_stats.ipackets 0, eth_stats.opackets 5356951, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 1, eth_stats.ipackets 0, eth_stats.opackets 2300476, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 2, eth_stats.ipackets 0, eth_stats.opackets 4831204, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 3, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+TX thread:
+ - Dequeued:     0.00
+Port 0 Pktsout: 5554143
+Port 1 Pktsout: 2399072
+Port 2 Pktsout: 5126992
+Port 3 Pktsout: 0
+ - Transmitted: 13080207
+Port 0 Pktsdrop: 0
+Port 1 Pktsdrop: 0
+Port 2 Pktsdrop: 82980
+Port 3 Pktsdrop: 0
+ - Dropped:     [31m 0.00[0m
+Worker 00 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 01 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 02 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Port 0, eth_stats.ipackets 0, eth_stats.opackets 5554143, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 1, eth_stats.ipackets 0, eth_stats.opackets 2399072, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 2, eth_stats.ipackets 0, eth_stats.opackets 5126992, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 3, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+TX thread:
+ - Dequeued:     0.00
+Port 0 Pktsout: 5751335
+Port 1 Pktsout: 2497668
+Port 2 Pktsout: 5324184
+Port 3 Pktsout: 0
+ - Transmitted: 13573187
+Port 0 Pktsdrop: 0
+Port 1 Pktsdrop: 0
+Port 2 Pktsdrop: 82980
+Port 3 Pktsdrop: 0
+ - Dropped:     [31m 0.00[0m
+Worker 00 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 01 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 02 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Port 0, eth_stats.ipackets 0, eth_stats.opackets 5751335, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 1, eth_stats.ipackets 0, eth_stats.opackets 2497668, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 2, eth_stats.ipackets 0, eth_stats.opackets 5324184, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 3, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+TX thread:
+ - Dequeued:     0.00
+Port 0 Pktsout: 5948527
+Port 1 Pktsout: 2596264
+Port 2 Pktsout: 5619972
+Port 3 Pktsout: 0
+ - Transmitted: 14164763
+Port 0 Pktsdrop: 0
+Port 1 Pktsdrop: 0
+Port 2 Pktsdrop: 82980
+Port 3 Pktsdrop: 0
+ - Dropped:     [31m 0.00[0m
+Worker 00 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 01 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 02 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Port 0, eth_stats.ipackets 0, eth_stats.opackets 5948527, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 1, eth_stats.ipackets 0, eth_stats.opackets 2596264, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 2, eth_stats.ipackets 0, eth_stats.opackets 5619972, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 3, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+TX thread:
+ - Dequeued:     0.00
+Port 0 Pktsout: 6145719
+Port 1 Pktsout: 2694860
+Port 2 Pktsout: 5817164
+Port 3 Pktsout: 0
+ - Transmitted: 14657743
+Port 0 Pktsdrop: 0
+Port 1 Pktsdrop: 0
+Port 2 Pktsdrop: 82980
+Port 3 Pktsdrop: 0
+ - Dropped:     [31m 0.00[0m
+Worker 00 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 01 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 02 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Port 0, eth_stats.ipackets 0, eth_stats.opackets 6145719, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 1, eth_stats.ipackets 0, eth_stats.opackets 2694860, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 2, eth_stats.ipackets 0, eth_stats.opackets 5817164, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 3, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+TX thread:
+ - Dequeued:     0.00
+Port 0 Pktsout: 6342911
+Port 1 Pktsout: 2793456
+Port 2 Pktsout: 6014356
+Port 3 Pktsout: 0
+ - Transmitted: 15150723
+Port 0 Pktsdrop: 0
+Port 1 Pktsdrop: 0
+Port 2 Pktsdrop: 82980
+Port 3 Pktsdrop: 0
+ - Dropped:     [31m 0.00[0m
+Worker 00 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 01 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 02 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Port 0, eth_stats.ipackets 0, eth_stats.opackets 6342911, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 1, eth_stats.ipackets 0, eth_stats.opackets 2793456, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 2, eth_stats.ipackets 0, eth_stats.opackets 6014356, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 3, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+TX thread:
+ - Dequeued:     0.00
+Port 0 Pktsout: 6737295
+Port 1 Pktsout: 2892052
+Port 2 Pktsout: 6112952
+Port 3 Pktsout: 0
+ - Transmitted: 15742299
+Port 0 Pktsdrop: 0
+Port 1 Pktsdrop: 0
+Port 2 Pktsdrop: 82980
+Port 3 Pktsdrop: 0
+ - Dropped:     [31m 0.00[0m
+Worker 00 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 01 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 02 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Port 0, eth_stats.ipackets 0, eth_stats.opackets 6737295, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 1, eth_stats.ipackets 0, eth_stats.opackets 2892052, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 2, eth_stats.ipackets 0, eth_stats.opackets 6112952, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 3, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+TX thread:
+ - Dequeued:     0.00
+Port 0 Pktsout: 6934487
+Port 1 Pktsout: 2990648
+Port 2 Pktsout: 6361156
+Port 3 Pktsout: 0
+ - Transmitted: 16286674
+Port 0 Pktsdrop: 0
+Port 1 Pktsdrop: 0
+Port 2 Pktsdrop: 82980
+Port 3 Pktsdrop: 0
+ - Dropped:     [31m 0.00[0m
+Worker 00 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 01 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 02 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Port 0, eth_stats.ipackets 0, eth_stats.opackets 6934487, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 1, eth_stats.ipackets 0, eth_stats.opackets 2990648, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 2, eth_stats.ipackets 0, eth_stats.opackets 6362224, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 3, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+TX thread:
+ - Dequeued:     0.00
+Port 0 Pktsout: 7131679
+Port 1 Pktsout: 3089244
+Port 2 Pktsout: 6605932
+Port 3 Pktsout: 0
+ - Transmitted: 16826855
+Port 0 Pktsdrop: 0
+Port 1 Pktsdrop: 0
+Port 2 Pktsdrop: 82980
+Port 3 Pktsdrop: 0
+ - Dropped:     [31m 0.00[0m
+Worker 00 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 01 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 02 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Port 0, eth_stats.ipackets 0, eth_stats.opackets 7131679, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 1, eth_stats.ipackets 0, eth_stats.opackets 3089244, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 2, eth_stats.ipackets 0, eth_stats.opackets 6605932, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 3, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+TX thread:
+ - Dequeued:     0.00
+Port 0 Pktsout: 7328871
+Port 1 Pktsout: 3187840
+Port 2 Pktsout: 6803124
+Port 3 Pktsout: 0
+ - Transmitted: 17319835
+Port 0 Pktsdrop: 0
+Port 1 Pktsdrop: 0
+Port 2 Pktsdrop: 82980
+Port 3 Pktsdrop: 0
+ - Dropped:     [31m 0.00[0m
+Worker 00 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 01 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 02 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Port 0, eth_stats.ipackets 0, eth_stats.opackets 7328871, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 1, eth_stats.ipackets 0, eth_stats.opackets 3187840, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 2, eth_stats.ipackets 0, eth_stats.opackets 6803124, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 3, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+TX thread:
+ - Dequeued:     0.00
+Port 0 Pktsout: 7526063
+Port 1 Pktsout: 3286436
+Port 2 Pktsout: 7037915
+Port 3 Pktsout: 0
+ - Transmitted: 17850819
+Port 0 Pktsdrop: 0
+Port 1 Pktsdrop: 0
+Port 2 Pktsdrop: 82980
+Port 3 Pktsdrop: 0
+ - Dropped:     [31m 0.00[0m
+Worker 00 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 01 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 02 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Port 0, eth_stats.ipackets 0, eth_stats.opackets 7526063, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 1, eth_stats.ipackets 0, eth_stats.opackets 3286436, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 2, eth_stats.ipackets 0, eth_stats.opackets 7038992, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 3, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+TX thread:
+ - Dequeued:     0.00
+Port 0 Pktsout: 7723255
+Port 1 Pktsout: 3385032
+Port 2 Pktsout: 7296104
+Port 3 Pktsout: 0
+ - Transmitted: 18404391
+Port 0 Pktsdrop: 0
+Port 1 Pktsdrop: 0
+Port 2 Pktsdrop: 82980
+Port 3 Pktsdrop: 0
+ - Dropped:     [31m 0.00[0m
+Worker 00 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 01 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 02 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Port 0, eth_stats.ipackets 0, eth_stats.opackets 7723255, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 1, eth_stats.ipackets 0, eth_stats.opackets 3385032, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 2, eth_stats.ipackets 0, eth_stats.opackets 7296104, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 3, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+TX thread:
+ - Dequeued:     0.00
+Port 0 Pktsout: 8117639
+Port 1 Pktsout: 3483628
+Port 2 Pktsout: 7394700
+Port 3 Pktsout: 0
+ - Transmitted: 18995967
+Port 0 Pktsdrop: 0
+Port 1 Pktsdrop: 0
+Port 2 Pktsdrop: 82980
+Port 3 Pktsdrop: 0
+ - Dropped:     [31m 0.00[0m
+Worker 00 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 01 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 02 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Port 0, eth_stats.ipackets 0, eth_stats.opackets 8117639, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 1, eth_stats.ipackets 0, eth_stats.opackets 3483628, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 2, eth_stats.ipackets 0, eth_stats.opackets 7394700, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 3, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+TX thread:
+ - Dequeued:     0.00
+Port 0 Pktsout: 8314831
+Port 1 Pktsout: 3582224
+Port 2 Pktsout: 7690488
+Port 3 Pktsout: 0
+ - Transmitted: 19587543
+Port 0 Pktsdrop: 0
+Port 1 Pktsdrop: 0
+Port 2 Pktsdrop: 82980
+Port 3 Pktsdrop: 0
+ - Dropped:     [31m 0.00[0m
+Worker 00 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 01 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 02 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Port 0, eth_stats.ipackets 0, eth_stats.opackets 8314831, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 1, eth_stats.ipackets 0, eth_stats.opackets 3582224, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 2, eth_stats.ipackets 0, eth_stats.opackets 7690488, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 3, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+TX thread:
+ - Dequeued:     0.00
+Port 0 Pktsout: 8512023
+Port 1 Pktsout: 3680820
+Port 2 Pktsout: 7887680
+Port 3 Pktsout: 0
+ - Transmitted: 20080523
+Port 0 Pktsdrop: 0
+Port 1 Pktsdrop: 0
+Port 2 Pktsdrop: 82980
+Port 3 Pktsdrop: 0
+ - Dropped:     [31m 0.00[0m
+Worker 00 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 01 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 02 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Port 0, eth_stats.ipackets 0, eth_stats.opackets 8512023, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 1, eth_stats.ipackets 0, eth_stats.opackets 3680820, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 2, eth_stats.ipackets 0, eth_stats.opackets 7887680, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 3, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+TX thread:
+ - Dequeued:     0.00
+Port 0 Pktsout: 8709215
+Port 1 Pktsout: 3779416
+Port 2 Pktsout: 8183468
+Port 3 Pktsout: 0
+ - Transmitted: 20672099
+Port 0 Pktsdrop: 0
+Port 1 Pktsdrop: 0
+Port 2 Pktsdrop: 82980
+Port 3 Pktsdrop: 0
+ - Dropped:     [31m 0.00[0m
+Worker 00 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 01 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 02 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Port 0, eth_stats.ipackets 0, eth_stats.opackets 8709215, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 1, eth_stats.ipackets 0, eth_stats.opackets 3779416, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 2, eth_stats.ipackets 0, eth_stats.opackets 8183468, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 3, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+TX thread:
+ - Dequeued:     0.00
+Port 0 Pktsout: 8906407
+Port 1 Pktsout: 3878012
+Port 2 Pktsout: 8380660
+Port 3 Pktsout: 0
+ - Transmitted: 21165079
+Port 0 Pktsdrop: 0
+Port 1 Pktsdrop: 0
+Port 2 Pktsdrop: 82980
+Port 3 Pktsdrop: 0
+ - Dropped:     [31m 0.00[0m
+Worker 00 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 01 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 02 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Port 0, eth_stats.ipackets 0, eth_stats.opackets 8906407, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 1, eth_stats.ipackets 0, eth_stats.opackets 3878012, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 2, eth_stats.ipackets 0, eth_stats.opackets 8380660, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+Port 3, eth_stats.ipackets 0, eth_stats.opackets 0, eth_stats.imissed 0, eth_stats.ierrors 0, eth_stats.oerrors 0, eth_stats.rx_nombuf 0
+TX thread:
+ - Dequeued:     0.00
+Port 0 Pktsout: 9103599
+Port 1 Pktsout: 3976608
+Port 2 Pktsout: 8479256
+Port 3 Pktsout: 0
+ - Transmitted: 21559463
+Port 0 Pktsdrop: 0
+Port 1 Pktsdrop: 0
+Port 2 Pktsdrop: 82980
+Port 3 Pktsdrop: 0
+ - Dropped:     [31m 0.00[0m
+Worker 00 Pkts:  0.00. Bursts(1-8): 0 0 0 0 0 0 0 0 
+Worker 0

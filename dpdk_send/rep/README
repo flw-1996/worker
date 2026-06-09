@@ -1,0 +1,104 @@
+#run
+$make
+$sudo ./start.sh [input_pcapng_file1] [input_pcapng_file2] [input_pcapng_file3]
+
+such:
+$sudo ./start.sh /ssd0/bz_realbox_line_200m_cluster5_1111/line_200m_cluster5/line_200m_cluster5-pci26/2024-11-11-11-16-02_line_200m_cluster5-pci26_port0.pcapng 
+                /ssd0/bz_realbox_line_200m_cluster5_1111/line_200m_cluster5/line_200m_cluster5-pci26/2024-11-11-11-16-02_line_200m_cluster5-pci26_port1.pcapng 
+                /ssd0/bz_realbox_line_200m_cluster5_1111/line_200m_cluster5/line_200m_cluster5-pci26/2024-11-11-11-16-02_line_200m_cluster5-pci26_port2.pcapng
+
+$sudo ./stop.sh
+
+
+# cache pcapng successful!!! 
+
+# WARNING, port 2 is on remote NUMA node to TX thread. 
+
+#         Performance will not be optimal. 
+
+  
+#150G pcapng
+# cache pcapng successful!!!
+# WARNING, port 2 is on remote NUMA node to TX thread.
+#         Performance will not be optimal.
+
+# Core 3 doing packet TX.
+# Snapshot 0x7fe0600028d0 | Time: 0.038731 s | Packets: 32768 port:0
+# Snapshot 0x7fe0637169a0 | Time: 2.070377 s | Packets: 97949 port:1
+# Snapshot 0x7fe05fffffd0 | Time: 2.015731 s | Packets: 99243 port:2
+# Snapshot 0x7fe053ffffd0 | Time: 2.066215 s | Packets: 97949 port:0
+# Snapshot 0x7fe043ffffd0 | Time: 2.031666 s | Packets: 99243 port:1
+# Snapshot 0x7fe047ffffd0 | Time: 2.002188 s | Packets: 97946 port:2
+# Snapshot 0x7fe02a8a7e10 | Time: 2.044708 s | Packets: 99246 port:0
+# Snapshot 0x7fe024d75b10 | Time: 2.054607 s | Packets: 97949 port:1
+# Snapshot 0x7fe01f01e6d0 | Time: 2.056556 s | Packets: 99243 port:2
+# Snapshot 0x7fe0094eb250 | Time: 2.047407 s | Packets: 98596 port:0
+# Snapshot 0x7fe0038a5c00 | Time: 2.016074 s | Packets: 97948 port:1
+# Snapshot 0x7fdffdb4e290 | Time: 2.022620 s | Packets: 99244 port:2
+# Snapshot 0x7fdff7ffffd0 | Time: 2.068778 s | Packets: 97945 port:0
+# Snapshot 0x7fdfe22c1be0 | Time: 2.028406 s | Packets: 99247 port:1
+# Snapshot 0x7fdfdc78fdc0 | Time: 2.042685 s | Packets: 97948 port:2
+# Snapshot 0x7fdfd6a381e0 | Time: 2.039702 s | Packets: 99244 port:0
+# Snapshot 0x7fdfcfffffd0 | Time: 2.074572 s | Packets: 97949 port:1
+# Snapshot 0x7fdfc3ffffd0 | Time: 2.069029 s | Packets: 99243 port:2
+# Snapshot 0x7fdfb3ffffd0 | Time: 2.022645 s | Packets: 97950 port:0
+# Snapshot 0x7fdfb7ffffd0 | Time: 2.022814 s | Packets: 99242 port:1
+# Snapshot 0x7fdfa7ffffd0 | Time: 2.047116 s | Packets: 97947 port:2
+# Snapshot 0x7fdf9bffffd0 | Time: 2.074078 s | Packets: 99245 port:0
+# Snapshot 0x7fdf93ffffd0 | Time: 2.087022 s | Packets: 98596 port:1
+# Snapshot 0x7fdf8fffffd0 | Time: 2.032399 s | Packets: 97951 port:2
+# Snapshot 0x7fdf87ffffd0 | Time: 2.078751 s | Packets: 99241 port:0
+# Snapshot 0x7fdf73ffffd0 | Time: 2.035221 s | Packets: 97949 port:1
+# Snapshot 0x7fdf6bffffd0 | Time: 2.017960 s | Packets: 99243 port:2
+# Snapshot 0x7fdf67ffffd0 | Time: 2.035214 s | Packets: 97947 port:0
+# Snapshot 0x7fdf5fffffd0 | Time: 1.045707 s | Packets: 99245 port:1
+# Snapshot 0x7fdf4bffffd0 | Time: 0.065857 s | Packets: 97947 port:2
+# Snapshot 0x7fdf30223f70 | Time: 0.065610 s | Packets: 99245 port:0
+# Snapshot 0x7fdf2a6f0fc0 | Time: 0.064845 s | Packets: 97951 port:1
+# Snapshot 0x7fdf2499ab00 | Time: 0.067084 s | Packets: 99241 port:2
+# Snapshot 0x7fdf1ee65ee0 | Time: 0.065168 s | Packets: 97949 port:0
+# Snapshot 0x7fdf0910e660 | Time: 0.065786 s | Packets: 99243 port:1
+# Snapshot 0x7fdf035dab60 | Time: 0.066438 s | Packets: 98596 port:2
+# Snapshot 0x7fdefd995070 | Time: 0.064978 s | Packets: 97945 port:0
+# Snapshot 0x7fdef7c3c130 | Time: 0.065872 s | Packets: 99247 port:1
+# Snapshot 0x7fdeebffffd0 | Time: 0.066107 s | Packets: 97951 port:2
+# Snapshot 0x7fdedbffffd0 | Time: 0.067095 s | Packets: 99241 port:0
+# Snapshot 0x7fdedfffffd0 | Time: 0.064883 s | Packets: 97945 port:1
+# Snapshot 0x7fdecfffffd0 | Time: 0.066887 s | Packets: 99247 port:2
+
+
+#12G
+# WARNING, port 2 is on remote NUMA node to TX thread.
+#         Performance will not be optimal.
+
+# Core 3 doing packet TX.
+# Snapshot 0x7fb6680028d0 | Time: 0.024020 s | Packets: 32767 port:0
+# Snapshot 0x7fb66b716590 | Time: 0.070482 s | Packets: 97939 port:1
+# Snapshot 0x7fb66bffffd0 | Time: 0.071983 s | Packets: 99253 port:2
+# Snapshot 0x7fb65bffffd0 | Time: 0.069927 s | Packets: 97939 port:0
+# Snapshot 0x7fb65fffffd0 | Time: 0.069208 s | Packets: 99253 port:1
+# Snapshot 0x7fb653ffffd0 | Time: 0.070128 s | Packets: 97940 port:2
+# Snapshot 0x7fb643ffffd0 | Time: 0.070055 s | Packets: 99252 port:0
+# Snapshot 0x7fb64fffffd0 | Time: 0.035250 s | Packets: 97945 port:1
+# Snapshot 0x7fb633ffffd0 | Time: 0.033685 s | Packets: 99247 port:2
+# Snapshot 0x7fb637ffffd0 | Time: 0.032935 s | Packets: 97938 port:0
+# Snapshot 0x7fb60b78e3b0 | Time: 0.033501 s | Packets: 99254 port:1
+# Snapshot 0x7fb605c5f7d0 | Time: 0.033304 s | Packets: 97941 port:2
+# Snapshot 0x7fb5fff04840 | Time: 0.033358 s | Packets: 99251 port:0
+# Snapshot 0x7fb5ea4cf1c0 | Time: 0.033254 s | Packets: 97938 port:1
+# Snapshot 0x7fb5efffffd0 | Time: 0.033658 s | Packets: 99254 port:2
+# Snapshot 0x7fb5dec43f60 | Time: 0.033110 s | Packets: 97942 port:0
+# Snapshot 0x7fb5d3ffffd0 | Time: 0.033460 s | Packets: 99250 port:1
+# Snapshot 0x7fb5c33b9080 | Time: 0.033195 s | Packets: 97941 port:2
+# Snapshot 0x7fb5bd65e650 | Time: 0.033434 s | Packets: 99251 port:0
+# Snapshot 0x7fb5b7b2e2b0 | Time: 0.032860 s | Packets: 97942 port:1
+# Snapshot 0x7fb5a1dd4220 | Time: 0.033713 s | Packets: 99250 port:2
+# Snapshot 0x7fb5a7ffffd0 | Time: 0.032972 s | Packets: 97942 port:0
+# Snapshot 0x7fb596548fc0 | Time: 0.033507 s | Packets: 99250 port:1
+# Snapshot 0x7fb58bffffd0 | Time: 0.033352 s | Packets: 97945 port:2
+# Snapshot 0x7fb57acbf1b0 | Time: 0.033507 s | Packets: 99247 port:0
+# Snapshot 0x7fb57fffffd0 | Time: 0.033218 s | Packets: 97940 port:1
+# Snapshot 0x7fb56f431ac0 | Time: 0.033806 s | Packets: 99252 port:2
+# Snapshot 0x7fb563ffffd0 | Time: 0.032887 s | Packets: 97940 port:0
+# Snapshot 0x7fb553ba6860 | Time: 0.033322 s | Packets: 99252 port:1
+# Snapshot 0x7fb557ffffd0 | Time: 0.033604 s | Packets: 97940 port:2
