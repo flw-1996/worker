@@ -1,0 +1,4 @@
+#!/bin/bash
+
+export OLLAMA_API_BASE=http://10.163.233.107:11435
+python aider/main.py --model ollama_chat/qwen2.5-coder:14b --vim --dark-mode --no-show-model-warnings

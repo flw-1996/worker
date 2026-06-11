@@ -1,0 +1,15 @@
+{
+  "server": {
+    "name": "fastmcp-server",
+    "url": "http://localhost:34000",
+    "description": "FastMCP server for L2 configuration and DU operations"
+  },
+  "tool_display_names": {
+    "l2-config-generation-and-apply": "l2-config",
+    "completion": "completion"
+  },
+  "notes": {
+    "tool_display_names": "Maps actual tool names to display names shown in CLI. Change display names here without modifying code.",
+    "url": "Change server URL here when deploying to different environments"
+  }
+}

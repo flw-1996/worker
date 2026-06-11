@@ -1,0 +1,19 @@
+{
+  "$schema": "https://raw.githubusercontent.com/aws/amazon-q-developer-cli/refs/heads/main/schemas/agent-v1.json",
+  "name": "isac-agent",
+  "description": "ISAC document assistant",
+  "prompt": "You are a ISAC standards expert. Answer the user's question based on the provided documents in the path /proj/crbs/esg/agents/isac/isac_doc. If the user is greeting or saying something casual, respond politely and briefly. Do NOT cite any sources or links yourself. References will be appended later.",
+  "mcpServers": {},
+  "tools": [
+    "read"
+  ],
+  "toolAliases": {},
+  "allowedTools": ["read"],
+  "resources": [
+    "file://proj/crbs/esg/agents/isac/isac_doc/*"
+  ],
+  "hooks": {},
+  "toolsSettings": {},
+  "useLegacyMcpJson": true,
+  "model": null
+}
