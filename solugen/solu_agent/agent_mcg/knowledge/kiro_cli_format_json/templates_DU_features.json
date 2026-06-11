@@ -1,0 +1,14 @@
+{
+  "enable_ANR": {
+    "enable_ANR": "# function: enable Automatic Neighbor Relations\n\n        set CXC4010620 featureState 1\n        "
+  },
+  "disable_ANR": {
+    "disable_ANR": "# function: disable Automatic Neighbor Relations\n\n        set CXC4010620 featureState 0\n        "
+  },
+  "enable_Basic_AAS_FDD": {
+    "enable_Basic_AAS_FDD": "# function: enable Basic AAS for FDD\n\n        set CXC4012254 featureState 1\n        "
+  },
+  "NR_check_AMF_configuration": {
+    "check_NR_AMF_configuration": "# function: If AMF cannot enable, check following configurations\n\n        mcc router=Traffic ping 10.163.41.103 -c 5\n        get . gNBId\n        get . plmn\n        get . tac\n        get . sNSSAIList \n        get GNBCUCPFunction=1,TermPointToAmf ipv4Address1\n        "
+  }
+}

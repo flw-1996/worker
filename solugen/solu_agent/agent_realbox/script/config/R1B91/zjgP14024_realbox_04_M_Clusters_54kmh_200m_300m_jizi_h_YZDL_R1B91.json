@@ -1,0 +1,32 @@
+{
+  "control_node": {
+    "host": "10.163.233.54",
+    "port": 5555,
+    "command": "nohup ./build/control 10.163.233.54_YZDLR1B91control.txt"
+  },
+  "realbox_nodes": [
+    {
+      "host": "10.163.233.35",
+      "pcap_files": [
+        "/ssd0/realbox_data/field/zhangjiagang/25_03_12/zjgP14024_realbox_04_M_Clusters_54kmh_200m_300m_jizi_h/zjgP14024_realbox_04_M_Clusters_54kmh_200m_300m_jizi_h_YZDL/03-07_zjgP14024_realbox_04_M_Clusters_54kmh_200m_300m_jizi_h_YZDL_port0.pcapng",
+        "/ssd0/realbox_data/field/zhangjiagang/25_03_12/zjgP14024_realbox_04_M_Clusters_54kmh_200m_300m_jizi_h/zjgP14024_realbox_04_M_Clusters_54kmh_200m_300m_jizi_h_YZDL/03-07_zjgP14024_realbox_04_M_Clusters_54kmh_200m_300m_jizi_h_YZDL_port1.pcapng",
+        "/ssd0/realbox_data/field/zhangjiagang/25_03_12/zjgP14024_realbox_04_M_Clusters_54kmh_200m_300m_jizi_h/zjgP14024_realbox_04_M_Clusters_54kmh_200m_300m_jizi_h_YZDL/03-07_zjgP14024_realbox_04_M_Clusters_54kmh_200m_300m_jizi_h_YZDL_port2.pcapng"
+      ]
+    }
+  ],
+  "sensing_nodes": [
+    {
+      "pp_server_dir": "/home/xe/ISAC_x86_UP/CXP2010407_1-R1B91/ftcx_pp-CXC2014822_1-R1B91/pp_server/release",
+      "sensing_dir": "/home/xe/ISAC_x86_UP/CXP2010407_1-R1B91/ftcx_bbsensing-CXC2014825_1-R1B91/release"
+    },
+    {
+      "host": "10.163.233.34"
+    }
+  ],
+  "fusion_node": {
+    "host": "10.163.233.31",
+    "isac_x86_up": "CXP2010407_1-R1B91.zip",
+    "fusion_dir": "/home/xe/ISAC_x86_UP/CXP2010407_1-R1B91/ftcx_bbfusion-CXC2014826_1-R1B91/release",
+    "vb_dir": "/home/xe/ISAC_x86_UP/CXP2010407_1-R1B91/ftcx_vb-CXC2014824_1-R1B91/release"
+  }
+}

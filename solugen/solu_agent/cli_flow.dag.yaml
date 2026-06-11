@@ -1,0 +1,29 @@
+$schema: https://azuremlschemas.azureedge.net/promptflow/latest/ChatFlow.schema.json
+inputs:
+  chat_history:
+    type: list
+    is_chat_history: true
+  question:
+    type: string
+    is_chat_input: true
+  llm:
+    type: string
+    default: "Qwen/Qwen2.5-32B-Instruct"
+
+nodes:
+- name: call_agent_node
+  type: python
+  source:
+    type: code
+    path: cli_entry.py
+  function: call_agent
+  inputs:
+    question: ${inputs.question}
+    chat_history: ${inputs.chat_history}
+    llm: ${inputs.llm}
+
+outputs:
+  answer:
+    type: string
+    reference: ${call_agent_node.output.answer}
+    is_chat_output: true

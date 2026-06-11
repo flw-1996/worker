@@ -1,0 +1,4 @@
+.env
+.promptflow/
+__pycache__/
+*.md

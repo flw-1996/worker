@@ -1,0 +1,33 @@
+{
+    "realbox_server": [
+        {
+            "host": "10.163.233.54"
+        }
+    ],
+
+    "sensing_server": [
+        {
+            "host": "10.163.233.56"
+        },
+        {
+            "host": "10.163.233.31"
+        }
+
+    ],
+    "fusion_server": { "host": "10.163.233.31" },
+
+    "realbox_data_server": {
+        "host": "10.163.201.146",
+        "file_path": "/hdd1/realbox_data/zhangjiagang/25_04_16/zjgP14024_realbox_21_C31_10ms_150m_faxian3.7z"
+    },
+
+    "cxp_server": {
+        "host": "10.163.233.31",
+        "version": "CXP2010407_1-R1B37.zip"
+    },
+
+    "realbox_path": {
+        "config_path": "/ssd0/realbox/rb/rep/script/config/",
+        "data_path": "/ssd0/realbox_data/field"
+    }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://raw.githubusercontent.com/aws/amazon-q-developer-cli/refs/heads/main/schemas/agent-v1.json",
+  "name": "plantuml-agent",
+  "description": "PlantUML Agent - generates PlantUML diagrams from natural language descriptions.",
+  "prompt": "file:///home/ejiomaa/.kiro/agents/plantuml-agent/PROMPT.md",
+  "mcpServers": {},
+  "tools": ["*"],
+  "toolAliases": {},
+  "allowedTools": [],
+  "resources": [
+    "skill://.kiro/skills/plantuml-*/SKILL.md"
+  ],
+  "hooks": {},
+  "toolsSettings": {},
+  "useLegacyMcpJson": true,
+  "model": "claude-sonnet-4.5"
+}

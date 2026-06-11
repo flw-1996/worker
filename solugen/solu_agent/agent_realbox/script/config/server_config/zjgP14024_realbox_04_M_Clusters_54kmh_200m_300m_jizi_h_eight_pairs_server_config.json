@@ -1,0 +1,40 @@
+{
+    "realbox_server": [
+        {"host": "10.163.233.228"},
+        {"host": "10.163.233.44"},
+        {"host": "10.163.233.30"},
+        {"host": "10.163.233.84"},
+        {"host": "10.163.233.54"},
+        {"host": "10.166.174.141"},
+        {"host": "10.163.233.80"},
+        {"host": "10.163.233.35"}
+    ],
+
+    "sensing_server": [
+        {"host": "10.163.233.78"},
+        { "host": "10.163.233.46"},
+        {"host": "10.163.233.28"},
+        {"host": "10.163.233.92"},
+        {"host": "10.163.233.56"},
+        {"host": "10.166.174.143"},
+        {"host": "10.163.233.82"},
+        {"host": "10.163.233.34"},
+        {"host": "10.163.233.31"}
+    ],
+    "fusion_server": { "host": "10.163.233.31" },
+
+    "realbox_data_server": {
+        "host": "10.163.201.146",
+        "file_path": "/hdd0/realbox_data/zhangjiagang/25_03_12/zjgP14024_realbox_04_M_Clusters_54kmh_200m_300m_jizi_h/"
+    },
+
+    "cxp_server": {
+        "host": "10.163.233.31",
+        "version": "CXP2010407_1-R1B85.zip"
+    },
+
+    "realbox_path": {
+        "config_path": "/ssd0/realbox/rep/script/config",
+        "data_path": "/ssd0/realbox_data/field"
+    }
+}

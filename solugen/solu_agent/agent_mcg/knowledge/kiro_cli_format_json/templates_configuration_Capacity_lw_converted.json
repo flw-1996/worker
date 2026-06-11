@@ -1,0 +1,11 @@
+{
+  "Config_eutran_lwrealtion": {
+    "Config_eutran_lwrealtion": "# function: configure utran_lwrealtion\n\n        lw create eutran 1000\n        wait 5\n        done\n        "
+  },
+  "Config_nr_lwrealtion": {
+    "Config_nr_lwrealtion": "# function: config nr_lwrealtion\n\n        lw create nr 1000\n        wait 5\n        done\n\n        "
+  },
+  "Config_TermPointToAmf": {
+    "Config_TermPointToAmf": "# function: get nr_lwrealtion\n\n        get . lwNeighborRel$\n        "
+  }
+}

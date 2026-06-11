@@ -1,0 +1,41 @@
+{
+    "mum": {
+        "embedding_url": "http://10.163.233.107:11436",
+        "embedding_model": "nomic-embed-text",
+        "local_embedding_material_path": "/ssd1/share/materials/mumAgent_html",
+        "local_embedding_vector_path": "/ssd1/share/vector_dev/mum_embeddings_html"
+    },
+    "capacity": {
+        "embedding_url": "http://10.163.233.107:11436",
+        "embedding_model": "nomic-embed-text",
+        "local_embedding_material_path": "/ssd1/share/materials/capacityAgent",
+        "local_embedding_vector_path": "/ssd1/share/materials/local_embeddings/capacityAgent"
+    },
+    "3gpp": {
+        "embedding_url": "http://10.163.233.107:11436",
+        "embedding_model": "nomic-embed-text",
+        "local_embedding_material_path": "/local/share/materials/3gpp_agent/31-38_series/38_series",
+        "local_embedding_vector_path": "/local/share/vector_dev/3gpp_agent_38_series"
+    },
+    "isac": {
+        "embedding_url": "http://10.163.233.107:11436",
+        "embedding_model": "nomic-embed-text",
+        "local_embedding_material_path":"/ssd1/share/materials/isac_data",
+        "local_embedding_vector_path": "/ssd1/share/vector_dev/isac_agent"
+    },
+    "realbox": {
+        "embedding_url": "http://10.163.233.107:11436",
+        "embedding_model": "nomic-embed-text",
+        "local_embedding_material_path": "/ssd1/share/materials/realbox",
+        "local_embedding_vector_path": "/ssd1/share/vector_dev/realbox"
+    },
+    "moshell": {
+        "embedding_url": "http://10.163.233.107:11436",
+        "llm_model": "llama3.2:latest",
+        "embedding_model": "nomic-embed-text",
+        "local_embedding_material_path":"/local/share/materials/moshell_query",
+        "local_embedding_vector_path": "/local/share/vector_dev/moshell_query/remote"
+    }
+
+
+}

@@ -1,0 +1,58 @@
+{
+    "mum": {
+        "embedding_url": "https://solugen.cnbj.gic.ericsson.se/llm_embed_url/",
+        "embedding_model": "nomic-embed-text",
+        "local_embedding_material_path": "/ssd1/share/materials/mumAgent_html",
+        "local_embedding_vector_path": "/ssd1/share/vector_dev/mum_embeddings_html"
+    },
+    "cat": {
+        "embedding_url": "https://solugen.cnbj.gic.ericsson.se/llm_embed_url/",
+        "embedding_model": "nomic-embed-text",
+        "local_embedding_material_path": "",
+        "local_embedding_vector_path": "/ssd1/share/materials/local_embeddings_html"
+    },
+    "capacity": {
+        "embedding_url": "https://solugen.cnbj.gic.ericsson.se/llm_embed_url/",
+        "embedding_model": "nomic-embed-text",
+        "local_embedding_material_path": "/ssd1/share/materials/capacityAgent",
+        "local_embedding_vector_path": "/ssd1/share/materials/local_embeddings/capacityAgent"
+    },
+    "capws": {
+        "embedding_url": "https://solugen.cnbj.gic.ericsson.se/llm_embed_url/",
+        "embedding_model": "nomic-embed-text",
+        "local_embedding_material_path": "",
+        "local_embedding_vector_path": "/ssd1/share/vector_dev/mum_embeddings_html"
+    },
+    "coco": {
+        "embedding_url": "https://solugen.cnbj.gic.ericsson.se/llm_embed_url/",
+        "embedding_model": "nomic-embed-text",
+        "local_embedding_material_path": ".",
+        "local_embedding_vector_path": "/ssd1/share/vector_dev/coco"
+    },
+    "3gpp": {
+        "embedding_url": "https://solugen.cnbj.gic.ericsson.se/llm_embed_url/",
+        "embedding_model": "nomic-embed-text",
+        "local_embedding_material_path": "/ssd1/share/materials/3gpp_data_all_specs",
+        "local_embedding_vector_path": "/ssd1/share/vector_dev/3gpp_agent_all_specs"
+    },
+    "isac": {
+        "embedding_url": "https://solugen.cnbj.gic.ericsson.se/llm_embed_url/",
+        "embedding_model": "nomic-embed-text",
+        "local_embedding_material_path": "/ssd1/share/materials/isac_data",
+        "local_embedding_vector_path": "/ssd1/share/vector_dev/isac_agent"
+    },
+    "realbox": {
+        "embedding_url": "https://solugen.cnbj.gic.ericsson.se/llm_embed_url/",
+        "embedding_model": "nomic-embed-text",
+        "local_embedding_material_path": "/ssd1/share/materials/realbox",
+        "local_embedding_vector_path": "/ssd1/share/vector_dev/realbox"
+    },
+
+    "moshell":  {
+        "embedding_url":"https://solugen.cnbj.gic.ericsson.se/llm_embed_url",
+        "llm_model": "llama3.2:latest",
+        "embedding_model": "nomic-embed-text",
+        "local_embedding_material_path":"/ssd1/share/materials/moshell",
+        "local_embedding_vector_path": "/ssd1/share/vector_dev/moshell"
+    }
+}

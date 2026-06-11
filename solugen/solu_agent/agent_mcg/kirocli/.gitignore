@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+
+myenv/
+.venv/
+
+.vscode/
+.idea
+*.log
+mcg-agent.json
+mcg-coder.json
+
+
+
+.aider*

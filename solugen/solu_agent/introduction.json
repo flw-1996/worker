@@ -1,0 +1,81 @@
+[
+  {
+    "name": "Mum Agent",
+    "avatar": "MUM",
+    "introduction": "An agent for MUM. You can look up all the system documentation from this agent, such as the 'bbrs pre allocation algorithm' and 'fault handling process', etc. If you want to know the exact meaning of an acronym, use what is [X], what's [X], define [X], meaning of [X], [X] stands for, explain [X] and then use the full name to find what you need. Any issues, please contact Ailing Chang.",
+    "visibility": "Public",
+    "_visibilityNote": "can only be Public or Develop"
+  },
+  {
+    "name": "3GPP Agent",
+    "avatar": "3GPP",
+    "fullName":"3GPP Retrieval Expert",
+    "author":"Mufeng Zhang",
+    "developer":"Mufeng Zhang",
+    "releaseTime":"Aug 30, 2025",
+    "contributor":"",
+    "introduction": "An expert agent specializing in 3GPP standards, offering accurate and standards-compliant answers on mobile communication protocols and specifications. Covers comprehensive 3GPP documentation including the 38 series from Release 15 onwards. Features intelligent version comparison capabilities for analyzing differences between releases, specifications, and technical topics. Supports both general inquiries and detailed version evolution analysis.",
+    "visibility": "Public",
+    "_visibilityNote": "can only be Public or Develop"
+  },
+  {
+    "name": "MKR Agent",
+    "avatar": "MKR",
+    "fullName":"Moshell Knowledge Retrieval",
+    "author":"Mufeng Zhang",
+    "developer":"Mufeng Zhang,Jie Gao,Henry Shi,Mingliang Jiang",
+    "releaseTime":"Jan 30, 2026",
+    "contributor":"Pilot Team",
+    "introduction": "An intelligent knowledge retrieval system for Ericsson Moshell network operations and 5G RAN configuration management. Provides expert assistance with test procedures, system constant parameters, MoM configurations, and license feature details through advanced RAG-based contextual search.",
+    "visibility": "Develop",
+    "_visibilityNote": "can only be Public or Develop"
+  },
+  {
+    "name": "MCG Agent",
+    "avatar": "MCG",
+    "fullName":"Moshell Code Generator",
+    "author":"Jianguo Ma",
+    "developer":"Jianguo Ma",
+    "releaseTime":"Jan 30, 2026",
+    "contributor":"Pilot Team",
+    "introduction": "An intelligent code generator for creating Moshell scripts, commands, and automation workflows for Ericsson network management.",
+    "visibility": "Public",
+    "_visibilityNote": "can only be Public or Develop"
+  },
+  {
+    "name": "TRG Agent",
+    "avatar": "TRG",
+    "fullName":"Test Report Generator",
+    "author":"Debo Zhang",
+    "developer":"Debo Zhang, Lisa Chen L",
+    "releaseTime":"Jan 30, 2026",
+    "contributor":"Pilot Team",
+    "introduction": "An intelligent Test Report Generation agent for generating FV test reports with supplied DTAR file and test results",
+    "visibility": "Develop",
+    "_visibilityNote": "can only be Public or Develop"
+  },
+  {
+    "name": "MIA Agent",
+    "avatar": "MIA",
+    "fullName":"Meta Information Aggregator",
+    "author":"Jianguo Ma",
+    "developer":"Jianguo Ma",
+    "releaseTime":"Jan 30, 2026",
+    "contributor":"N/A",
+    "introduction": "An intelligent agent for Meta Information Aggregator (MIA), supporting aggregation and visualization of configuration data from Infobank. You can query product revisions with histories, verdicts, and increment details; browse SCM and Product baselines with comparison capabilities; trace commits across repositories with integration status; and compare differences between two product versions or baselines.",
+    "visibility": "Develop",
+    "_visibilityNote": "can only be Public or Develop"
+  },
+  {
+    "name": "DCGM Analyzer",
+    "avatar": "DCGM",
+    "fullName":"DCGM Analyzer",
+    "author":"Jianguo Ma",
+    "developer":"Jianguo Ma",
+    "releaseTime":"Jan 30, 2026",
+    "contributor":"N/A",
+    "introduction": "A DCGM Diff Assistant specialized in comparing two DCGM configurations using moshell offline mode. Upload two DCGM zip files and the agent will run moshell diff in the background, parse the CSV results, and explain added, removed, and changed parameters with their potential impact.",
+    "visibility": "Develop",
+    "_visibilityNote": "can only be Public or Develop"
+  }
+]

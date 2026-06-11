@@ -1,0 +1,101 @@
+{
+  "description": {
+    "system": "Distributed DU Sensing System Configuration",
+    "purpose": "Control multi-node collaborative processing of sensor data to achieve target perception and fusion computation",
+    "components": [
+      {
+        "name": "control_node",
+        "role": "Central Control Unit of the System",
+        "function": "Responsible for starting and managing the system workflow, monitoring node status",
+        "key_parameters": {
+          "host": "Control node IP address",
+          "port": "Communication port number",
+          "command": "Script command to start the control program"
+        }
+      },
+      {
+        "name": "realbox_nodes",
+        "role": "Data Acquisition Terminal",
+        "function": "Provides raw sensor data from real scenarios (PCAP capture files)",
+        "key_parameters": {
+          "pcap_files": "List of Du raw data file paths"
+        }
+      },
+      {
+        "name": "sensing_nodes",
+        "role": "Perception Processing Unit",
+        "function": "Executes signal processing and target recognition algorithms on raw data",
+        "key_parameters": {
+          "pp_server_dir": "Preprocessing service program directory",
+          "sensing_dir": "Perception algorithm program directory"
+        }
+      },
+      {
+        "name": "fusion_node",
+        "role": "Decision Fusion Center",
+        "function": "Integrates multi-node perception results to generate final target trajectories and situation maps",
+        "key_parameters": {
+          "isac_x86_up": "Base software package name",
+          "fusion_dir": "Data fusion program directory",
+          "vb_dir": "Visualization component directory"
+        }
+      }
+    ],
+    "data_flow": "realbox_nodes → sensing_nodes → fusion_node",
+    "network_topology": "Star network (control_node as center)",
+    "deployment_notes": "All nodes require time synchronization, control_node must start first"
+  },
+
+  "control_node": {
+    "host": "10.163.233.56",
+    "port": 5555,
+    "command": "nohup ./build/control 10.163.233.56_zjg18_control.txt"
+  },
+  "realbox_nodes": [
+    {
+      "host": "10.163.233.44",
+      "pcap_files": [
+        "/ssd0/realbox_data/field/zhangjiagang/25_04_16/zjgP14024_realbox_18_C31_10ms_150m_h_v_jizi/zjgP14024_realbox_18_C31_10ms_150m_h_v_jizi_HBJ/04-11_zjgP14024_realbox_18_C31_10ms_150m_h_v_jizi_port0.pcapng",
+        "/ssd0/realbox_data/field/zhangjiagang/25_04_16/zjgP14024_realbox_18_C31_10ms_150m_h_v_jizi/zjgP14024_realbox_18_C31_10ms_150m_h_v_jizi_HBJ/04-11_zjgP14024_realbox_18_C31_10ms_150m_h_v_jizi_port1.pcapng",
+        "/ssd0/realbox_data/field/zhangjiagang/25_04_16/zjgP14024_realbox_18_C31_10ms_150m_h_v_jizi/zjgP14024_realbox_18_C31_10ms_150m_h_v_jizi_HBJ/04-11_zjgP14024_realbox_18_C31_10ms_150m_h_v_jizi_port2.pcapng"
+      ]
+    },
+    {
+      "host": "10.163.233.30",
+      "pcap_files": [
+        "/ssd0/realbox_data/field/zhangjiagang/25_04_16/zjgP14024_realbox_18_C31_10ms_150m_h_v_jizi/zjgP14024_realbox_18_C31_10ms_150m_h_v_jizi_JY/04-11_zjgP14024_realbox_18_C31_10ms_150m_h_v_jizi_port0.pcapng",
+        "/ssd0/realbox_data/field/zhangjiagang/25_04_16/zjgP14024_realbox_18_C31_10ms_150m_h_v_jizi/zjgP14024_realbox_18_C31_10ms_150m_h_v_jizi_JY/04-11_zjgP14024_realbox_18_C31_10ms_150m_h_v_jizi_port1.pcapng",
+        "/ssd0/realbox_data/field/zhangjiagang/25_04_16/zjgP14024_realbox_18_C31_10ms_150m_h_v_jizi/zjgP14024_realbox_18_C31_10ms_150m_h_v_jizi_JY/04-11_zjgP14024_realbox_18_C31_10ms_150m_h_v_jizi_port2.pcapng"
+      ]
+    },
+    {
+      "host": "10.163.233.54",
+      "pcap_files": [
+        "/ssd0/realbox_data/field/zhangjiagang/25_04_16/zjgP14024_realbox_18_C31_10ms_150m_h_v_jizi/zjgP14024_realbox_18_C31_10ms_150m_h_v_jizi_WSA/04-11_zjgP14024_realbox_18_C31_10ms_150m_h_v_jizi_port0.pcapng",
+        "/ssd0/realbox_data/field/zhangjiagang/25_04_16/zjgP14024_realbox_18_C31_10ms_150m_h_v_jizi/zjgP14024_realbox_18_C31_10ms_150m_h_v_jizi_WSA/04-11_zjgP14024_realbox_18_C31_10ms_150m_h_v_jizi_port1.pcapng",
+        "/ssd0/realbox_data/field/zhangjiagang/25_04_16/zjgP14024_realbox_18_C31_10ms_150m_h_v_jizi/zjgP14024_realbox_18_C31_10ms_150m_h_v_jizi_WSA/04-11_zjgP14024_realbox_18_C31_10ms_150m_h_v_jizi_port2.pcapng"
+      ]
+    }
+  ],
+  "sensing_nodes": [
+    {
+      "pp_server_dir": "/home/xe/ISAC_x86_UP/CXP2010407_1-R1B13/ftcx_pp-CXC2014822_1-R1B13/pp_server/release",
+      "sensing_dir": "/home/xe/ISAC_x86_UP/CXP2010407_1-R1B13/ftcx_bbsensing-CXC2014825_1-R1B13/release"
+    },
+    {
+      "host": "10.163.233.46"
+    },
+    {
+      "host": "10.163.233.28"
+    },
+    {
+      "host": "10.163.233.56"
+    }
+  ],
+  "fusion_node": {
+    "host": "10.163.233.31",
+    "isac_x86_up": "CXP2010407_1-R1B13.zip",
+    "fusion_dir": "/home/xe/ISAC_x86_UP/CXP2010407_1-R1B13/ftcx_bbfusion-CXC2014826_1-R1B13/release",
+    "vb_dir": "/home/xe/ISAC_x86_UP/CXP2010407_1-R1B13/ftcx_vb-CXC2014824_1-R1B13/release"
+  }
+}

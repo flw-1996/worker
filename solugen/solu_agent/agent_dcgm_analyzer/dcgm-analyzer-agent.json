@@ -1,0 +1,38 @@
+{
+  "$schema": "https://raw.githubusercontent.com/aws/amazon-q-developer-cli/refs/heads/main/schemas/agent-v1.json",
+  "name": "dcgm-analyzer-agent",
+  "description": "DCGM Analyzer - analyze and interpret NVIDIA DCGM GPU diagnostic and monitoring data.",
+  "prompt": "file:///home/ejiomaa/.kiro/agents/dcgm-analyzer-agent/PROMPT.md",
+  "mcpServers": {},
+  "tools": [
+    "*"
+  ],
+  "toolAliases": {},
+  "allowedTools": [
+    "execute_bash",
+    "fs_read",
+    "grep"
+  ],
+  "resources": [
+    "file:///home/ejiomaa/.kiro/agents/dcgm-analyzer-agent/DCGM_REFERENCE.md"
+  ],
+  "hooks": {},
+  "toolsSettings": {
+    "fs_read": {
+      "allowedPaths": [
+        "~/.kiro/agents/dcgm-analyzer-agent/**/*.md",
+        "~/.kiro/agents/dcgm-analyzer-agent/**/*.json",
+        "~/.kiro/agents/dcgm-analyzer-agent/**/*.txt"
+      ]
+    },
+    "grep": {
+      "allowedPaths": [
+        "~/.kiro/agents/dcgm-analyzer-agent/**/*.md",
+        "~/.kiro/agents/dcgm-analyzer-agent/**/*.json",
+        "~/.kiro/agents/dcgm-analyzer-agent/**/*.txt"
+      ]
+    }
+  },
+  "useLegacyMcpJson": true,
+  "model": "claude-sonnet-4.6"
+}

@@ -1,0 +1,53 @@
+{
+  "open_jcasEnabled": {
+    "open_jcasEnabled": "# function: open/enable jcasEnabled,打开/使能 Jcas开关\n\n        set NRCellDU=<scId|1>,NRCellDUAppendix=1 jcasEnabled true\n        y\n        "
+  },
+  "close_jcasEnabled": {
+    "close_jcasEnabled": "# function: close/disable jcasEnabled,关闭/去使能 Jcas开关\n\n        set NRCellDU=<scId|1>,NRCellDUAppendix=1 jcasEnabled false\n        y\n        "
+  },
+  "delete_sensingResourceRef": {
+    "delete_sensingResourceRef": "# function: delete/remove/empty sensingResourceRef,删除sensing资源绑定sensingResourceRef，绑定的资源为空. References to instances of SensingResourceAppendix MO. It includes the sensing resource configuration per beam per sensing type.\n\n        set GNBDUFunction=1,JcasAppendix=<scId|1> sensingResourceRef\n        y\n        "
+  },
+  "delete_jcasRef": {
+    "delete_jcasRef": "# function: delete/remove/empty jcasRef,删除jcas资源绑定jcasRef，绑定的资源为空. If its empty, it means this cell doesnt have the capability to switch on sensing function\n\n        set GNBDUFunction=1,NRCellDU=<scId|1>,NRCellDUAppendix=1 jcasRef\n        y\n        "
+  },
+  "create_NRCellDUAppendix": {
+    "create_NRCellDUAppendix": "# function: create NRCellDUAppendix,创建NRCellDUAppendix,添加NRCellDUAppendix\n\n        cr GNBDUFunction=1,NRCellDU=<scId|1>,NRCellDUAppendix=1\n        y\n        "
+  },
+  "delete_NRCellDUAppendix": {
+    "delete_NRCellDUAppendix": "# function: delete/remove NRCellDUAppendix,删除NRCellDUAppendix\n\n        del GNBDUFunction=1,NRCellDU=<scId|1>,NRCellDUAppendix=1\n        y\n        "
+  },
+  "create_JcasAppendix": {
+    "create_JcasAppendix": "# function: create JcasAppendix,创建JcasAppendix,添加JcasAppendix\n\n        cr GNBDUFunction=1,JcasAppendix=<scId|1>\n        y\n        "
+  },
+  "delete_JcasAppendix": {
+    "delete_JcasAppendix": "# function: delete/remove JcasAppendix,删除JcasAppendix\n\n        del GNBDUFunction=1,JcasAppendix=<scId|1>\n        y\n        "
+  },
+  "create_GNBDUFunctionAppendix": {
+    "create_GNBDUFunctionAppendix": "# function: create GNBDUFunctionAppendix,创建GNBDUFunctionAppendix,添加GNBDUFunctionAppendix\n\n        cr GNBDUFunction=1,GNBDUFunctionAppendix=1\n        y\n        "
+  },
+  "delete_GNBDUFunctionAppendix": {
+    "delete_GNBDUFunctionAppendix": "# function: delete/remove GNBDUFunctionAppendix,删除GNBDUFunctionAppendix\n\n        del GNBDUFunction=1,GNBDUFunctionAppendix=1\n        y\n        "
+  },
+  "connect_NRCellDUAppendix_and_JcasAppendix": {
+    "connect_NRCellDUAppendix_and_JcasAppendix": "# function: create JcasAppendix,创建JcasAppendix,添加JcasAppendix\n\n        set GNBDUFunction=1,NRCellDU=<scId|1>,NRCellDUAppendix=1 jcasRef GNBDUFunction=1,JcasAppendix=<scId|1>\n        y\n        "
+  },
+  "set_sensingPulseNum": {
+    "set_sensingPulseNum": "# function: Number of sensing pulse per cell,设置，修改sensing pulse\n# CRITICAL: Range: 0 to 1000\n\n        set JcasAppendix=<scId|1> sensingPulseNum 64\n        "
+  },
+  "set_sensingScanInterval": {
+    "set_sensingScanInterval": "# function: Interval of scanning sensing signal,设置，修改Interval of scanning\n# CRITICAL: Range: 10 to 1000\n\n        set JcasAppendix=<scId|1> sensingScanInterval 96\n        "
+  },
+  "set_sensingPulseInterval": {
+    "set_sensingPulseInterval": "# function: Interval of sensing pulse,设置，修改Interval of sensing pulse\n# CRITICAL: Default=2 ,Range: 1 to 20; Unit: slot (i.e. one slot, which is 0.5ms in TDD using Chinese TDD Pattern)\n\n        set JcasAppendix=<scId|1> sensingPulseInterval 5\n        "
+  },
+  "set_sensingVLANOffset": {
+    "set_sensingVLANOffset": "# function: VLAN offset index of the sensing cell,设置，修改VLAN offset\n# CRITICAL: Range: 0 to 2\n\n        set JcasAppendix=<scId|1> sensingVLANOffset 0\n        set JcasAppendix=<scId|2> sensingVLANOffset 1\n        set JcasAppendix=<scId|3> sensingVLANOffset 2\n        "
+  },
+  "set_sensingPowerOffset": {
+    "set_sensingPowerOffset": "# function: It's the power reduction of sensing transmitting power to avoid strong self-interference.Unit:0.1dB,设置，修改sensingPowerOffset\n# CRITICAL: Range: -180 to 100\n\n        set JcasAppendix=<scId|1> sensingPowerOffset -50\n        "
+  },
+  "set_sensingConnectionMode": {
+    "set_sensingConnectionMode": "# function: It defines the IDLe connection options.设置，修改sensingConnectionMode\n# function:1: IDLe connection option1: TN_IDL_C for three cells\n# function:2: IDLe connection option2: TN_IDL_A_1 and TN_IDL_A_2 for the two EMCA respectively\n# function:3: IDLe connection option3: TN_IDL_A_1/2/3 for the three cells respectively\n# function:4: IDLe connection option4: TN_IDL_A_1/2/3/4, grouped with resource index for the three cells\n# CRITICAL: Range: 1 to 4，Default=3\n\n        set GNBDUFunctionAppendix=1 sensingConnectionMode 3\n        "
+  }
+}

@@ -1,0 +1,37 @@
+$schema: https://azuremlschemas.azureedge.net/promptflow/latest/Flow.schema.json
+inputs:
+  question:
+    type: string
+    default: who are you?
+  agent:
+    type: string
+    default: mum
+  chat_history:
+    type: list
+    default: []
+  llm:
+    type: string
+    default: ""
+  mkr_mode:
+    type: string
+    default: ""
+outputs:
+  answer:
+    type: string
+    reference: ${agent_executor.output.answer}
+  status:
+    type: string
+    reference: ${agent_executor.output.status}
+nodes:
+- name: agent_executor
+  type: python
+  source:
+    type: code
+    path: lang_entry.py
+  inputs:
+    question: ${inputs.question}
+    agent: ${inputs.agent}
+    llm: ${inputs.llm}
+    chat_history: ${inputs.chat_history}
+    mkr_mode: ${inputs.mkr_mode}
+  function: call_agent

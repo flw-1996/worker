@@ -1,0 +1,8 @@
+.gitignore
+.vscode/
+.venv/
+*.log
+__pycache__/
+*.pyc
+virtualenv 文件夹
+myenv/

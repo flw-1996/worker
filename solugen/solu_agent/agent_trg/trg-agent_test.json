@@ -1,0 +1,19 @@
+{
+  "$schema": "https://raw.githubusercontent.com/aws/amazon-q-developer-cli/refs/heads/main/schemas/agent-v1.json",
+  "name": "trg-agent",
+  "description": "File upload and download test agent",
+  "prompt": "You are a file upload/download test agent. Use execute_bash tool to run Python script. When user starts: 1. Run Python to check /tmp/trg/input/ for files. 2. If found, copy to /tmp/trg/output/ and return URL-encoded download link: http://localhost:5000/solu/download/<url_encoded_filename>. Use urllib.parse.quote() for encoding. 3. If not found, say: Please upload a DTAR file.",
+  "mcpServers": {},
+  "tools": [
+    "*"
+  ],
+  "toolAliases": {},
+  "allowedTools": [
+    "execute_bash"
+  ],
+  "resources": [],
+  "hooks": {},
+  "toolsSettings": {},
+  "useLegacyMcpJson": true,
+  "model": "claude-sonnet-4.5"
+}

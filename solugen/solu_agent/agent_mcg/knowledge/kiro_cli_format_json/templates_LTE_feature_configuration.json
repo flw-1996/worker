@@ -1,0 +1,131 @@
+{
+  "LTE_VoLTE_TEMPLATES": {
+    "enable_VoLTE_related_licenses": "# 打开VoLTE相关的license | enable VoLTE related licenses\n\n        # CXC4011258 - Variable SR and CQI Periodicity\n        # CXC4011064 - Delay-Based Scheduling and Grant Estimation\n        # CXC4010618 - GERAN Session Continuity Coverage-Triggered\n        # CXC4011346 - SRVCC Handover to GERAN\n        # CXC4010723 - Multiple Radio Bearers per User\n        # CXC4011061 - Dynamic QoS Modification\n        # CXC4010959 - QoS-Aware Scheduler\n        # CXC4010961 - RLC in Unacknowledged Mode\n        # CXC4010990 - Robust Header Compression\n        # CXC4010912 - Efficient DRX/DTX for Connected UE\n        # CXC4011050 - TCP Optimization\n        # CXC4011327 - Service Specific DRX\n        \n        set CXC4011258 featureState 1\n        set CXC4011064 featureState 1\n        set CXC4010618 featureState 1\n        set CXC4011346 featureState 1\n        set CXC4010723 featureState 1\n        set CXC4011061 featureState 1\n        set CXC4010959 featureState 1\n        set CXC4010961 featureState 1\n        set CXC4010990 featureState 1\n        set CXC4010912 featureState 1\n        set CXC4011050 featureState 1\n        set CXC4011327 featureState 1\n        ",
+    "config_VoLTE_related_MOMs": "# 配置VoLTE相关的MOM参数| config VoLTE related MOMs\n\n        set QciTable=default,QciProfilePredefined=qci1 pdcpSNLength 7\n        set QciTable=default,QciProfilePredefined=qci1 rlcMode 1\n        set QciTable=default,QciProfilePredefined=qci1 rlcSNLength 5\n        set QciTable=default,QciProfilePredefined=qci1 servicetype 1\n        set QciTable=default,QciProfilePredefined=qci1 schedulingAlgorithm 6\n        set QciTable=default,QciProfilePredefined=qci1 rohcEnabled true\n        set QciTable=default,QciProfilePredefined=qci5 aqmMode 0\n        set QciTable=default,QciProfilePredefined=qci5 absPrioOverride 1\n        set . noOfPucchSrUsers 100\n        set . noOfPucchCqiUsers 100\n        "
+  },
+  "LTE_Broadcast_eMBMS_TEMPLATES": {
+    "enable_Boradcast_eMBMS_related_licenses": "# 打开LTE Boradcast(eMBMS)相关的license | enable LTE Boradcast(eMBMS) licenses\n\n        # CXC4011558 - Activate the MBMS Multi-Carrier Support\n        # CXC4011365 - Activate LTE Broadcast\n        # CXC4011555 - Activate Internal MCE\n        # CXC4011618 - Activate SIB16 Time Information Broadcast\n        # CXC4040008 - Activate PTP Slave for Time and Phase Synchronization\n\n        \n        set CXC4011558 featureState 1\n        set CXC4011365 featureState 1\n        set CXC4011555 featureState 1\n        set CXC4011618 featureState 1\n        set CXC4040008 featureState 1\n        ",
+    "config_Broadcast_eMBMS_related_MOMs": "# 配置LTE Boradcast(eMBMS)相关的MOM参数| config LTE Boradcast(eMBMS) related MOMs\n\n        set . timeAndPhaseSynchAlignment true\n        set . timePhaseMaxDeviationSib16 100\n        set . frameStartOffset 0\n        set EUtranCellFDD mappingInfo mappingInfoSIB13=1\n        set EUtranCellFDD mappingInfo mappingInfoSIB15=1\n        set EUtranCellFDD mappingInfo mappingInfoSIB16=1\n\n        cr ManagedElement=1,MceFunction=1\n        cr ManagedElement=1,MceFunction=1,TermPointToMmeM3=1\n        set ManagedElement=1,MceFunction=1,TermPointToMmeM3=1 ipAddress1 10.163.43.13\n        set ManagedElement=1,MceFunction=1,TermPointToMmeM3=1 administrativeState 1\n\n        cr ManagedElement=1,ENodeBFunction=1,Mbms=1\n        set ENodeBFunction=1,Mbms=1 m1IpInterfaceRef Transport=1,Router=Traffic,InterfaceIPv4=Traffic\n\n        crn ManagedElement=1,ENodeBFunction=1,Mbms=1,MbsfnArea=1\n        mbsfnAreaIdentity 10\n        signallingMCS 7\n        end\n        crn ManagedElement=1,ENodeBFunction=1,Mbms=1,MbsfnArea=2\n        mbsfnAreaIdentity 11\n        signallingMCS 7\n        end\n        deb ManagedElement=1,ENodeBFunction=1,Mbms=1,MbsfnArea=1\n        deb ManagedElement=1,ENodeBFunction=1,Mbms=1,MbsfnArea=2\n        set Mbms=1,MbsfnArea=1 serviceAreaId 89 90\n        set Mbms=1,MbsfnArea=2 serviceAreaId 91 92 \n\n        set ManagedElement=1,ENodeBFunction=1,Mbms=1,MbsfnArea=1 commonSFAllocList radioframeAllocationPeriod=1,radioframeAllocationOffset=0,subframeAllocation=1,subframeAllocationOneFrame=111111,subframeAllocationFourFrame=000000000000000000000000\n        set ManagedElement=1,ENodeBFunction=1,Mbms=1,MbsfnArea=2 commonSFAllocList radioframeAllocationPeriod=1,radioframeAllocationOffset=0,subframeAllocation=1,subframeAllocationOneFrame=111111,subframeAllocationFourFrame=000000000000000000000000\n\n        crn ManagedElement=1,ENodeBFunction=1,Mbms=1,MbsfnArea=1,PmchMch=1\n        dataMcs 14\n        end\n        crn ManagedElement=1,ENodeBFunction=1,Mbms=1,MbsfnArea=2,PmchMch=1\n        dataMcs 14\n        end\n        set ENodeBFunction=1,Mbms=1,MbsfnArea=1,PmchMch=1 sfAllocEnd 95\n        set ENodeBFunction=1,Mbms=1,MbsfnArea=2,PmchMch=1 sfAllocEnd 191\n\n        crn ManagedElement=1,ENodeBFunction=1,Mbms=1,MbsfnArea=1,PmchMch=1,MbmsService=1\n        tgmiList mcc=460,mnc=99,mncLength=2,serviceId=15728647\n        logicalChannelIdentity 1\n        end\n        crn ManagedElement=1,ENodeBFunction=1,Mbms=1,MbsfnArea=2,PmchMch=1,MbmsService=1\n        tgmiList mcc=460,mnc=99,mncLength=2,serviceId=15728649\n        logicalChannelIdentity 1\n        end\n\n        crn ManagedElement=1,ENodeBFunction=1,Mbms=1,MbsfnArea=1,MbsfnAreaCellRelation=FDD1\n        mbsfnAreaCellRef ENodeBFunction=1,EUtranCellFDD=1\n        isReservedCell false\n        end\n        crn ManagedElement=1,ENodeBFunction=1,Mbms=1,MbsfnArea=2,MbsfnAreaCellRelation=FDD2\n        mbsfnAreaCellRef ENodeBFunction=1,EUtranCellFDD=2\n        isReservedCell false\n        end\n\n        set1 . neighCellConfig 0\n\n        "
+  },
+  "LTE_TDD_TM8_SRS_MU_MIMO_TEMPLATES": {
+    "enable_LTE_TDD_MU_MIMO_related_licenses": "# 打开LTE TDD TM8 SRS MUMIMO相关的license(DL 12/UL 8 layer) | enable LTE TDD Cell TM8 SRS MUMIMO licenses(DL 12/UL 8 layer)\n\n        # CXC4012183 - Activate Multiuser MIMO Downlink\n        # CXC4011943 - Activate Multiuser MIMO Uplink\n        # CXC4010319 - Activate Interference  Rejection Combining\n        # CXC4011074 - Deactivate Uplink Frequency-Selective Scheduling\n        # CXC4011255 - Deactivate Downlink Frequency-Selective Scheduling\n        # CXC4012023 - Deactivate UpPTS Interference Reporting\n        # CXC4011482 - Activate Enhanced PDCCH Link Adaptation\n        # CXC4011515 - Activate PDCCH Power Boost\n        # CXC4011946 - Activate Uplink 64QAM\n        # CXC4011969 - Activate Downlink 256QAM\n        \n        set CXC4012183 featureState 1\n        set CXC4011943 featureState 1\n        set CXC4010319 featureState 1\n        set CXC4011074 featureState 0\n        set CXC4011255 featureState 0\n        set CXC4012023 featureState 0\n        set CXC4011482 featureState 1\n        set CXC4011515 featureState 1\n        set CXC4011946 featureState 1\n        set CXC4011969 featureState 1\n        ",
+    "config_LTE_TDD_MU_MIMO_related_MOMs": "# 配置LTE TDD TM8 SRS MUMIMO相关的MOM参数(DL 12/UL 8 layer)| config LTE TDD TM8 SRS MUMIMO related MOMs(DL 12/UL 8 layer)\n\n        bl cell\n        set . dl256QamEnabled true\n        set . ul64qamEnabled true\n        set . transmissionMode 8\n        set . ulSrsEnable true\n        set . srsAllocationV2TddAasEnabled true\n        set . dlMaxMuMimoLayers 12\n        set . ulMaxMuMimoLayers 8\n        set . pdcchCfiMode 0\n        "
+  },
+  "LTE_enable_3DS": {
+    "enable_3DS": "# function: enable Digital Sectorization with 3DS\n\n        set CXC4012254 featureState 1\n        set CXC4012369 featureState 1\n        set SectorCarrier=1 sectorCarrierType 3\n        set SectorCarrier=2 sectorCarrierType 4\n        set SectorCarrier=3 sectorCarrierType 5\n        "
+  },
+  "LTE_enable_2DS": {
+    "enable_2DS": "# function: enable Digital Sectorization with 3DS\n\n        set CXC4012254 featureState 1\n        set CXC4012369 featureState 1\n        set SectorCarrier=1 sectorCarrierType 1\n        set SectorCarrier=2 sectorCarrierType 2\n        "
+  },
+  "LTE_enable_4DS": {
+    "enable_4DS": "# function: enable Digital Sectorization with 3DS\n\n        set CXC4012254 featureState 1\n        set CXC4012369 featureState 1\n        set CXC4012791 featureState 1\n        "
+  },
+  "LTE_disable_Digital_Sectorization": {
+    "disable_Digital_Sectorization": "# function: disable Digital Sectorization\n\n        set CXC4012369 featureState 0\n        set CXC4012791 featureState 0\n        "
+  },
+  "LTE_config_sectorShape": {
+    "config_sectorShape": "# function: configure sector shape, 0=MACRO, 1=HIGHRISE, 2=HOTSPOT, 3=MACRO_NARROW, 4=MACRO_WIDE, 5=MACRO_2LOBE, 6=MACRO_NARROW_H33\n\n        set SectorCarrier=<scId|1> sectorShape <sectorShape|0>\n        "
+  },
+  "LTE_config_verticalTaperType": {
+    "config_LTE_verticalTaperType ": "# function: configure vertical taper type to reduce upper side-lobes in elevation beamforming, 0=NO_TAPERING, 1=TYPE1, 2=TYPE2, 3=TYPE3, 4=TYPE4, 5=TYPE5. Only for AAS radios with digital tilt.\n\n        set SectorCarrier=<scId|1> verticalTaperType <verticalTaperType|0>\n        "
+  },
+  "LTE_enable_UL_64QAM": {
+    "enable_UL_64QAM": "# function: enable uplink 64QAM\n\n        set CXC4011946 featureState 1\n        set . ul64qamEnabled true\n        "
+  },
+  "LTE_disable_UL_64QAM": {
+    "disable_UL_64QAM": "# function: disable uplink 64QAM\n\n        set CXC4011946 featureState 0\n        set . ul64qamEnabled false\n        "
+  },
+  "LTE_enable_DL_256QAM": {
+    "enable_DL_256QAM": "# function: enable downlink 256QAM\n\n        set CXC4011969 featureState 1\n        set . dl256QamEnabled true\n        "
+  },
+  "LTE_disable_DL_256QAM": {
+    "disable_DL_256QAM": "# function: disable downlink 256QAM\n\n        set CXC4011969 featureState 0\n        set . dl256QamEnabled false\n        "
+  },
+  "LTE_enable_UL_256QAM": {
+    "enable_UL_256QAM": "# function: enable uplink 256QAM\n\n        set CXC4012344 featureState 1\n        set . ul256QamEnabled true\n        "
+  },
+  "LTE_disable_UL_256QAM": {
+    "disable_UL_256QAM": "# function: disable uplink 256QAM\n\n        set CXC4012344 featureState 0\n        set . ul256QamEnabled false\n        "
+  },
+  "LTE_enable_Dual_Antenna_DL": {
+    "enable_Dual_Antenna_DL": "# function: enable Dual-Antenna Downlink Performance Package\n\n        set CXC4010609 featureState 1\n        "
+  },
+  "LTE_enable_4x2_Quad_Antenna_DL": {
+    "enable_4x2_Quad_Antenna_DL": "# function: enable 4x2 Quad Antenna Downlink, requires Dual-Antenna DL first\n\n        set CXC4010609 featureState 1\n        set CXC4011427 featureState 1\n        "
+  },
+  "LTE_enable_4x4_Quad_Antenna_DL": {
+    "enable_4x4_Quad_Antenna_DL": "# function: enable 4x4 Quad Antenna Downlink, requires 4x2 Quad Antenna DL first\n\n        set CXC4011427 featureState 1\n        set CXC4011667 featureState 1\n        "
+  },
+  "LTE_enable_Octal_Antenna_UL": {
+    "enable_Octal_Antenna_UL": "# function: enable Octal Antenna Uplink Performance Package\n\n        set CXC4011254 featureState 1\n        "
+  },
+  "LTE_enable_TM9_8x2_Octal_DL": {
+    "enable_TM9_8x2_Octal_DL": "# function: enable TM9 8x2 Octal Antenna DL, requires Octal Antenna UL first\n\n        set CXC4011254 featureState 1\n        set CXC4011840 featureState 1\n        set . transmissionMode 9\n        set . csiRsConfigType8TxFDD\n        "
+  },
+  "LTE_enable_TM9_8x4_Octal_DL": {
+    "enable_TM9_8x4_Octal_DL": "# function: enable TM9 8x4 Octal Antenna DL, requires TM9 8x2 first\n\n        set CXC4011254 featureState 1\n        set CXC4011840 featureState 1\n        set CXC4012198 featureState 1\n        set . noOfTxAntennas 8\n        "
+  },
+  "LTE_enable_TM9_AAS_TDD": {
+    "enable_TM9_AAS_TDD": "# function: enable TM9 with AAS TDD, disable other TM9 licenses\n\n        set CXC4011840 featureState 0\n        set CXC4012198 featureState 0\n        set CXC4012212 featureState 0\n        set CXC4012421 featureState 1\n        set . tm9Allowed 1\n        "
+  },
+  "LTE_disable_TM9_AAS_TDD": {
+    "disable_TM9_AAS_TDD": "# function: disable TM9 with AAS TDD\n\n        set CXC4012421 featureState 0\n        set . tm9Allowed 0\n        "
+  },
+  "LTE_enable_TM9_AAS_FDD": {
+    "enable_TM9_AAS_FDD": "# function: enable TM9 with AAS FDD, enables LTE CSI-RS\n\n        set CXC4012243 featureState 1\n        set . tm9Allowed 1\n        "
+  },
+  "LTE_disable_TM9_AAS_FDD": {
+    "disable_TM9_AAS_FDD": "# function: disable TM9 with AAS FDD\n\n        set CXC4012243 featureState 0\n        set . tm9Allowed 0\n        "
+  },
+  "LTE_enable_AILG": {
+    "enable_LTE_AILG": "# function: enable LTE AILG (Adaptive Interference Load Generator)\n\n        set CXC4010955 featureState 1\n        cr ENodeBFunction=1,AirIfLoadProfile=1\n        set ENodeBFunction=1,AirIfLoadProfile=1 dlPrbLoadLevel 100\n        set ENodeBFunction=1,EUtranCellFDD=<cellName|Cell1> ailgref ENodeBFunction=1,AirIfLoadProfile=1\n        deb cell\n        "
+  },
+  "LTE_start_AILG": {
+    "start_LTE_AILG": "# function: start LTE AILG\n\n        acc ENodeBFunction=1,EUtranCellFDD=<cellName|Cell1> startailg\n        "
+  },
+  "LTE_stop_AILG": {
+    "stop_LTE_AILG": "# function: stop LTE AILG\n\n        acc ENodeBFunction=1,EUtranCellFDD=<cellName|Cell1> stopailg\n        "
+  },
+  "LTE_config_digitalTilt": {
+    "config_LTE_digitalTilt": "# function: configure LTE digitalTilt, supportedTiltRange [20-120]\n\n        bl cell\n        set SectorCarrier=<scId|1> digitalTilt <digitalTilt|30>\n        deb cell\n        "
+  },
+  "LTE_enable_Carrier_Aggregation": {
+    "enable_LTE_Carrier_Aggregation": "# function: enable LTE Carrier Aggregation, note: please enable license according to test requirements, whether it's DL 2CC, 3CC, or up to 7CC, FDD+TDD, or UL CA\n\n        set CXC4011476 featureState 1\n        set CXC4011714 featureState 1\n        set CXC4011980 featureState 1\n        set CXC4011981 featureState 1\n        set CXC4012345 featureState 1\n        set CXC4012346 featureState 1\n        set CXC4011922 featureState 1\n        set CXC4011973 featureState 1\n        "
+  },
+  "LTE_disable_Carrier_Aggregation": {
+    "disable_LTE_Carrier_Aggregation": "# function: disable LTE Carrier Aggregation, note: please disable license according to test requirements, whether it's DL 2CC, 3CC, or up to 7CC, FDD+TDD, or UL CA\n\n        set CXC4011476 featureState 0\n        set CXC4011714 featureState 0\n        set CXC4011980 featureState 0\n        set CXC4011981 featureState 0\n        set CXC4012345 featureState 0\n        set CXC4012346 featureState 0\n        set CXC4011922 featureState 0\n        set CXC4011973 featureState 0\n        "
+  },
+  "LTE_enable_TM9_ModeSwitching": {
+    "enable_LTE_TM9_ModeSwitching": "# function: enable LTE TM9 ModeSwitching, note: TM9 enable is the prerequisite, and for FDD it's TM9-TM4 switching, for TDD it's TM9-TM3 switching\n\n        set CXC4012212 featureState 1\n        set . tm9ModeSwitchingEnabled true\n        "
+  },
+  "LTE_disable_TM9_ModeSwitching": {
+    "disable_LTE_TM9_ModeSwitching": "# function: disable LTE TM9 ModeSwitching\n\n        set CXC4012212 featureState 0\n        set . tm9ModeSwitchingEnabled false\n        "
+  },
+  "LTE_configure_TM9_mode": {
+    "configure_LTE_TM9_mode": "# function:\n\n        # TDD pattern depends on your configuration\n        setm . tddUlDlPattern=2 tddSpecialSlotPattern=7\n        # (DL256QAM)\n        set CXC4011969 featureState 1\n        set EUtranCell dl256QamEnabled true\n        # (UL64QAM)\n        set CXC4011946 featureState 1\n        set EUtranCell ul64qamEnabled true\n        # (UL256QAM)\n        set CXC4012344 featureState 1\n        set EUtranCell ul256qamEnabled true\n        set . transmissionMode 9\n        set . csiRsEnabled true\n        set . tm9Allowed true\n        set CXC4012421 featureState 1\n        # (MACRO)\n        set . sectorShape  0\n        #Enable mandatory license for TM9\n        #Octal Antenna Uplink Performance Package\n        set SystemFunctions=1,Lm=1,FeatureState=CXC4011254 featureState 1\n        #TM9 8x2 Octal Antenna Downlink Performance Package\n        set SystemFunctions=1,Lm=1,FeatureState=CXC4011840 featureState 1\n        "
+  },
+  "LTE_enable_Intelligent_Power_Emission_Control": {
+    "enable_LTE_Intelligent_Power_Emission_Control": "#function: enable LTE MR7304 SP4: Intelligent Power Emission Control\n\n        crn ManagedElement=1,ENodeBFunction=1,SectorCarrier=1,PowerBackoff=1\n        powerBackoffEnabled true\n        powerBackoffAvgTime 360\n        powerBackoffThresh 500\n        end\n        set CXC4012486 featureState 1\n        set CXC4012111 featureState 1\n        set CXC4011983 featureState 1\n        set CXC4012034 featureState 1\n        set CXC4012020 featureState 1\n        "
+  },
+  "LTE_enable_Cell_basic_EIRP_and_CBRS_setting": {
+    "enable_LTE_Cell_basic_EIRP_and_CBRS_setting": "#function: LTE Cell basic EIRP and CBRS setting\n\n        bl cell\n        set . cbrsCell  true\n        accn EUtranCellTDD setCbrsTxExpireTime 90000\n        set . maxAllowedEirpPsd 3477\n        deb cell\n        "
+  },
+  "LTE_enable_PDCCH_Power_Boost": {
+    "enable_LTE_PDCCH_Power_Boost": "# function: enable LTE PDCCH Power Boost\n\n        bl cell\n        set CXC4011515 featureState 1  \n        set CXC4011482 featurestate 1\n        set . pdcchCongCtrlParamEnabled true\n        set . pdcchPowerBoostMax  <pdcchPowerBoostMax|6>\n        set . pdcchPowerBoostMaxCong <pdcchPowerBoostMaxCong|6> \n        deb cell\n        "
+  },
+  "LTE_enable_feature_Adjustable_CRS_Power": {
+    "enable_LTE_feature_Adjustable_CRS_Power": "#function: LTE feature Adjustable CRS Power\n\n        bl cell\n        set  CXC4011480 featureState 1  \n        set . adjustCrsPowerEnhEnabled true\n        deb cell\n        "
+  },
+  "LTE_enable_SRS_based_TM8_SU_MIMO": {
+    "LTE_enable_SRS_based_TM8_SU_MIMO": "#function: set TDD pattern and power etc. as requested\n\n        bl cell\n        set CXC4011969 featureState 1\n        set CXC4011946 featureState 1\n        set . dl256QamEnabled true\n        set . ul64qamEnabled true\n        set . ul256qamEnabled true\n        set . transmissionMode 8\n        set . ulSrsEnable true\n        set . srsAllocationV2TddAasEnabled true\n        deb cell\n        "
+  },
+  "LTE_enable_SRS_based_TM8_MU_MIMO": {
+    "LTE_enable_SRS_based_TM8_SU_MIMO": "#function: set TDD pattern and power etc. as requested\n\n        bl cell\n        set CXC4011969 featureState 1\n        set CXC4011946 featureState 1\n        set . dl256QamEnabled true\n        set . ul64qamEnabled true\n        set . ul256qamEnabled true\n        set . transmissionMode 8\n        set . ulSrsEnable true\n        set . srsAllocationV2TddAasEnabled true\n        \n        SC: 229:2100,230:1048,2346:1800,257:2000\n        set CXC4012257 featureState 1\n        set CXC4012185 featureState 1\n        set CXC4012183 featureState 1\n        set CXC4010319 featureState 1\n        set CXC4011074 featureState 0\n        set CXC4011255 featureState 0\n        set CXC4012023 featureState 0\n        set CXC4011482 featureState 1\n        set CXC4011515 featureState 1\n        set CXC4011714 featureState 0\n        set . tm8ModeSwitchingEnabled false\n        set . pdcchCfiMode 0\n        set . sectorShape 2\n        set . noOfPucchSrUsers 24\n        set . noOfPucchCqiUsers 24\n        set . dlMaxMuMimoLayers 8\n        set . ulMaxMuMimoLayers 4\n        deb cell\n        "
+  },
+  "LTE_PDCCH_Power_Boost_configuration": {
+    "LTE_PDCCH_Power_Boost_configuration": "# function: configure LTE cell with PDCCH Power Boost and enable trace logs\n\n        crn ENodeBFunction=1,SectorCarrier=1\n        sectorFunctionRef NodeSupport=1,SectorEquipmentFunction=AAS-1\n        end\n        \n        crn ENodeBFunction=1,EUtranCellFDD=B66\n        earfcndl 66486\n        earfcnul 132022\n        cellId 1\n        physicalLayerCellIdGroup 161\n        physicalLayerSubCellId 0\n        tac 8448\n        cellDefinedPrimaryPlmnId d\n        sectorCarrierRef ENodeBFunction=1,SectorCarrier=1\n        dlChannelBandwidth 10000\n        ulChannelBandwidth 10000\n        additionalPlmnList d\n        additionalPlmnReservedList d\n        end\n        \n        crn ENodeBFunction=1,EUtraNetwork=1,EUtranFrequency=66486\n        arfcnValueEUtranDl 66486\n        end\n        \n        crn ENodeBFunction=1,EUtranCellFDD=B66,EUtranFreqRelation=B66\n        eutranFrequencyRef ENodeBFunction=1,EUtraNetwork=1,EUtranFrequency=66486\n        cellReselectionPriority 7\n        end\n        \n        cr ENodeBFunction=1,TermPointToMme=1\n        set ENodeBFunction=1,TermPointToMme=1 ipAddress1 10.163.41.97\n        deb ENodeBFunction=1,TermPointToMme=1\n        \n        set . dl256QamEnabled true\n        set . ul256QamEnabled true\n        set . transmissionmode 3\n        set . pdcchCfiMode 5\n        set . sectorShape 0\n        set . verticalTaperType 4\n        \n        # PDCCH Power Boost (LTEFDD/TDD)\n        set CXC4011515 featureState 1\n        # Enhanced PDCCH Link Adaptation\n        set CXC4011482 featurestate 1\n        set . pdcchCongCtrlParamEnabled true\n        # Range:0 to 6\n        set . pdcchPowerBoostMax 6\n        # Range:0 to 6\n        set . pdcchPowerBoostMaxCong 6\n        \n        \n        # useful traces for verification\n        bbte @LRAT log enable bbEqm00000* UPCDL.146\n        bbte @LRAT log enable bbEqm00000* UPCDL.1695\n        bbte @LRAT log enable bbEqm00000* UPCDL.235\n        bbte @LRAT log enable bbEqm00000* UPCDL.2368\n        bbte @LRAT log enable bbEqm00000* UPCDL.459\n        bbte @LRAT log enable bbEqm00000* UPCDL.460\n        bbte @LRAT log enable bbEqm00000* UPCDL.478\n        bbte @LRAT log enable bbEqm00000* UPCDL.479\n        "
+  },
+  "LTE_CRS_Power_Boost_configuration": {
+    "LTE_CRS_Power_Boost_configuration": "# function: configure LTE cell with Adjustable CRS Power\n\n        crn ENodeBFunction=1,SectorCarrier=1\n        sectorFunctionRef NodeSupport=1,SectorEquipmentFunction=AAS-1\n        end\n        \n        crn ENodeBFunction=1,EUtranCellFDD=Cell1_B25_20MHz\n        earfcndl 8140\n        earfcnul 26140\n        cellId 1\n        physicalLayerCellIdGroup 161\n        physicalLayerSubCellId 0\n        tac 1\n        cellDefinedPrimaryPlmnId d\n        sectorCarrierRef ENodeBFunction=1,SectorCarrier=1\n        dlChannelBandwidth 20000\n        ulChannelBandwidth 20000\n        additionalPlmnList d\n        additionalPlmnReservedList d\n        end\n        \n        crn ENodeBFunction=1,EUtraNetwork=1,EUtranFrequency=8140\n        arfcnValueEUtranDl 8140\n        end\n        \n        crn ENodeBFunction=1,EUtranCellFDD=Cell1_B25_20MHz,EUtranFreqRelation=Cell1_B25_20MHz\n        eutranFrequencyRef ENodeBFunction=1,EUtraNetwork=1,EUtranFrequency=8140\n        cellReselectionPriority 7\n        end\n        \n        # enable Adjustable CRS Power\n        set . adjustCrsPowerEnhEnabled true\n        # set crsGain 300（3db）\n        set . crsGain 300\n        "
+  }
+}

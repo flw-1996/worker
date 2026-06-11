@@ -1,0 +1,59 @@
+.datetime-picker {
+    display: flex;
+    /* 使用 flexbox 布局 */
+    align-items: center;
+    /* 垂直居中对齐 */
+    gap: 10px;
+    /* 添加间距 */
+    width: 100%;
+}
+
+.datetime-picker .datepicker,
+.datetime-picker .timepicker {
+    /* 针对 TimePicker 的样式 */
+    flex: 1;
+    /* 使两个组件平分空间 */
+}
+
+.dark .time-picker,
+.light .time-picker {
+    margin: 0 !important;
+}
+
+.dark .time-picker .tp-select.tp-single-select .tp-select-current,
+.light .time-picker .tp-select.tp-single-select .tp-select-current {
+    min-width: max-content !important;
+}
+
+.light .datepicker {
+    background: #fafafa !important;
+    color:  #242424;
+}
+
+.dark .datepicker {
+    background: #242424 !important;
+    color: #f2f2f2;
+}
+
+.dark .datepicker,
+.light .datepicker {
+    width: 100% !important;
+    border-radius: 0;
+    border: 1px solid #878787;
+
+    :focus {
+        border-color: #a56ebe !important;
+        box-shadow: none;
+        border-radius: 0
+    }
+
+    :focus-within {
+        border-color: #a56ebe !important;
+        box-shadow: none;
+        border-radius: 0
+    }
+}
+
+.ant-picker-range .ant-picker-active-bar {
+    background-color: #a56ebe !important;
+}

@@ -1,0 +1,23 @@
+{
+  "AAS_Mute_Branch_to_Degrade_Cell": {
+    "Mute Branch to Degrade Cell": "#function: Mute branch to degrade cell\n#step1: check branch status\n#step2: check threshold\n#step3: check current temperature\n#step4: set mute branch threshold to 40°\n\n        lh ru tc dump\n        lh ru tc sensor getlimit mibTempSv:2\n        lh ru ts r | grep mibtemp\n        lh ru tc sensor setlimit mibTempSv:2 300 400 1150\n        "
+  },
+  "AAS_Trigger_High_Temperature_Alarm": {
+    "Trigger High Temperature Alarm": "#function: Trigger high temperature alarm\n#step1: check current temperature\n#step2: check current threshold\n#step3: set high temp threshold to 0°, low temp threshold to -43°\n#step4: check alarms on radio and llog\n\n        lh ru ts r | grep -i temp\n        lh ru eqpm svte get PaFinal:30\n        lh ru eqpm svte set PaFinal:30 0 -5 -300 -430\n        lh ru fm getfaults detail\n        lh ru llog -l\n        "
+  },
+  "AAS_enable_AAS_UL_SBPS_function": {
+    "enable_AAS_UL_SBPS_function": "#function: UL SBPS feature开关/查询当前状态\n\n        lhsh <fruId|fru_2048> rxm sbps all dump | grep -E 'currentState|SbpsService|isSbpsCapable|carrierId'\"\n        lhsh <fruId|fru_2048> rxm brc all sbps-enable\n        "
+  },
+  "AAS_disable_AAS_UL_SBPS_function": {
+    "disable_AAS_UL_SBPS_function": "#function: UL SBPS feature开关/查询当前状态\n\n        lhsh <fruId|fru_2048> rxm sbps all dump | grep -E 'currentState|SbpsService|isSbpsCapable|carrierId'\"\n        lhsh <fruId|fru_2048> rxm brc all sbps-disable\n        "
+  },
+  "Radio_Introduce_low_DC_voltage_indication_for_DU_TEMPLATES": {
+    "enable_low_DC_voltage_indication": "#step 1: 如何配置 | how to enable indication\n\n        get EnergyMeter lowDcInputVoltageNotification\n        acl FieldReplaceableUnit=DU,EnergyMeter=1\n        accn FieldReplaceableUnit=DU,EnergyMeter=1 configureLowDcInputVoltageNotification 5 -430 -600 50 50\n        get EnergyMeter lowDcInputVoltageNotification\n        ",
+    "trigger_low_DC_voltage_indication": "#step 2: 如何触发并检查告警| how to trigger indication via coli command, then check alarm\n\n        upmivoltage set -40000\n        alt\n        ",
+    "cease_low_DC_voltage_indication": "#step 3: 告警消除| cease alarm\n\n        upmivoltage reset\n        alt\n        "
+  },
+  "ABS_Configuration": {
+    "disable_ABS": "#function: 关闭ABS | Disable Antenna Branch Supervision\n#note: 0: enable HW Supervision based ABS; 1: enable power based ABS; 2: enable SNR based ABS; 3: enable power based ABS with production DB\n\n        lh ru db prod copy /brSup/dl/enableAntennaBranchSv\n        lh ru db prod copy /brSup/ul/enableAntennaBranchSv\n        lh ru db write /brSup/dl/enableAntennaBranchSv 0\n        lh ru db write /brSup/ul/enableAntennaBranchSv 0\n        lh ru db prod save\n        lh ru restart\n        ",
+    "check_ABS": "#function: 查看ABS | Check ABS status\n\n        lh ru db list /*/enableAntennaBranchSv\n        "
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "configure_CADL_license": {
+    "configure_CADL_license": "# function: basic DL CA license Configuration\n\n        set SystemFunctions=1,Lm=1,FeatureState=CXC4011476 featureState 1  \n        set SystemFunctions=1,Lm=1,FeatureState=CXC4011559 featureState 1\n        set SystemFunctions=1,Lm=1,FeatureState=CXC4012034 featureState 1\n        set SystemFunctions=1,Lm=1,FeatureState=CXC4012477 featurestate 1\n        set SystemFunctions=1,Lm=1,FeatureState=CXC4012478 featurestate 1\n        set SystemFunctions=1,Lm=1,FeatureState=CXC4012570 featurestate 1\n        "
+  },
+  "Create_IDL_D_port": {
+    "Create_IDL_D_port": "# function: Create the IDL_D port on node\n\n        cr FieldReplaceableUnit=BB-1,TnPort=TN_IDL_D_1\n        "
+  },
+  "Create_etherport_of_IDL_D": {
+    "Create_etherport_of_IDL_D": "# function: Create etherport of IDL_D on node\n\n        crn Transport=1,EthernetPort=TN_IDL_D_1\n        encapsulation FieldReplaceableUnit=BPU-1,TnPort=TN_IDL_D_1\n        autoNegEnable false\n        admOperatingMode 9\n        End\n        "
+  },
+  "Create_IDL_C_port": {
+    "Create_IDL_C_port": "# function: Create the IDL_D port on node\n\n        scr FieldReplaceableUnit=BB-1,TnPort=TN_IDL_C_1\n        "
+  },
+  "Create_etherport_of_IDL_C": {
+    "Create_etherport_of_IDL_C": "# function: Create etherport of IDL_C on node\n\n        crn Transport=1,EthernetPort=TN_IDL_C_1\n        encapsulation FieldReplaceableUnit=BPU-1,TnPort=TN_IDL_C_1\n        autoNegEnable false\n        admOperatingMode 9\n        End\n        "
+  },
+  "enable_etherport": {
+    "enable_etherport": "# function: enable_etherport\n\n        deb Transport=1,EthernetPort=TN_IDL_D_1\n        deb Transport=1,EthernetPort=TN_IDL_C_1\n        "
+  },
+  "Create_sctp_endpoint": {
+    "Create_sctp_endpoint": "# function: Createsctp endpoint XN\n\n        cr Transport=1,SctpEndpoint=Xn  \n        cr GNBCUCPFunction=1,EndpointResource=1,LocalSctpEndpoint=XN\n        "
+  },
+  "Create_the_termpoint_toXgNB": {
+    "Create_the_termpoint_toXgNB": "# function:Create ExtGNBDUPartnerFunction\n\n        cr GNBDUFunction=1,ExtGNBDUPartnerFunction=X \n        cr GNBCUCPFunction=1,NRnetwork=1,ExternalGNBCUCPFunction=X\n        cr GNBCUCPFunction=1,NRnetwork=1,ExternalGNBCUCPFunction=X,TermPointToGNodeB=X\n        "
+  },
+  "Set_vlanport_IDL_D": {
+    "Set_vlanport_IDL_D": "# function: Configuration the vlanport of termpoint\n\n        set GNBDUFunction=1,ExtGNBDUPartnerFunction=X caVlanPortRef VlanPort=TN_IDL_D_1\n        "
+  },
+  "Set_vlanport_IDL_C": {
+    "Set_vlanport_IDL_C": "# function: Configuration the vlanport of termpoint\n\n        set GNBDUFunction=1,ExtGNBDUPartnerFunction=X caVlanPortRef VlanPort=TN_IDL_C_1\n        "
+  },
+  "Create_Freqrelation": {
+    "Create_Freqrelation": "# function: configure freqrelation=X\n\n        cr GNBCUCPFunction=1,NRCellCU=<cellId>,NRFreqRelation=X\n        "
+  },
+  "Create_cellrelation": {
+    "Create_cellrelation": "# function: configure cellrelation=X\n\n        cr GNBCUCPFunction=1,NRCellCU=<cellId>,NRcellRelation=X\n        "
+  },
+  "set_CA_relation_with_DLUL": {
+    "set_CA_relation_with_DLUL": "# function: Configure cellrelation CA\n\n        set GNBCUCPFunction=1,NRCellCU=<cellId>,NRCellRelation=X coverageIndicator 2\n        set GNBCUCPFunction=1,NRCellCU=<cellId>,NRCellRelation=X  sCellCandidate 1\n        "
+  },
+  "get_intermelink_status": {
+    "get_intermelink_status": "# function: check the inter gNB cellrelation status\n\n        get ExtGNBDUPartnerFunction=1,InterMeLink\n        "
+  },
+  "get_CA_status": {
+    "get_CA_status": "# function: check the inter gNB cellrelation CA status\n\n        get NRCellCU=<cellId> caStatusActive\n        "
+  },
+  "get_scell_deactive_inactive_threshold": {
+    "get_scell_deactive_inactive_threshold": "# function:check the threshold of scell deactive_inactive\n\n        get CarrierAggregation=1,CaCellMeasProfile=Default,CaCellMeasProfileUeCfg=Base rsrpSCellCoverage threshold\n        "
+  }
+}

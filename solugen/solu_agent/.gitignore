@@ -1,0 +1,10 @@
+.env
+.promptflow/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+.vscode/
+.ericai_authrecord

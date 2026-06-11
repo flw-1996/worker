@@ -1,0 +1,21 @@
+{
+    "token": {
+        "fontFamily": "Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif",
+        "colorBorder": "#878787",
+        "borderRadius": 0,
+        "borderRadiusSM": 0,
+        "colorBgContainer":"transparent",
+        "colorPrimary":"#1174e6"
+    },
+    "components": {
+        "Button": {
+            "borderRadius": 3,
+            "algorithm": true
+        },
+        "Tree":{
+        },
+        "Form":{
+            "verticalLabelPadding": "0 0 4px"
+        }
+    }
+}

@@ -1,0 +1,170 @@
+This document provides instructions for installing, launching, and using the GTMS Uploader Agent in KIRO CLI.
+
+# Introduction
+The GTMS Uploader agent is an intelligent orchestrator that reads test information from Excel template files and uploads them to GTMS (gtms.lmera.ericsson.se). It automates the end-to-end pipeline from Excel parsing to GTMS API interaction.
+
+## Current capabilities:
+  - Create test cases in GTMS from the GTMS_Test_Case_Template Excel file.
+  - Delete existing test cases from GTMS based on System ID in Excel.
+  - Update test case verdicts from the Verdict Excel template.
+  - Validate Excel data before upload (required fields, valid enum values).
+  - Detect existing test cases and offer delete-then-recreate workflow.
+  - Save created Test Case IDs back to the Excel file after creation.
+
+# Prerequisites
+
+- Install and authenticate KIRO CLI
+  - [KIRO CLI Installation Instructions](https://ericsson.sharepoint.com/sites/AutAppDev/SitePages/Amazon-Kiro-CLI-Installation-Instructions.aspx)
+- A valid GTMS account (Ericsson signum and password)
+- Python 3 with `openpyxl` available on the system
+
+# Install GTMS Uploader Agent in KIRO CLI
+Run the installation script from any directory:
+
+```
+curl -fsSLk https://solugen.cnbj.gic.ericsson.se/gtms-uploader/install | bash
+```
+
+## Notes:
+
+1. **Environment Restriction**: This script only runs validly on your E2C server.
+2. **Installation Behavior**: This script creates a symlink from `~/.kiro/agents/gtms-uploader.json` to the shared agent configuration. It will back up any existing agent file before overwriting.
+
+# How to Launch GTMS Uploader Agent
+You can start the agent in two ways:
+
+1. **Directly via KIRO CLI chat mode:**
+
+```
+kiro-cli chat --agent gtms-uploader
+```
+
+2. **From KIRO CLI interactive mode:**
+
+- First run:
+```
+kiro-cli
+```
+
+- Then execute:
+```
+/agent swap gtms-uploader
+```
+
+# How to Use GTMS Uploader Agent
+
+## Supported Operations
+
+The agent supports three workflows:
+
+1. **Create Test Cases** — upload new test cases from a GTMS_Test_Case_Template Excel file.
+2. **Delete Test Cases** — delete test cases from GTMS based on System IDs in the Excel file.
+3. **Update Test Case Verdicts** — update test verdicts from a Verdict Excel template.
+
+## Typical Usage (Create Test Cases)
+
+After launching the agent, request test case creation:
+
+```
+Please help create test cases from /path/to/GTMS_Test_Case_Template.xlsx
+```
+
+The agent will then:
+
+1. **Authenticate** — prompt for your GTMS signum and password, then log in via the GTMS API.
+2. **Parse** the Excel file (sheet: `Test_Cases_Manual`) and extract all test case rows.
+3. **Validate** required fields: Name, System Under Test, Quality Area.
+4. **Detect duplicates** — if rows already have System IDs, the agent asks whether to:
+   - (a) Delete existing and recreate
+   - (b) Skip existing rows and only create new ones
+   - (c) Abort
+5. **Upload** test cases to GTMS via API (delegated to sub-agents for batch processing).
+6. **Save** the created Test Case IDs and System IDs back into the Excel file.
+7. **Report** a summary of successful and failed uploads.
+
+## Typical Usage (Update Verdicts)
+
+```
+Please update test case verdicts from /path/to/Verdict_Template.xlsx
+```
+
+The agent will:
+
+1. **Authenticate** with your GTMS credentials.
+2. **Parse** the verdict Excel (sheet: `Test_Cases_Manual`) extracting Id, Verdict, Log references, Comment, etc.
+3. **Validate** that each row has a valid Id and Verdict value.
+4. **Upload** verdicts to GTMS via API.
+5. **Report** results.
+
+## Typical Usage (Delete Test Cases)
+
+```
+Please delete test cases from /path/to/GTMS_Test_Case_Template.xlsx
+```
+
+The agent will read System IDs from column 23 and delete the corresponding test cases from GTMS.
+
+## Excel Template Fields
+
+### Test Case Creation Template (GTMS_Test_Case_Template)
+
+| Field | Required | Notes |
+|-------|----------|-------|
+| Name Prefix | Optional | TC slogan prefix for numbering |
+| Name | **Required** | Test case slogan |
+| Description | Optional | TC description |
+| Test Instruction | Optional | Detailed test instructions |
+| System Under Test | **Required** | Valid: Unit, Component, Domain (Multi-Component), Module, Node (Managed Element), RAN, Network |
+| Quality Area | **Required** | Valid: Upgrade, Robustness, Capacity, Performance, Stability, Traffic Functionality, System Operation Functionality |
+| Main Requirement | Optional | MR ID(s), format: ID or ID::Slogan |
+| Solution Package | Optional | SP ID(s), format: ID or ID::Slogan |
+| Eridoc Detailed Requirement | Optional | Requirements from Eridoc RS |
+| Eridoc RS link | Optional | Format: `<RS file name>\|<RS file link>` |
+| System Function Group | Optional | Values from option_list sheet |
+| FAJ | Optional | FAJ number(s) |
+| Test Case Owner | Optional | Owning organization |
+| Test Case Owner Details | Optional | Team or person |
+| Test case parameters | Optional | Format: Key::Value per line |
+| Test Case ID | DO NOT MODIFY | Generated by GTMS after creation |
+| System ID | DO NOT MODIFY | Generated by GTMS after creation |
+
+### Verdict Update Template
+
+| Field | Required | Notes |
+|-------|----------|-------|
+| Id | **Required** | GTMS system ID (UUID) |
+| Verdict | **Required** | Valid: SUCCESS, NOT_SET, SKIP, ERROR, NOT_BUILT, ABORTED, TIMEOUT, WARNING, FAILURE, UNSTABLE, DYNAMIC |
+| Log references | Optional | Format: Name::Url per line |
+| Comment | Optional | Free text |
+| IUT | Optional | Implementation Under Test |
+| Ticket List | Optional | MHWeb ticket(s) |
+| Test logs | Optional | Log path(s) |
+| HW Version | Optional | Hardware version(s) |
+
+# How to Upgrade GTMS Uploader Agent
+Currently, upgrading is done by re-installation. The installation script will remove the existing symlink before installing the latest version:
+
+```
+curl -fsSLk https://solugen.cnbj.gic.ericsson.se/gtms-uploader/install | bash
+```
+
+# Common Issues and Troubleshooting
+- **Login failure**:
+    * Verify your signum and password are correct.
+    * If you get a certificate error, the agent will automatically retry with `--cacert ~/certs.pem`. Ensure `~/certs.pem` exists on your system.
+- **Excel parse failure**:
+    * Ensure the Excel file has a sheet named `Test_Cases_Manual`.
+    * Required columns must be present and non-empty for each row.
+- **Validation errors**:
+    * Check that "System Under Test" and "Quality Area" values match the valid options exactly.
+    * The agent will report which rows failed validation and offer to skip or abort.
+- **API 404 errors**:
+    * The agent will automatically query the GTMS Swagger docs to discover correct endpoints.
+- **Existing test cases detected**:
+    * If rows already have System IDs, the agent will ask how to proceed. Choose delete-and-recreate if you want to update them.
+- **Installation failure**:
+    * Verify KIRO CLI is installed and authenticated.
+    * Ensure you are running on your E2C server.
+
+# Contact and Feedback
+For further assistance or unresolved issues, please contact the GTMS Uploader agent maintainers.

@@ -1,0 +1,5 @@
+.env
+.promptflow/
+__pycache__/
+*.json
+*.md

@@ -1,0 +1,48 @@
+{
+    "control_node": {
+        "host": "10.163.233.56",
+        "port": 5555,
+        "command": "nohup ./build/control 10.163.233.56_zjg21_control.txt"
+    },
+    "realbox_nodes": [
+        {
+            "host": "10.163.233.30",
+            "pcap_files": [
+                "/ssd0/realbox_data/field/zhangjiagang/25_04_16/zjgP14024_realbox_21_C31_10ms_150m_faxian3/zjgP14024_realbox_21_C31_10ms_150m_faxian3_JY/04-11_zjgP14024_realbox_21_C31_10ms_150m_faxian3_port0.pcapng",
+                "/ssd0/realbox_data/field/zhangjiagang/25_04_16/zjgP14024_realbox_21_C31_10ms_150m_faxian3/zjgP14024_realbox_21_C31_10ms_150m_faxian3_JY/04-11_zjgP14024_realbox_21_C31_10ms_150m_faxian3_port1.pcapng",
+                "/ssd0/realbox_data/field/zhangjiagang/25_04_16/zjgP14024_realbox_21_C31_10ms_150m_faxian3/zjgP14024_realbox_21_C31_10ms_150m_faxian3_JY/04-11_zjgP14024_realbox_21_C31_10ms_150m_faxian3_port2.pcapng"
+            ]
+        },
+        {
+            "host": "10.163.233.44",
+            "pcap_files": [
+                "/ssd0/realbox_data/field/zhangjiagang/25_04_16/zjgP14024_realbox_21_C31_10ms_150m_faxian3/zjgP14024_realbox_21_C31_10ms_150m_faxian3_HBJ/04-11_zjgP14024_realbox_21_C31_10ms_150m_faxian3_port0.pcapng",
+                "/ssd0/realbox_data/field/zhangjiagang/25_04_16/zjgP14024_realbox_21_C31_10ms_150m_faxian3/zjgP14024_realbox_21_C31_10ms_150m_faxian3_HBJ/04-11_zjgP14024_realbox_21_C31_10ms_150m_faxian3_port1.pcapng",
+                "/ssd0/realbox_data/field/zhangjiagang/25_04_16/zjgP14024_realbox_21_C31_10ms_150m_faxian3/zjgP14024_realbox_21_C31_10ms_150m_faxian3_HBJ/04-11_zjgP14024_realbox_21_C31_10ms_150m_faxian3_port2.pcapng"
+            ]
+        },
+        {
+            "host": "10.163.233.54",
+            "pcap_files":[
+                "/ssd0/realbox_data/field/zhangjiagang/25_04_16/zjgP14024_realbox_21_C31_10ms_150m_faxian3/zjgP14024_realbox_21_C31_10ms_150m_faxian3_WSA/04-11_zjgP14024_realbox_21_C31_10ms_150m_faxian3_port0.pcapng",
+                "/ssd0/realbox_data/field/zhangjiagang/25_04_16/zjgP14024_realbox_21_C31_10ms_150m_faxian3/zjgP14024_realbox_21_C31_10ms_150m_faxian3_WSA/04-11_zjgP14024_realbox_21_C31_10ms_150m_faxian3_port1.pcapng",
+                "/ssd0/realbox_data/field/zhangjiagang/25_04_16/zjgP14024_realbox_21_C31_10ms_150m_faxian3/zjgP14024_realbox_21_C31_10ms_150m_faxian3_WSA/04-11_zjgP14024_realbox_21_C31_10ms_150m_faxian3_port2.pcapng"
+            ]
+        }
+    ],
+    "sensing_nodes": [
+        {
+            "pp_server_dir": "~/ISAC_x86_UP/CXP2010407_1-R1B65/ftcx_pp-CXC2014822_1-R1B65/pp_server/release",
+            "sensing_dir": "~/ISAC_x86_UP/CXP2010407_1-R1B65/ftcx_bbsensing-CXC2014825_1-R1B65/release"
+        },
+        {"host": "10.163.233.28"},
+        {"host": "10.163.233.46"},
+        {"host": "10.163.233.56"}
+    ],
+    "fusion_node": {
+        "host": "10.163.233.31",
+        "isac_x86_up": "CXP2010407_1-R1B65.zip",
+        "fusion_dir": "~/ISAC_x86_UP/CXP2010407_1-R1B65/ftcx_bbfusion-CXC2014826_1-R1B65/release",
+        "vb_dir": "~/ISAC_x86_UP/CXP2010407_1-R1B65/ftcx_vb-CXC2014824_1-R1B65/release"
+    }
+}

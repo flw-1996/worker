@@ -1,0 +1,56 @@
+{
+    "rag_service": {
+        "host": "https://solugen.cnbj.gic.ericsson.se/rag_url/",
+        "port": "443",
+        "protocol": "https"
+    },
+    "mum": {
+        "llm_url": "https://solugen.cnbj.gic.ericsson.se/llm_url/",
+	    "embedding_url":"https://solugen.cnbj.gic.ericsson.se/llm_embed_url/",
+        "llm_model": "llama3.2:latest",
+        "embedding_model": "nomic-embed-text",
+        "local_embedding_material_path":"/ssd1/share/materials/mumAgent_html",
+        "local_embedding_vector_path": "/ssd1/share/vector_dev/mum_embeddings_html"
+    },
+    "3gpp": {
+        "llm_url": "https://solugen.cnbj.gic.ericsson.se/llm_url/",
+	    "embedding_url":"https://solugen.cnbj.gic.ericsson.se/llm_embed_url/",
+        "llm_model": "llama3.2:latest",
+        "embedding_model": "nomic-embed-text",
+        "local_embedding_material_path":"/ssd1/share/materials/3gpp_data_all_specs",
+        "local_embedding_vector_path": "/ssd1/share/vector_dev/3gpp_agent_all_specs"
+    },
+    "isac": {
+        "llm_url": "https://solugen.cnbj.gic.ericsson.se/llm_url/",
+	    "embedding_url":"https://solugen.cnbj.gic.ericsson.se/llm_embed_url/",
+        "llm_model": "llama3.2:latest",
+        "embedding_model": "nomic-embed-text",
+        "local_embedding_material_path":"/ssd1/share/materials/isac_data",
+        "local_embedding_vector_path": "/ssd1/share/vector_dev/isac_agent"
+    },
+    "realbox": {
+        "llm_url": "https://solugen.cnbj.gic.ericsson.se/llm_url/",
+        "embedding_url":"https://solugen.cnbj.gic.ericsson.se/llm_embed_url/",
+        "llm_model": "llama3.2:latest",
+        "embedding_model": "nomic-embed-text",
+        "local_embedding_material_path":"/ssd1/share/materials/realbox",
+        "local_embedding_vector_path": "/ssd1/share/vector_dev/realbox",
+        "command_path": "/ssd0/realbox/rep/script"
+    },
+    "ppt": {
+        "llm_url": "https://solugen.cnbj.gic.ericsson.se/llm_url/",
+        "llm_model": "qwen2.5-coder:14b",
+        "template_path":"/ssd1/share/materials/ppt_template",
+        "output_path":"/ssd1/share/materials/ppt_output"
+    },
+    "moshell":  {
+        "llm_url": "https://solugen.cnbj.gic.ericsson.se/llm_url/",
+        "llm_model": "llama3.2:latest",
+        "embedding_model": "nomic-embed-text"
+    },
+    "moshellCode":  {
+        "llm_url": "https://solugen.cnbj.gic.ericsson.se/llm_url/",
+        "llm_model": "llama3.2:latest",
+        "embedding_model": "nomic-embed-text"
+    }
+}

@@ -1,0 +1,307 @@
+.light .model-dialog {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, .3);
+    opacity: 0;
+    visibility: hidden;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center
+}
+
+.light .model-dialog.show {
+    opacity: 1;
+    visibility: visible
+}
+
+.light .model-dialog.show>.content {
+    opacity: 1;
+    -webkit-box-flex: 0;
+    -ms-flex: 0 0 auto;
+    flex: 0 0 auto
+}
+
+.light .model-dialog>.content {
+    padding: 16px;
+    background-color: #fafafa;
+    opacity: 0;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    min-width: 340px;
+    min-height: 144px;
+    /* max-width: 50%; */
+    max-height: 90%;
+    margin: 0 4px
+}
+
+.light .model-dialog>.content .top {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    margin-bottom: 16px;
+}
+
+.light .model-dialog>.content .top .title {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.5em;
+    -ms-flex-item-align: baseline;
+    align-self: baseline
+}
+
+.light .model-dialog>.content .top .subtitle {
+    font-size: 12px;
+    color: #888;
+    margin-left: 8px;
+    -ms-flex-item-align: baseline;
+    align-self: baseline
+}
+
+.light .model-dialog>.content .top .right {
+    -webkit-box-flex: 0;
+    -ms-flex: 0 0 auto;
+    flex: 0 0 auto;
+    margin-left: auto
+}
+
+.light .model-dialog>.content .top .right .btn-icon {
+    font-size: 14px
+}
+
+.light .model-dialog>.content .top .right .icon {
+    opacity: .7
+}
+
+.light .model-dialog>.content .top .right .icon:hover {
+    opacity: 1;
+    cursor: pointer
+}
+
+.light .model-dialog>.content .body {
+    -webkit-box-flex: 1;
+    -ms-flex: 1;
+    flex: 1;
+    /* margin: 24px 0; */
+    padding: 8px;
+    overflow-y: auto
+}
+
+.light .model-dialog>.content .bottom {
+    display: block;
+    /* -webkit-box-flex: 1;
+    -ms-flex: 1;
+    flex: 1; */
+    text-align: right;
+    height: 32px
+}
+
+.light .model-dialog>.content .bottom .btn~.btn {
+    margin-left: 8px
+}
+
+.light .model-dialog.dialog-fullscreen>.content {
+    /* max-width: calc(100% - 48px);
+    overflow: hidden;
+    max-height: calc(100% - 48px) */
+    width: calc(100% - 48px);
+    // overflow: hidden;
+    max-height: calc(100% - 48px);
+    height: calc(100% - 48px);
+}
+
+.light .model-dialog.dialog-fullscreen>.content .body {
+    // overflow: hidden;
+    overflow-y: auto;
+    overflow-x: hidden;
+    // padding: 24px 0 0
+}
+
+/* .light .model-dialog.dialog-fullscreen>.content .bottom {
+    position: absolute; 
+    bottom: 40px; 
+    right: 40px
+} */
+
+@media screen and (max-width:340px) {
+    .light .model-dialog.show>.content {
+        -webkit-box-flex: 1;
+        -ms-flex: auto;
+        flex: auto
+    }
+
+    .light .model-dialog>.content {
+        min-width: auto;
+        max-width: none
+    }
+}
+
+
+
+.dark .model-dialog {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, .6);
+    opacity: 0;
+    visibility: hidden;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center
+}
+
+.dark .model-dialog.show {
+    opacity: 1;
+    visibility: visible
+}
+
+.dark .model-dialog.show>.content {
+    opacity: 1;
+    -webkit-box-flex: 0;
+    -ms-flex: 0 0 auto;
+    flex: 0 0 auto
+}
+
+.dark .model-dialog>.content {
+    padding: 16px;
+    background-color: #242424;
+    opacity: 0;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    min-width: 340px;
+    min-height: 144px;
+    /* max-width: 50%; */
+    max-height: 90%;
+    margin: 0 4px
+}
+
+.dark .model-dialog>.content .top {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    margin-bottom: 16px;
+}
+
+.dark .model-dialog>.content .top .title {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5em;
+    -ms-flex-item-align: baseline;
+    align-self: baseline
+}
+
+.dark .model-dialog>.content .top .subtitle {
+    font-size: 12px;
+    color: #888;
+    margin-left: 8px;
+    -ms-flex-item-align: baseline;
+    align-self: baseline
+}
+
+.dark .model-dialog>.content .top .right {
+    -webkit-box-flex: 0;
+    -ms-flex: 0 0 auto;
+    flex: 0 0 auto;
+    margin-left: auto
+}
+
+.dark .model-dialog>.content .top .right .btn-icon {
+    font-size: 14px
+}
+
+.dark .model-dialog>.content .top .right .icon {
+    opacity: .7
+}
+
+.dark .model-dialog>.content .top .right .icon:hover {
+    opacity: 1;
+    cursor: pointer
+}
+
+.dark .model-dialog>.content .body {
+    -webkit-box-flex: 1;
+    -ms-flex: 1;
+    flex: 1;
+    /* margin: 24px 0; */
+    padding: 8px;
+    overflow-y: auto
+}
+
+.dark .model-dialog>.content .bottom {
+    display: block;
+    /* -webkit-box-flex: 1;
+    -ms-flex: 1;
+    flex: 1; */
+    text-align: right;
+    height: 32px
+}
+
+.dark .model-dialog>.content .bottom .btn~.btn {
+    margin-left: 8px
+}
+
+.dark .model-dialog.dialog-fullscreen>.content {
+    /* max-width: calc(100% - 48px);
+    overflow: hidden;
+    max-height: calc(100% - 48px) */
+    width: calc(100% - 48px);
+    // overflow: hidden;
+    max-height: calc(100% - 48px);
+    height: calc(100% - 48px);
+}
+
+.dark .model-dialog.dialog-fullscreen>.content .body {
+    // overflow: hidden;
+    overflow-y: auto;
+    overflow-x: hidden;
+    // padding: 24px 0 0
+}
+
+/* .dark .model-dialog.dialog-fullscreen>.content .bottom {
+    position: absolute; 
+    bottom: 40px; 
+    right: 40px
+} */
+
+@media screen and (max-width:340px) {
+    .dark .model-dialog.show>.content {
+        -webkit-box-flex: 1;
+        -ms-flex: auto;
+        flex: auto
+    }
+
+    .dark .model-dialog>.content {
+        min-width: auto;
+        max-width: none
+    }
+}

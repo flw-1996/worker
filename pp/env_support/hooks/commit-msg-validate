@@ -1,0 +1,149 @@
+#!/usr/bin/perl
+
+# This script will be replaced in the future by Gerrit Central.
+# Only support analyzing Generative AI tooling usage.
+
+use strict;
+use warnings;
+use utf8;
+use File::Spec;
+
+my @commitMsg;
+my $changeId;
+my $USER_NAME = `git config --get user.name`;
+my $GIT_TOP_DIR = `git rev-parse --show-toplevel`;
+my $genAiInfo = "";
+my $commitMsgFileName = '';
+chomp($GIT_TOP_DIR);
+chomp($USER_NAME);
+
+# Add description fetched from reasons files or Jira into commit message
+my $ADD_REASON_INFO_TO_COMMIT_MSG_PREPEND = "Auto-inserted-text:";
+my $ADD_LINK_TO_COMMIT_MSG_PREPEND = "Auto-inserted-link:";
+
+my $GENAI_ACCESS_FILE = File::Spec->catfile($GIT_TOP_DIR, "env_support/other_config", "onboarded-gen-ai-users");
+my $ADD_GENAI_PREPEND = "Was any part of this commit based on a code proposal from gen AI tooling? [Y/N]: ";
+
+use constant GEN_AI_MESSAGE_VALIDATION_FAIL_BODY => <<GEN_AI;
+###################################################################################################
+Missing information in the commit message, you must add one of the following statements
+or skip this, correct all other errors and answer to the terminal prompt with Y or N:
+
+Was any part of this commit based on a code proposal from gen AI tooling? [Y/N]: Y
+Was any part of this commit based on a code proposal from gen AI tooling? [Y/N]: N
+
+You can retrieve rejected commit message text with cat .git/COMMIT_EDITMSG
+###################################################################################################
+GEN_AI
+;
+
+sub checkGenAI {
+    # Disable STDOUT buffering
+    $| = 1;
+
+    print "Was any part of this commit based on a code proposal from gen AI tooling? [Y/N]: ";
+
+    # Open TTY as git hooks don't use STDIN
+    open(TTY, "/dev/tty") or die "Can't open /dev/tty: $!\n";
+
+    chomp(my $input = <TTY>);
+    $input = uc($input);
+
+    close(TTY);
+
+    if ($input && (($input eq 'N') || ($input eq 'Y'))) {
+        $genAiInfo = $ADD_GENAI_PREPEND . uc($input) . "\n\n";
+    } else {
+        print "\n----> ERROR <-----\n";
+        print GEN_AI_MESSAGE_VALIDATION_FAIL_BODY;
+    }
+
+    # Enable STDOUT buffering
+    $| = 0;
+}
+
+sub hasUserGenAIAccessFromFile {
+    my $fh;
+
+    unless (open($fh, '<', $GENAI_ACCESS_FILE)) {
+        return 0;
+    }
+
+    my $fileContent = do { local $/; <$fh> };
+    close $fh;
+
+    if ($fileContent =~ /^$USER_NAME$/mi) {
+        return 1;
+    } else {
+        return 0;
+    }
+}
+
+sub writeCommitMsg {
+    open(COMMIT_FILE, "> $commitMsgFileName") or die "ERROR: Can not open file with commit msg:$commitMsgFileName";
+
+    my @_commitMsgTmp;
+
+    # Extract last Change-Id from commit message
+    foreach my $_line (@commitMsg) {
+        if ($_line =~ /Change-Id: /) {
+            $changeId = $_line;
+        }
+    }
+
+    # Remove Change-Id, # lines and auto inserted reason info
+    # Change-Id and auto inserted reason info is re-appended again below
+    foreach my $_line (@commitMsg) {
+        if ($_line !~ /$changeId/ &&
+                $_line !~ /^#/ &&
+                $_line !~ /$ADD_REASON_INFO_TO_COMMIT_MSG_PREPEND/ &&
+                $_line !~ /$ADD_LINK_TO_COMMIT_MSG_PREPEND/) {
+            push(@_commitMsgTmp, $_line);
+        }
+    }
+
+    # Re-write the commit msg file
+    foreach my $_line (@_commitMsgTmp) {
+        print COMMIT_FILE $_line;
+    }
+
+    # Write GenAI info if exists
+    if ($genAiInfo) {
+        print COMMIT_FILE $genAiInfo;
+    }
+
+    #Write Change-Id last in the message
+    print COMMIT_FILE $changeId;
+
+    close COMMIT_FILE;
+}
+
+########################################
+# MAIN
+########################################
+if (hasUserGenAIAccessFromFile()) {
+
+    if ((scalar(@ARGV) ==  0)) {
+        print "----> ERROR <-----\n";
+        print "No arguments present. Run --help for correct usage.\n";
+        abort();
+    }
+    $commitMsgFileName = $ARGV[0];
+
+    open(COMMIT_FILE, "< $commitMsgFileName") or die "ERROR: Can not open file with commit msg:$commitMsgFileName";
+
+    @commitMsg = <COMMIT_FILE>;
+
+    close COMMIT_FILE;
+
+    my $_commitString = join ('', @commitMsg);
+    $_commitString =~ s/\s//g;
+
+    if ($_commitString !~ m/WasanypartofthiscommitbasedonacodeproposalfromgenAItooling\?\[Y\/N\]:(Y|N)/) {
+        checkGenAI();
+    }
+
+    if ($genAiInfo) {
+        writeCommitMsg();
+    }
+}

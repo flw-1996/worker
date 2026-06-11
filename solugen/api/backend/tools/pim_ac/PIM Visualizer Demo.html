@@ -1,0 +1,2500 @@
+<!DOCTYPE html>
+<!-- saved from url=(0153)file:///C:/Users/emigxio/AppData/Local/Temp/%7B5D8FD7F0-9567-4C4E-ACE4-0D1CDAA6ACD9%7D/%7BB9A82921-7836-4791-BDD9-F9CE4B38F3F3%7D/pimvisual_20250828.html -->
+<html lang="en" style="font-size: 14px;"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PIM Visualizer Demo</title>
+  <style>
+    :root {
+      /* ---- Theme Colors ---- */
+      --bg: #0f1220;
+      --bg-transparent: #0f1220c0;
+      --panel: #171b2f;
+      --panel-2: #1d2240;
+      --card: #141833;
+      --card-transparent: #0f122080;
+      --border: #344072;
+      --scroll: #2a315c;
+      --grid: #ffffff;
+
+      --text: #e8ecff;
+      --muted: #b7c1ff;
+      --accent: #5aa9ff;
+      --danger: #ff6b6b;
+      --ok: #22c55e;
+      --warning: #ffbf47;
+
+      --flash: #fff3b0;
+      --highlight: #ffff00;
+      --highlight-red: #ff395a;
+
+      --dlcolor: #67e8f9;
+      --ulcolor: #fde68a;
+      --dlcolor-transparent: #67e8f970;
+      --ulcolor-transparent: #fde68a70;
+
+      --fonts: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    html {
+      font-size: 14px;
+      font-family: var(--fonts);
+    }
+
+    body {
+      height: 100%;
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    #app {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.5rem 1.2rem;
+      background: var(--panel);
+      border-bottom: 0.07rem solid var(--border);
+    }
+
+    header .title {
+      font-weight: 700;
+      letter-spacing: 0.02rem;
+    }
+
+    header .right {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    header .lang {
+      display: flex;
+      gap: 0.57rem;
+      align-items: center;
+    }
+
+    select {
+      background: var(--panel);
+      color: var(--muted);
+      border: 0.07rem solid var(--border);
+      border-radius: 0.7rem;
+      padding: 0.57rem 0.85rem;
+      outline: none;
+      font-weight: 600;
+      font-family: var(--fonts);
+      font-size: 0.9rem;
+    }
+
+    main {
+      display: flex;
+      flex: 1 1 auto;
+      overflow: hidden;
+    }
+
+    hr {
+      background-color: var(--border);
+      height: 0.05rem;
+      border: none;
+    }
+
+    /* Left panel */
+    #left {
+      width: 30%;
+      display: flex;
+      overflow: auto;
+      flex-direction: column;
+      background: var(--panel);
+      scrollbar-gutter: stable both-edges;
+    }
+
+    /* ---------- WebKit（Chrome / Edge / Safari）---------- */
+    #left::-webkit-scrollbar {
+      width: 0.7rem;
+      height: 0.7rem;
+      background: transparent;
+    }
+
+    #left::-webkit-scrollbar-thumb {
+      background-color: transparent;
+      border-radius: 0.57rem;
+      transition: background-color 0.3s ease;
+    }
+
+    #left:hover::-webkit-scrollbar-thumb {
+      background-color: var(--scroll);
+    }
+
+    /* ---------- Firefox ---------- */
+    #left {
+      scrollbar-width: thin;
+      scrollbar-color: transparent transparent;
+    }
+
+    #left:hover {
+      scrollbar-color: var(--scroll) transparent;
+    }
+
+    @media (hover: none) {
+      #left {
+        scrollbar-width: auto;
+      }
+
+      #left::-webkit-scrollbar-thumb {
+        background-color: var(--scroll);
+      }
+    }
+
+    #controls {
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    fieldset {
+      border: 0.07rem solid var(--border);
+      border-radius: 0.85rem;
+      padding: 0.85rem;
+      background: var(--panel-2);
+    }
+
+    legend {
+      padding: 0 0.43rem;
+      color: var(--muted);
+    }
+
+    .row {
+      display: flex;
+      gap: 0.57rem;
+      padding: 0.3rem 0.3rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .row label {
+      font-size: 0.85rem;
+      padding: 0.3rem 0.3rem;
+      color: var(--muted);
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      background: var(--card);
+      color: var(--text);
+      border: 0.07rem solid var(--border);
+      border-radius: 0.57rem;
+      padding: 0.57rem 0.7rem;
+      outline: none;
+      font-family: var(--fonts);
+      font-size: 0.9rem;
+      width: 9rem;
+
+    }
+
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    input[type="number"] {
+      -moz-appearance: textfield;
+      appearance: textfield;
+    }
+
+    .btn {
+      background: var(--accent);
+      color: var(--text);
+      border: none;
+      border-radius: 0.7rem;
+      padding: 0.57rem 0.85rem;
+      cursor: pointer;
+      font-family: var(--fonts);
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: filter 0.3s ease;
+    }
+
+    .btn:hover {
+      filter: brightness(1.7);
+    }
+
+    .btn.secondary {
+      background: transparent;
+      color: var(--muted);
+      border: 0.07rem solid var(--border);
+      transition: filter 0.3s ease;
+    }
+
+    .btn.secondary:hover {
+      filter: brightness(1.7);
+    }
+
+    .btn.danger {
+      background: var(--danger);
+      transition: filter 0.3s ease;
+    }
+
+    .btn.danger:hover {
+      filter: brightness(1.7);
+    }
+
+    .btn:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    #addDlBtn {
+      background: transparent;
+      color: var(--dlcolor);
+      border: 0.15rem solid var(--dlcolor);
+      transition: background-color 0.3s ease;
+    }
+
+    #addDlBtn:hover {
+      filter: brightness(1.7);
+      background: var(--dlcolor-transparent);
+    }
+
+    #addUlBtn {
+      background: transparent;
+      color: var(--ulcolor);
+      border: 0.15rem dashed var(--ulcolor);
+      transition: background-color 0.3s ease;
+    }
+
+    #addUlBtn:hover {
+      filter: brightness(1.7);
+      background: var(--ulcolor-transparent);
+    }
+
+    /* Cards list */
+    #cards {
+      flex: 1 1 auto;
+      padding: 0.7rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      background: var(--bg);
+    }
+
+    .card {
+      background: var(--card);
+      border: 0.07rem solid var(--border);
+      border-radius: 0.85rem;
+      padding: 0.7rem;
+      display: flex;
+      gap: 0.7rem;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .card .meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.43rem;
+      font-size: 0.9rem;
+    }
+
+    .tag {
+      font-size: 0.85rem;
+      padding: 0.2rem 0.57rem;
+      border-radius: 72rem;
+      border: 0.07rem solid var(--border);
+    }
+
+    .tag.dl {
+      border-color: var(--dlcolor);
+      color: var(--dlcolor);
+    }
+
+    .tag.ul {
+      border-color: var(--ulcolor);
+      color: var(--ulcolor);
+    }
+
+    .card .actions {
+      display: flex;
+      gap: 0.57rem;
+    }
+
+    .chip {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    #divider {
+      width: 0.5rem;
+      background-color: var(--scroll);
+      cursor: ew-resize;
+      transition: filter 0.3s ease;
+    }
+
+    #divider:hover {
+      filter: brightness(1.7);
+    }
+
+
+    /* Right panel / canvas area */
+    #right {
+      width: 70%;
+      position: relative;
+      background: var(--bg);
+    }
+
+    #canvas {
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+
+    /* Legend & tooltip */
+    .legend {
+      position: absolute;
+      left: 0.7rem;
+      top: 0.7rem;
+      background: var(--card-transparent);
+      border: 0.07rem solid var(--border);
+      border-radius: 0.7rem;
+      padding: 0.57rem 0.7rem;
+      -webkit-backdrop-filter: blur(0.5rem);
+      backdrop-filter: blur(0.5rem);
+      font-size: 0.85rem;
+    }
+
+    .legend-row {
+      display: flex;
+      align-items: center;
+      gap: 0.57rem;
+      margin: 0.3rem 0;
+    }
+
+    .swatch {
+      width: 1.5rem;
+      height: 0.8rem;
+      border-radius: 0.2rem;
+      cursor: pointer;
+    }
+
+    .tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: var(--card-transparent);
+      color: var(--text);
+      border: 0.07rem solid var(--border);
+      border-radius: 0.7rem;
+      padding: 0.57rem 0.7rem;
+      font-size: 0.85rem;
+      white-space: nowrap;
+      z-index: 10;
+      -webkit-backdrop-filter: blur(0.5rem);
+      backdrop-filter: blur(0.5rem);
+    }
+
+    small {
+      color: var(--muted);
+    }
+
+    /* Modal */
+    dialog.modal {
+      width: 90vw;
+      height: 90vh;
+      max-width: 96vw;
+      max-height: 96vh;
+      margin: auto;
+      padding: 0;
+      border: 0.07rem solid var(--border);
+      border-radius: 0.7rem;
+      box-shadow: var(--shadow);
+      background: var(--bg-transparent);
+      color: var(--text);
+
+      display: grid;
+      grid-template-rows: auto 1fr;
+      overflow: hidden;
+
+      scrollbar-width: thin;
+      scrollbar-color: var(--scroll) transparent;
+    }
+
+    dialog::-webkit-scrollbar {
+      width: 0.7rem;
+      height: 0.7rem;
+      background: transparent;
+    }
+
+    dialog::-webkit-scrollbar-thumb {
+      background-color: var(--scroll);
+      border-radius: 0.57rem;
+      transition: background-color 0.3s ease;
+    }
+
+    dialog.modal::backdrop {
+      -webkit-backdrop-filter: blur(0.5rem);
+      backdrop-filter: blur(0.5rem);
+    }
+
+    .titlebar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.57rem;
+      padding: 0.5rem 0.8rem;
+      border-bottom: var(--border) 0.07rem solid;
+      background: var(--card);
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+
+    .titlebar .title {
+      margin-right: auto;
+      font-weight: 600;
+      color: var(--muted);
+      padding-left: 0.3rem;
+    }
+
+    .content {
+      overflow: auto;
+      padding: 1.2rem 1.2rem 1.2rem;
+      line-height: 1.6;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+      overscroll-behavior: contain;
+      touch-action: none;
+    }
+
+    dialog:not([open]) {
+      display: none;
+    }
+
+    li>details>summary {
+      cursor: pointer;
+      margin-bottom: 1rem;
+      text-decoration: underline solid transparent 0.07rem;
+      transition: filter 0.3s ease, text-decoration 0.3s ease;
+    }
+
+    li>details>summary:hover {
+      filter: brightness(1.7);
+      text-decoration: underline solid var(--muted) 0.07rem;
+    }
+
+    table {
+      border-collapse: collapse;
+      margin-bottom: 1rem;
+    }
+
+    th,
+    td {
+      border: 0.07rem solid var(--border);
+      padding: 0.5rem;
+      text-align: center;
+    }
+
+    th,
+    td p {
+      margin: 0;
+    }
+
+    th {
+      background-color: var(--card-transparent);
+      color: var(--muted);
+    }
+  </style>
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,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"></head>
+
+<body>
+  <div id="app">
+    <header>
+      <div class="title-container" style="margin:0;">
+        <div class="title" style="font-size:1.3rem;">PIM Visualizer V1.6</div>
+        <small class="email" style="font-size:0.85rem; margin:0">jinhang.li@ericsson.com</small>
+      </div>
+
+      <div class="right">
+        <label id="pflLabel" for="pflInp">Range (kHz):</label>
+        <input id="pflInp" type="number" step="0.1" placeholder="e.g. -4000000">
+        <label id="pfrLabel" for="pfrInp">-</label>
+        <input id="pfrInp" type="number" step="0.1" placeholder="e.g. 4000000">
+        <div style="width:1.4rem;"></div>
+        <button class="btn danger" id="clearBtn" title="Clear all carriers">Clear All</button>
+        <button class="btn secondary" id="loadJsonBtn" title="Load workspace from JSON">Load</button>
+        <button class="btn secondary" id="saveJsonBtn" title="Save current workspace as JSON">Save</button>
+        <button class="btn secondary" id="savePngBtn" title="Save current view as PNG">Export PNG</button>
+        <button class="btn secondary" id="analysisBtn" title="Show PIM analysis report">Analyze</button>
+        <div class="lang">
+          <select id="langSel" title="language">
+            <option value="en" selected="">English</option>
+            <option value="zh">中文</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="left">
+        <div id="controls">
+          <fieldset>
+            <legend id="addLegend">Add Carrier</legend>
+            <div class="row">
+              <label id="nameLabel" for="nameInp">Name</label>
+              <input id="nameInp" type="text" placeholder="(Optional)">
+            </div>
+
+            <div class="row">
+              <label id="cfLabel" for="cfInp">Center (kHz)</label>
+              <input id="cfInp" type="number" step="0.1" placeholder="e.g. 1800000">
+            </div>
+
+            <div class="row">
+              <label id="bwLabel" for="bwInp">Bandwidth (kHz)</label>
+              <input id="bwInp" type="number" step="0.1" placeholder="e.g. 20000">
+            </div>
+
+            <div class="row">
+              <button class="btn" id="addDlBtn">Add DL Carrier</button>
+              <button class="btn" id="addUlBtn">Add UL Carrier</button>
+            </div>
+
+            <div class="row">
+              <small class="help" id="addHelp">Only DL carriers generate PIM. UL carriers are shown for affected-reference only.</small>
+            </div>
+
+          </fieldset>
+        </div>
+
+        <div id="cards" aria-label="carriers"><div class="card" id="ccard_5" style="opacity: 1;"><div class="meta"><div><span class="tag dl">DL #5</span> <span class="chip">• BandIII-nrFdd200</span></div><div class="chip">• Center  1,870,000 kHz</div><div class="chip">• Bandwidth  20,000 kHz</div></div><div class="actions"><button class="btn secondary">Hide</button><button class="btn danger">Delete</button></div></div><div class="card" id="ccard_4" style="opacity: 1;"><div class="meta"><div><span class="tag ul">UL #4</span> <span class="chip">• BandIII-nrFdd200</span></div><div class="chip">• Center  1,775,000 kHz</div><div class="chip">• Bandwidth  20,000 kHz</div></div><div class="actions"><button class="btn secondary">Hide</button><button class="btn danger">Delete</button></div></div><div class="card" id="ccard_3" style="opacity: 1;"><div class="meta"><div><span class="tag dl">DL #3</span> <span class="chip">• BandIII-nrFdd100</span></div><div class="chip">• Center  1,837,000 kHz</div><div class="chip">• Bandwidth  10,000 kHz</div></div><div class="actions"><button class="btn secondary">Hide</button><button class="btn danger">Delete</button></div></div><div class="card" id="ccard_2" style="opacity: 1;"><div class="meta"><div><span class="tag ul">UL #2</span> <span class="chip">• BandIII-nrFdd100</span></div><div class="chip">• Center  1,742,000 kHz</div><div class="chip">• Bandwidth  10,000 kHz</div></div><div class="actions"><button class="btn secondary">Hide</button><button class="btn danger">Delete</button></div></div><div class="card" id="ccard_1" style="opacity: 1;"><div class="meta"><div><span class="tag dl">DL #1</span> <span class="chip">• BandIII-nrFdd200</span></div><div class="chip">• Center  1,822,000 kHz</div><div class="chip">• Bandwidth  20,000 kHz</div></div><div class="actions"><button class="btn secondary">Hide</button><button class="btn danger">Delete</button></div></div><div class="card" id="ccard_0" style="opacity: 1;"><div class="meta"><div><span class="tag ul">UL #0</span> <span class="chip">• BandIII-nrFdd200</span></div><div class="chip">• Center  1,727,000 kHz</div><div class="chip">• Bandwidth  20,000 kHz</div></div><div class="actions"><button class="btn secondary">Hide</button><button class="btn danger">Delete</button></div></div></div>
+      </section>
+
+      <div class="divider" id="divider" draggable="false"></div>
+
+      <section id="right">
+        <canvas id="canvas" draggable="false" width="1328" height="925"></canvas>
+        <div class="legend" id="legend">
+          <div id="orderLegend"><div class="legend-row"><button class="swatch" id="swo2" value="2" title="Order 2" style="background: transparent; border: 0.15rem dashed rgba(255, 99, 132, 0.5); border-radius: 0.2rem;"></button><span style="opacity: 0.3;">Order 2</span></div><div class="legend-row"><button class="swatch" id="swo3" value="3" title="Order 3" style="background: rgba(255, 159, 64, 0.5); border: 0.15rem solid rgb(255, 159, 64); border-radius: 0.2rem;"></button><span style="opacity: 1;">Order 3</span></div><div class="legend-row"><button class="swatch" id="swo5" value="5" title="Order 5" style="background: rgba(75, 192, 192, 0.35); border: 0.15rem solid rgb(75, 192, 192); border-radius: 0.2rem;"></button><span style="opacity: 1;">Order 5</span></div><div class="legend-row"><button class="swatch" id="swo7" value="7" title="Order 7" style="background: transparent; border: 0.15rem dashed rgba(54, 162, 235, 0.5); border-radius: 0.2rem;"></button><span style="opacity: 0.3;">Order 7</span></div></div>
+          <hr>
+          <div class="legend-row">
+            <svg width="2.2rem" height="1rem">
+              <rect x="0.1rem" y="0.1rem" width="2rem" height="0.8rem" fill="none" stroke="var(--dlcolor)" stroke-width="0.16rem"></rect>
+            </svg>
+            <span id="lgDL">DL Carrier</span>
+          </div>
+          <div class="legend-row">
+            <svg width="2.2rem" height="1rem">
+              <rect x="0.1rem" y="0.1rem" width="2rem" height="0.8rem" fill="none" stroke="var(--ulcolor)" stroke-width="0.14rem" stroke-dasharray="6 4"></rect>
+            </svg>
+            <span id="lgUL">UL Carrier</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="tooltip" id="tooltip1" style="display: block; left: 651.333px; top: 108.781px;"><b style="color:#fde68a;">UL Carrier #4</b><br>Name: BandIII-nrFdd200<br><hr>Center: 1,775,000 kHz<br>Bandwidth: 20,000 kHz<br><br><small>• Double-click to highlight</small></div>
+
+      <dialog id="modal" class="modal">
+        <div class="titlebar">
+          <div class="title">PIM Aggressors and Victims Analysis</div>
+          <button class="btn secondary" id="copyBtn">📋 Copy</button>
+          <button class="btn danger" id="closeBtn">✕ Close</button>
+        </div>
+        <div id="modalContent" class="content"></div>
+      </dialog>
+
+    </main>
+  </div>
+
+  <script>
+    "use strict";
+    const __version__ = " V1.6"
+
+    /* ---------- i18n dictionary ---------- */
+    const i18n = {
+      en: {
+        title: "PIM Visualizer" + __version__,
+        addCarrier: "Add Carrier",
+        name: "Name",
+        center: "Center (kHz)",
+        bandwidth: "Bandwidth (kHz)",
+        addDl: "Add DL Carrier",
+        addUl: "Add UL Carrier",
+        dl: "Downlink (DL)",
+        ul: "Uplink (UL)",
+        cardDL: "DL",
+        cardUL: "UL",
+        hidden: "Hidden",
+        show: "Show",
+        hide: "Hide",
+        range: "Range (kHz):",
+        delete: "Delete",
+        optional: "(Optional)",
+        eg: "e.g.",
+        xUnit: "kHz",
+        clearAll: "Clear All",
+        loadws: "Load",
+        savews: "Save",
+        export: "Export PNG",
+        analysis: "Analyze",
+        legend: { order: "Order", dl: "DL Carrier", ul: "UL Carrier" },
+        tooltip: {
+          carrierDL: "DL Carrier",
+          carrierUL: "UL Carrier",
+          name: "Name",
+          center: "Center",
+          bw: "Bandwidth",
+          khz: "kHz",
+          pim: "PIM",
+          harmonic: "Harmonic",
+          order: "Order",
+          formula: "Formula",
+          amp: "Amplitude",
+          dblclick: "Double-click to highlight"
+        },
+        hints: {
+          addHelp: "Only DL carriers generate PIM. UL carriers are shown for affected-reference only.",
+          clearConfirm: "Clear all carriers, are you sure?",
+          quitConfirm: "Workspace will not save automatically, quit?",
+          save: "Save current workspace as JSON",
+          load: "Load workspace from JSON",
+          export: "Save current view as PNG",
+          clear: "Clear all carriers",
+          analysis: "Show PIM analysis report"
+        },
+        modal: {
+          title: "PIM Aggressors and Victims Analysis",
+          copy: "Copy",
+          copied: "Copied",
+          copyFailed: "Copy failed",
+          close: "Close",
+        },
+        report: {
+          unnamed: "Unnamed",
+          center: "Center",
+          bw: "Bandwidth",
+          orders: "orders",
+          dlCarrier: "DL Carrier",
+          ulCarrier: "UL Carrier",
+          noCarriers: "No visible carriers available for analysis.",
+          visibleCarriers: "Visible Carriers",
+          order: "Order",
+          analyzeRange: "Analyzed Range",
+          dlCount: "DL Carrier Count",
+          ulCount: "UL Carrier Count",
+          dlIds: "Involved DL IDs",
+          ulId: "Victim UL ID",
+          ulRate: "UL Overlap",
+          stat: "Statistics",
+          total: "Total",
+          hits: "Hits",
+          noOrders: "No orders selected.",
+          aggressorAnalysis: "Aggressors Analysis",
+          victimAnalysis: "Victims Analysis",
+          affectUl: "Affects UL Carrier",
+          impactedDl: "Impacted by DL Carrier",
+          summaryDl: "Affects Summary",
+          summaryUl: "Impacted Summary",
+        },
+        errors: {
+          enterValid: "Please enter a valid center frequency and bandwidth (kHz).",
+          parseFailed: "Failed to parse JSON"
+        }
+      },
+      zh: {
+        title: "PIM 可视化工具" + __version__,
+        addCarrier: "添加载波",
+        name: "名称",
+        center: "中心 (kHz)",
+        bandwidth: "带宽 (kHz)",
+        addDl: "添加下行载波",
+        addUl: "添加上行载波",
+        dl: "下行 (DL)",
+        ul: "上行 (UL)",
+        cardDL: "下行",
+        cardUL: "上行",
+        hidden: "已隐藏",
+        show: "显示",
+        hide: "隐藏",
+        range: "范围 (kHz)：",
+        delete: "删除",
+        optional: "(选填)",
+        eg: "例如",
+        xUnit: "kHz",
+        clearAll: "清除全部",
+        loadws: "载入",
+        savews: "保存",
+        export: "导出 PNG",
+        analysis: "分析",
+        legend: { order: "阶次", dl: "下行载波", ul: "上行载波" },
+        tooltip: {
+          carrierDL: "下行载波",
+          carrierUL: "上行载波",
+          name: "名称",
+          center: "中心",
+          bw: "带宽",
+          khz: "kHz",
+          pim: "交调",
+          harmonic: "谐波",
+          order: "阶次",
+          formula: "公式",
+          amp: "幅度",
+          dblclick: "双击以高亮"
+        },
+        hints: {
+          addHelp: "仅下行载波会产生 PIM，上行载波仅用于受影响参考。",
+          clearConfirm: "确定清除全部载波吗？",
+          quitConfirm: "工作区不会自动保存，确定退出吗？",
+          save: "保存当前工作区为 JSON",
+          load: "从 JSON 文件载入工作区",
+          export: "保存当前视图为 PNG",
+          clear: "清除全部载波",
+          analysis: "显示 PIM 分析报告"
+        },
+        modal: {
+          title: "PIM 干扰源和受扰者分析",
+          copy: "复制",
+          copied: "已复制",
+          copyFailed: "复制失败",
+          close: "关闭",
+        },
+        report: {
+          unnamed: "未命名",
+          center: "中心",
+          bw: "带宽",
+          orders: "阶次",
+          dlCarrier: "下行载波",
+          ulCarrier: "上行载波",
+          noCarriers: "没有可用于分析的可见载波。",
+          visibleCarriers: "可见载波",
+          order: "阶次",
+          analyzeRange: "分析范围",
+          dlCount: "下行载波数",
+          ulCount: "上行载波数",
+          dlIds: "下行干扰源ID",
+          ulId: "上行受扰者ID",
+          ulRate: "上行重叠率",
+          stat: "统计信息",
+          total: "总计",
+          hits: "命中",
+          noOrders: "未选择任何阶次。",
+          aggressorAnalysis: "干扰源分析",
+          victimAnalysis: "受扰者分析",
+          affectUl: "影响此上行载波",
+          impactedDl: "受此下行载波的影响",
+          summaryDl: "影响统计信息",
+          summaryUl: "受影响统计信息",
+        },
+        errors: {
+          enterValid: "请输入有效的中心频率和带宽（单位：kHz）。",
+          parseFailed: "无法解析 JSON"
+        }
+      }
+    };
+    let LANG = "en"; // default language
+
+    /* ---------- DOM refs ---------- */
+    const $ = (s) => document.querySelector(s);
+    const canvas = $("#canvas");
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    const modal = $("#modal");
+    const copyBtn = $("#copyBtn");
+    const langSel = $("#langSel");
+    const rem2px = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    const fontFamily = window.getComputedStyle(document.body).fontFamily;
+
+    /* ---------- Styles ---------- */
+    function hexToRgba(hex, alpha = 1) {
+      hex = hex.replace(/^#/, '');
+      if (hex.length === 3 || hex.length === 4) {
+        hex = hex.split('').map(c => c + c).join('');
+      }
+      let r, g, b, a;
+      if (hex.length === 6) {
+        r = parseInt(hex.slice(0, 2), 16);
+        g = parseInt(hex.slice(2, 4), 16);
+        b = parseInt(hex.slice(4, 6), 16);
+        a = alpha;
+      } else if (hex.length === 8) {
+        r = parseInt(hex.slice(0, 2), 16);
+        g = parseInt(hex.slice(2, 4), 16);
+        b = parseInt(hex.slice(4, 6), 16);
+        a = parseInt(hex.slice(6, 8), 16) / 255;
+      } else {
+        throw new Error('Invalid hex color format');
+      }
+      return `rgba(${r}, ${g}, ${b}, ${a})`;
+    }
+
+    function getColorByName(colorName, alpha = null) {
+      const colorRaw = getComputedStyle(document.documentElement).getPropertyValue(colorName).trim();
+      return alpha ? hexToRgba(colorRaw, alpha) : colorRaw;
+    }
+    const ulColor = getColorByName("--ulcolor");
+    const dlColor = getColorByName("--dlcolor");
+
+    /* Colors per order (same order same color), opacity lowered with order */
+    const orderStyles = {
+      2: { color: [255, 99, 132], alpha: 0.70 },
+      3: { color: [255, 159, 64], alpha: 0.50 },
+      // 4: { color: [255, 255, 255], alpha: 0.42 },
+      5: { color: [75, 192, 192], alpha: 0.35 },
+      // 6: { color: [255, 255, 255], alpha: 0.27 },
+      7: { color: [54, 162, 235], alpha: 0.20 },
+    };
+
+    /* ---------- State ---------- */
+    let carriers = []; // {id, type:'DL'|'UL', name, f0, bw, visible:true}
+    let selectedOrders = new Set([]);
+    let shapesScreen = []; // for hit-test & tooltip
+    let contentChanged = false;
+    let altTitle = "";
+
+    /* Viewport (world coords in kHz on X, amplitude on Y) */
+    let view = {
+      xMin: 0, xMax: 1, // dynamically fit content
+      yMax: 1,          // max amplitude (auto from PIM)
+      yShift: 0,        // vertical panning offset in amplitude units
+      paddingX: 0.01,   // relative padding on fit
+      drag: { active: false, lastX: 0, lastY: 0 },
+      dividerDrag: false
+    };
+
+    /* Relative amplitude per order (heuristic; normalized) */
+    const pimYscale = view.yMax * 0.7;
+    const carrierAmp = view.yMax * 0.9;
+
+    /* Axis margins for labels (in CSS px) */
+    const AXIS = { bottom: 28, top: 8 };
+
+    /* Default plot range in kHz */
+    let rangeLeft = 400000;
+    let rangeRight = 4000000;
+
+    /* ------------- Utilities ------------- */
+    function fmtKHZ(x) { return Number(x).toLocaleString(undefined, { maximumFractionDigits: 3 }); }
+    function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+    function uniqId() { return carriers.length ? carriers.reduce((maxId, carrier) => Math.max(maxId, carrier.id), 0) + 1 : 0; }
+
+    /* ---------- Language binder ---------- */
+    function applyLang() {
+      const t = i18n[LANG];
+      $("#langSel").value = LANG;
+      document.title = altTitle ? altTitle : t.title;
+      $(".title").textContent = t.title;
+
+      $("#pflLabel").textContent = t.range;
+      $("#pflInp").placeholder = `${t.eg} -4000000`;
+      $("#pfrInp").placeholder = `${t.eg} 4000000`;
+
+      $("#clearBtn").textContent = t.clearAll;
+      $("#clearBtn").title = t.hints.clear;
+      $("#loadJsonBtn").textContent = t.loadws;
+      $("#loadJsonBtn").title = t.hints.load;
+      $("#saveJsonBtn").textContent = t.savews;
+      $("#saveJsonBtn").title = t.hints.save;
+      $("#savePngBtn").textContent = t.export;
+      $("#savePngBtn").title = t.hints.export;
+      $("#analysisBtn").textContent = t.analysis;
+      $("#analysisBtn").title = t.hints.analysis;
+
+      $("#addLegend").textContent = t.addCarrier;
+      $("#nameLabel").textContent = t.name;
+      $("#nameInp").placeholder = t.optional;
+      $("#cfLabel").textContent = t.center;
+      $("#cfInp").placeholder = `${t.eg} 1800000`;
+      $("#bwLabel").textContent = t.bandwidth;
+      $("#bwInp").placeholder = `${t.eg} 20000`;
+
+      $("#addDlBtn").textContent = t.addDl;
+      $("#addUlBtn").textContent = t.addUl;
+      $("#addHelp").textContent = t.hints.addHelp;
+
+      $("#modal .title").textContent = t.modal.title;
+      $("#copyBtn").textContent = `📋 ${t.modal.copy}`;
+      $("#closeBtn").textContent = `✕ ${t.modal.close}`;
+
+      renderCards();
+      draw();
+      drawLegend();
+      $("#lgDL").textContent = t.legend.dl;
+      $("#lgUL").textContent = t.legend.ul;
+    }
+    langSel.addEventListener("change", (e) => { LANG = e.target.value; applyLang(); });
+
+    /* ---------- Set plot range ---------- */
+    function validateRangeInputs() {
+      const leftInput = document.getElementById("pflInp");
+      const rightInput = document.getElementById("pfrInp");
+      const leftVal = parseFloat(leftInput.value);
+      const rightVal = parseFloat(rightInput.value);
+
+      if (isNaN(leftVal) || isNaN(rightVal)) {
+        $("#pflInp").value = rangeLeft;
+        $("#pfrInp").value = rangeRight;
+        return;
+      }
+
+      if (leftVal >= rightVal) {
+        $("#pflInp").value = rangeLeft;
+        $("#pfrInp").value = rangeRight;
+      } else {
+        rangeLeft = leftVal;
+        rangeRight = rightVal;
+      }
+    }
+
+    function checkRangeChange() {
+      const rangeLeftOld = rangeLeft;
+      const rangeRightOld = rangeRight;
+      validateRangeInputs();
+      if (rangeLeftOld != rangeLeft || rangeRightOld != rangeRight) {
+        recomputeAndRedraw();
+        fitView(rangeLeft, rangeRight);
+        resizeCanvas();
+        contentChanged = true;
+      }
+    }
+
+    function setupInputEvents(input) {
+      input.addEventListener("blur", checkRangeChange);
+      input.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          input.blur();
+        }
+      });
+    }
+
+    $("#pflInp").addEventListener("blur", checkRangeChange);
+    $("#pfrInp").addEventListener("blur", checkRangeChange);
+    setupInputEvents($("#pflInp"));
+    setupInputEvents($("#pfrInp"));
+
+    /* ---------- Controls: add / clear ---------- */
+    function addCarrier(type) {
+      const t = i18n[LANG];
+      const name = $("#nameInp").value.trim();
+      const f0 = Number($("#cfInp").value);
+      const bw = Number($("#bwInp").value);
+      if (!isFinite(f0) || !isFinite(bw) || bw <= 0) {
+        alert(t.errors.enterValid);
+        return;
+      }
+      const newCarrier = { id: uniqId(), type, name, f0, bw, visible: true };
+      carriers.push(newCarrier);
+      $("#nameInp").value = ""; $("#cfInp").value = ""; $("#bwInp").value = "";
+      renderCards();
+      recomputeAndRedraw();
+      fitViewToContent(false);
+      resizeCanvas();
+      flashOnce($(`#ccard_${newCarrier.id}`));
+      contentChanged = true;
+    }
+
+    $("#addDlBtn").addEventListener("click", () => { addCarrier("DL") });
+    $("#addUlBtn").addEventListener("click", () => { addCarrier("UL") });
+    $("#clearBtn").addEventListener("click", () => {
+      const t = i18n[LANG];
+      const confirmed = window.confirm(t.hints.clearConfirm);
+      if (confirmed) {
+        carriers = [];
+        renderCards();
+        recomputeAndRedraw();
+        contentChanged = true;
+      }
+    });
+
+    /* ---------- Cards rendering ---------- */
+    function renderCards() {
+      const t = i18n[LANG];
+      const box = $("#cards");
+      box.innerHTML = "";
+      carriers.slice().reverse().forEach(c => {
+        const el = document.createElement("div");
+        el.className = "card";
+        el.id = `ccard_${c.id}`
+        el.style = `opacity:${c.visible ? 1.0 : 0.4};`;
+        const meta = document.createElement("div");
+        meta.className = "meta";
+        const title = document.createElement("div");
+        const tag = document.createElement("span");
+        tag.className = "tag " + (c.type === "DL" ? "dl" : "ul");
+        tag.textContent = c.type === "DL" ? `${t.cardDL} #${c.id}` : `${t.cardUL} #${c.id}`;
+        const name = document.createElement("span");
+        name.className = "chip";
+        name.textContent = (c.name ? `• ${c.name}` : "");
+        title.appendChild(tag); title.appendChild(document.createTextNode(" ")); title.appendChild(name);
+
+        const line2 = document.createElement("div");
+        line2.className = "chip";
+        line2.textContent = `• ${t.center.replace("(kHz)", "")} ${fmtKHZ(c.f0)} kHz`;
+
+        const line3 = document.createElement("div");
+        line3.className = "chip";
+        line3.textContent = `• ${t.bandwidth.replace("(kHz)", "")} ${fmtKHZ(c.bw)} kHz`;
+
+        meta.appendChild(title);
+        meta.appendChild(line2);
+        meta.appendChild(line3);
+
+        const acts = document.createElement("div");
+        acts.className = "actions";
+
+        const btnHide = document.createElement("button");
+        btnHide.className = "btn secondary";
+        btnHide.textContent = c.visible ? t.hide : t.show;
+        btnHide.className = c.visible ? "btn secondary" : "btn";
+        btnHide.addEventListener("click", () => {
+          c.visible = !c.visible;
+          renderCards();
+          recomputeAndRedraw();
+          contentChanged = true;
+        });
+
+        const btnDel = document.createElement("button");
+        btnDel.className = "btn danger";
+        btnDel.textContent = t.delete;
+        btnDel.addEventListener("click", () => {
+          $("#nameInp").value = c.name;
+          $("#cfInp").value = c.f0;
+          $("#bwInp").value = c.bw;
+          carriers = carriers.filter(x => x.id !== c.id);
+          renderCards();
+          recomputeAndRedraw();
+          flashOnce($("#nameInp"));
+          flashOnce($("#cfInp"));
+          flashOnce($("#bwInp"));
+          fitViewToContent(false);
+          resizeCanvas();
+          contentChanged = true;
+        });
+
+        el.addEventListener('dblclick', () => {
+          // duplicate carrier info
+          $("#nameInp").value = c.name;
+          $("#cfInp").value = c.f0;
+          $("#bwInp").value = c.bw;
+          flashOnce($(`#ccard_${c.id}`));
+          flashOnce($("#nameInp"));
+          flashOnce($("#cfInp"));
+          flashOnce($("#bwInp"));
+          for (const shape of shapesScreen) {
+            if (shape.kind === "carrier" && shape.data.id === c.id) {
+              drawHighlight(shape);
+              return;
+            }
+          }
+        });
+
+        acts.appendChild(btnHide);
+        acts.appendChild(btnDel);
+        el.appendChild(meta);
+        el.appendChild(acts);
+        box.appendChild(el);
+      });
+    }
+
+    /* ---------- Animations ---------- */
+    const activeAnims = new WeakMap();
+
+    function flashOnce(el, { color = getColorByName("--flash"), upDown = 500, easing = 'ease', delay = 0 } = {}) {
+      const old = activeAnims.get(el);
+      if (old) old.cancel();
+      if (!el) return;
+
+      const computedBg = getComputedStyle(el).backgroundColor;
+      const animation = el.animate(
+        [
+          { backgroundColor: computedBg, offset: 0 },
+          { backgroundColor: color, offset: 0.5 },
+          { backgroundColor: computedBg, offset: 1 }
+        ],
+        {
+          duration: upDown * 2,
+          easing,
+          delay,
+          fill: 'none',
+          composite: 'replace'
+        }
+      );
+
+      activeAnims.set(el, animation);
+      return animation.finished
+        .catch(() => { })
+        .finally(() => {
+          if (activeAnims.get(el) === animation) {
+            activeAnims.delete(el);
+          }
+        });
+    }
+
+    /* ---------- Canvas sizing ---------- */
+    function resizeCanvas() {
+      const screenWidth = window.innerWidth;
+      if (screenWidth < 1200) {
+        const fontSize = (screenWidth / 1200) * rem2px;
+        document.documentElement.style.fontSize = fontSize + 'px';
+      } else {
+        document.documentElement.style.fontSize = rem2px + 'px';
+      }
+
+      const dpr = Math.max(1, window.devicePixelRatio || 1);
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = Math.floor(rect.width * dpr);
+      canvas.height = Math.floor(rect.height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); // draw in CSS pixels
+      canvasSnapshot = null;
+      draw();
+    }
+    window.addEventListener("resize", resizeCanvas);
+
+    /* ---------- World <-> Screen transforms ---------- */
+    function xToScreen(x) {
+      const w = canvas.clientWidth;
+      return ((x - view.xMin) / (view.xMax - view.xMin)) * w;
+    }
+
+    function yToScreen(y) {
+      const h = canvas.clientHeight;
+      const usable = h - AXIS.bottom - AXIS.top; // leave bottom & top margins for axis/labels
+      return (h - AXIS.bottom) - ((y + (view.yShift || 0)) / (view.yMax || 1)) * usable;
+    }
+
+    /* ---------- Compute PIM products ---------- */
+    /**
+     * Compute PIM products for all DL carriers.
+     * Output:
+     *   Array<{
+     *     id:number,
+     *     order:number,
+     *     center:number,
+     *     bw:number,
+     *     amp:number,
+     *     components:Array<{
+     *       c:number,
+     *       carrierIndex:number, // index in the sorted DL array
+     *       cid:number|string,   // original carrier id (ascending selection)
+     *       f0:number,
+     *       bw:number,
+     *       f0Contrib:number,    // c * f0
+     *       bwContrib:number     // |c| * bw
+     *     }>,
+     *     color:string
+     *   }>
+     */
+    function computePIM() {
+      validateRangeInputs();
+
+      // 1) Use only visible DL carriers and sort by id ascending.
+      const DL = carriers
+        .filter(c => c.visible && c.type === "DL")
+        .sort((a, b) => {
+          // Robust comparator: numeric if possible, else string
+          const ida = typeof a.id === "number" ? a.id : Number(a.id);
+          const idb = typeof b.id === "number" ? b.id : Number(b.id);
+          if (!Number.isNaN(ida) && !Number.isNaN(idb)) return ida - idb;
+          return String(a.id).localeCompare(String(b.id));
+        });
+
+      const res = [];
+      const orders = Array.from(
+        typeof selectedOrders?.values === "function" ? selectedOrders.values() : selectedOrders
+      ).sort((a, b) => a - b);
+
+      if (DL.length === 0 || orders.length === 0) return res;
+      let pimId = 0;
+
+      for (const n of orders) {
+        if (n < 2 || !(n in orderStyles)) continue;
+
+        const PN_dBm = -(n - 2) * 2;
+        const amp = pimYscale * Math.pow(10, PN_dBm / 10);
+        const style = orderStyles[n];
+        const coeffCombos = generateCoefficientCombinations(DL.length, n);
+
+        for (const coeffsNorm of coeffCombos) {
+          const k = coeffsNorm.length;
+          if (k === 0 || k > DL.length) continue;
+          const coeffPerms = uniquePermutations(coeffsNorm);
+          for (const indices of getCarrierIndexCombinations(DL.length, k)) {
+            const used = indices.map(i => DL[i]);
+            for (const coeffs of coeffPerms) {
+              const components = coeffs.map((c, i) => {
+                const carrier = used[i];
+                return {
+                  c,
+                  carrierIndex: indices[i],
+                  cid: carrier.id,
+                  f0: carrier.f0,
+                  bw: carrier.bw,
+                  f0Contrib: c * carrier.f0,
+                  bwContrib: Math.abs(c) * carrier.bw
+                };
+              });
+
+              const center = components.reduce((sum, t) => sum + t.f0Contrib, 0);
+              const bw = components.reduce((sum, t) => sum + t.bwContrib, 0);
+              if (center - bw / 2 > rangeRight || center + bw / 2 < rangeLeft) continue; // Clip by display range
+
+              res.push({
+                id: pimId++,
+                order: n,
+                center,
+                bw,
+                amp,
+                components,
+                color: `rgba(${style.color[0]},${style.color[1]},${style.color[2]},${style.alpha})`
+              });
+            }
+          }
+        }
+      }
+
+      return res;
+    }
+
+    function generateCoefficientCombinations(maxLen, targetSum) {
+      const set = new Set();
+
+      function addNormalized(path) {
+        const norm = [...path].sort((a, b) => {
+          const da = Math.abs(a), db = Math.abs(b);
+          if (db !== da) return db - da;
+          return b - a;
+        }).join(",");
+        set.add(norm);
+      }
+
+      function helper(path, sumAbs, depth, lastAbs) {
+        if (depth > maxLen || sumAbs > targetSum) return;
+        if (depth >= 1 && sumAbs === targetSum) {
+          addNormalized(path);
+          return;
+        }
+
+        for (let i = -targetSum; i <= targetSum; i++) {
+          if (i === 0) continue;
+          const ai = Math.abs(i);
+          if (lastAbs !== null && ai > lastAbs) continue;
+
+          path.push(i);
+          helper(path, sumAbs + ai, depth + 1, ai);
+          path.pop();
+        }
+      }
+
+      helper([], 0, 0, null);
+      return Array.from(set).map(s => s.split(",").map(Number));
+    }
+
+    function getCarrierIndexCombinations(n, k) {
+      const results = [];
+
+      function dfs(start, path) {
+        if (path.length === k) {
+          results.push(path.slice());
+          return;
+        }
+        for (let i = start; i < n; i++) {
+          path.push(i);
+          dfs(i + 1, path);
+          path.pop();
+        }
+      }
+
+      if (k <= 0) return [[]];
+      if (k > n) return [];
+      dfs(0, []);
+      return results;
+    }
+
+    /**
+     * Generate all UNIQUE permutations of an array that may contain duplicates
+     * Example: uniquePermutations([2,1,1]) -> [[2,1,1],[1,2,1],[1,1,2]]
+     */
+    function uniquePermutations(arr) {
+      const results = [];
+      // Build a frequency map (value -> count)
+      const counts = new Map();
+      for (const x of arr) counts.set(x, (counts.get(x) || 0) + 1);
+
+      const perm = [];
+      const k = arr.length;
+
+      function backtrack() {
+        if (perm.length === k) {
+          results.push(perm.slice());
+          return;
+        }
+        for (const [val, cnt] of counts) {
+          if (cnt === 0) continue;
+          counts.set(val, cnt - 1);
+          perm.push(val);
+          backtrack();
+          perm.pop();
+          counts.set(val, cnt);
+        }
+      }
+
+      backtrack();
+      return results;
+    }
+
+    /* ---------- View fitting ---------- */
+    function fitView(xmin, xmax) {
+      if (!isFinite(xmin) || !isFinite(xmax) || xmin === xmax || xmin > xmax) {
+        xmin = 0; xmax = 1;
+      }
+      const pad = (xmax - xmin) * view.paddingX;
+      view.xMin = xmin - pad;
+      view.xMax = xmax + pad;
+      view.yShift = 0; // reset vertical pan on content refit
+    }
+
+    function fitViewToContent(focusPims = true) {
+      // X range from carriers and PIMs
+      let xmin = Infinity, xmax = -Infinity;
+      const addXRange = (c, bw) => {
+        xmin = Math.min(xmin, c - bw / 2);
+        xmax = Math.max(xmax, c + bw / 2);
+      };
+      carriers.forEach(c => {
+        if (!c.visible) return;
+        addXRange(c.f0, c.bw);
+      });
+      if (focusPims) _cachePIM.forEach(p => addXRange(p.center, p.bw));
+      fitView(xmin, xmax);
+    }
+
+    /* ---------- Tick helpers (nice ticks) ---------- */
+    function niceStep(min, max, targetCount = 8) {
+      const span = Math.max(1e-12, max - min);
+      const raw = span / Math.max(1, targetCount);
+      const pow = Math.pow(10, Math.floor(Math.log10(raw)));
+      const frac = raw / pow;
+      let nice;
+      if (frac < 1.5) nice = 1 * pow;
+      else if (frac < 3) nice = 2 * pow;
+      else if (frac < 7) nice = 5 * pow;
+      else nice = 10 * pow;
+      return nice;
+    }
+
+    function genTicks(min, max, targetCount = 8) {
+      const step = niceStep(min, max, targetCount);
+      const start = Math.ceil(min / step) * step;
+      const end = Math.floor(max / step) * step;
+      const ticks = [];
+      for (let v = start; v <= end + 1e-9; v += step) ticks.push(Number(v.toFixed(10)));
+      return { ticks, step };
+    }
+
+    /* ---------- Drawing ---------- */
+    function draw() {
+      $("#tooltip1").style.display = "none";
+      const remRatio = parseFloat(getComputedStyle(document.documentElement).fontSize) / rem2px;
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      ctx.clearRect(0, 0, w, h);
+      shapesScreen = [];
+
+      // Light background grid
+      ctx.strokeStyle = getColorByName("--grid", 0.1);
+      ctx.lineWidth = 1 * remRatio;
+      const gridGap = 150 / remRatio;
+      const gridLines = Math.floor(canvas.height / gridGap);
+      for (let i = 1; i < gridLines; i++) {
+        const y = AXIS.top + (i / gridLines) * (h - AXIS.bottom - AXIS.top);
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+      }
+
+      // --- Draw PIM trapezoids ---
+      let pimShapesScreen = [];
+      const pims = _cachePIM || computePIM();
+
+      pims.forEach(p => {
+        const baseW = p.bw;
+        const topFactor = 0.45; // top base is narrower
+        const topW = baseW * topFactor;
+
+        const xL = p.center - baseW / 2;
+        const xR = p.center + baseW / 2;
+        const xLt = p.center - topW / 2;
+        const xRt = p.center + topW / 2;
+
+        const ptsWorld = [
+          { x: xLt, y: p.amp }, // top-left
+          { x: xRt, y: p.amp }, // top-right
+          { x: xR, y: 0 }, // bottom-right
+          { x: xL, y: 0 }  // bottom-left
+        ];
+        const pts = ptsWorld.map(pt => ({ x: xToScreen(pt.x), y: yToScreen(pt.y) }));
+
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, pts[0].y);
+        for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+        ctx.closePath();
+        ctx.fillStyle = p.color;
+        ctx.fill();
+        ctx.lineWidth = 1 * remRatio;
+        ctx.strokeStyle = getColorByName("--grid", 0.5);;
+        ctx.stroke();
+
+        pimShapesScreen.push({
+          kind: "pim",
+          polygon: pts,
+          contains: pointInPolygonFactory(pts),
+          data: p
+        });
+      });
+
+      // --- Draw carriers (unfilled rectangles), now full height (equals tallest PIM) ---
+      carriers.forEach(c => {
+        if (!c.visible) return;
+        const x1 = xToScreen(c.f0 - c.bw / 2);
+        const x2 = xToScreen(c.f0 + c.bw / 2);
+        const y1 = yToScreen(0);
+        const y2 = yToScreen(carrierAmp);
+        const left = Math.min(x1, x2), width = Math.abs(x2 - x1);
+        const top = Math.min(y1, y2), height = Math.abs(y2 - y1);
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(left, top, width, height);
+        if (c.type === "DL") {
+          ctx.setLineDash([]);
+          ctx.lineWidth = 2.6 * remRatio;
+          ctx.strokeStyle = dlColor;
+          drawRotatedLabelOnCarrier(ctx, ctx.strokeStyle, left, top, width, height, c.name);
+        } else {
+          ctx.setLineDash([4, 2]);
+          ctx.lineWidth = 2 * remRatio;
+          ctx.strokeStyle = ulColor;
+          drawRotatedLabelOnCarrier(ctx, ctx.strokeStyle, left, top, width, height, c.name);
+        }
+        ctx.stroke();
+        ctx.restore();
+
+        shapesScreen.push({
+          kind: "carrier",
+          bbox: { x: left, y: top, w: width, h: height },
+          contains: (px, py) => (px >= left && px <= left + width && py >= top && py <= top + height),
+          data: c
+        });
+      });
+
+      for (const pss of pimShapesScreen) shapesScreen.push(pss); // Push hitbox back finally
+
+      drawXAxis(); // Bottom X-axis with ticks/labels (kHz)
+      // X=0 baseline for reference
+      ctx.beginPath();
+      ctx.moveTo(xToScreen(0), yToScreen(0));
+      ctx.lineTo(xToScreen(0), 0);
+      ctx.strokeStyle = getColorByName("--grid", 0.6);
+      ctx.lineWidth = 1 * remRatio;
+      ctx.stroke();
+
+      drawOutOfRangeMask();
+    }
+
+    function drawOutOfRangeMask() {
+      const remRatio = parseFloat(getComputedStyle(document.documentElement).fontSize) / rem2px;
+      ctx.save();
+      ctx.fillStyle = getColorByName("--bg", 0.6);
+      ctx.strokeStyle = getColorByName("--grid", 0.6);
+      ctx.lineWidth = 1 * remRatio;
+
+      const leftX = xToScreen(view.xMin);
+      const rangeLeftX = xToScreen(rangeLeft);
+      if (rangeLeftX > leftX) {
+        ctx.fillRect(leftX, 0.0, rangeLeftX - leftX, canvas.height);
+        ctx.beginPath();
+        ctx.moveTo(rangeLeftX - leftX, 0);
+        ctx.lineTo(rangeLeftX - leftX, yToScreen(0));
+        ctx.stroke();
+      }
+
+      const rightX = xToScreen(view.xMax);
+      const rangeRightX = xToScreen(rangeRight);
+      if (rangeRightX < rightX) {
+        ctx.fillRect(rangeRightX, 0.0, rightX - rangeRightX, canvas.height);
+        ctx.beginPath();
+        ctx.moveTo(rangeRightX, 0);
+        ctx.lineTo(rangeRightX, yToScreen(0));
+        ctx.stroke();
+      }
+
+      ctx.restore();
+    }
+
+    function drawRotatedLabelOnCarrier(ctx, color, left, top, width, height, text, opt = {}) {
+      if (width < 14) return;
+      const {
+        angle = -Math.PI / 2,
+        fillStyle = color,
+        align = 'center',
+        baseline = 'middle',
+      } = opt;
+      const cx = left + width / 2;
+      const cy = top + height / 4;
+
+      ctx.save();
+      ctx.font = `bold 0.85rem ${fontFamily}`;
+      ctx.fillStyle = fillStyle;
+      ctx.textAlign = align;
+      ctx.textBaseline = baseline;
+
+      ctx.translate(cx, cy);
+      ctx.rotate(angle);
+      ctx.fillText(text, 0, 0);
+      ctx.restore();
+    }
+
+    /* Legend rendering */
+    function drawLegend() {
+      const legendDiv = $("#orderLegend");
+      legendDiv.replaceChildren();
+      const t = i18n[LANG];
+      for (const order in orderStyles) {
+        const style = orderStyles[order];
+        const [r, g, b] = style.color;
+        const a = style.alpha;
+
+        const swatchDiv = document.createElement("div");
+        swatchDiv.className = "legend-row";
+
+        const el = document.createElement("button");
+        el.className = "swatch";
+        el.id = `swo${order}`;
+        el.value = `${order}`;
+        el.title = `${t.legend.order} ${order}`;
+
+        const elspan = document.createElement("span");
+        elspan.textContent = `${t.legend.order} ${order}`;
+
+        if (selectedOrders.has(Number(order))) { // Activated orders
+          el.style = `background:rgba(${r}, ${g}, ${b}, ${a}); border:0.15rem solid rgba(${r}, ${g}, ${b}, 1.0); border-radius:0.2rem;`;
+          elspan.style = "opacity: 1.0;";
+          el.addEventListener("click", () => {
+            selectedOrders.delete(Number(order));
+            recomputeAndRedraw();
+          });
+        } else { // Inactive orders
+          el.style = `background:transparent; border:0.15rem dashed rgba(${r}, ${g}, ${b}, 0.5); border-radius:0.2rem;`;
+          elspan.style = "opacity: 0.3;";
+          el.addEventListener("click", () => {
+            selectedOrders.add(Number(order));
+            recomputeAndRedraw();
+            contentChanged = true;
+          });
+        }
+
+        swatchDiv.append(el);
+        swatchDiv.append(elspan);
+        legendDiv.append(swatchDiv);
+      }
+    }
+
+    /* Bottom X-axis rendering */
+    function drawXAxis() {
+      const remRatio = parseFloat(getComputedStyle(document.documentElement).fontSize) / rem2px;
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      const baseY = h - AXIS.bottom + 0.5 * remRatio; // crisp line
+      // Axis line
+      ctx.beginPath();
+      ctx.moveTo(0, baseY);
+      ctx.lineTo(w, baseY);
+      ctx.strokeStyle = getColorByName("--grid", 0.6);
+      ctx.lineWidth = 1 * remRatio;
+      ctx.stroke();
+
+      if (view.xMin < 0) {
+        ctx.beginPath();
+        ctx.moveTo(xToScreen(view.xMin), baseY);
+        ctx.lineTo(xToScreen(0), baseY);
+        ctx.strokeStyle = getColorByName("--muted", 0.6);
+        ctx.lineWidth = 1 * remRatio;
+        ctx.stroke();
+      }
+
+      // Ticks
+      const { ticks } = genTicks(view.xMin, view.xMax, Math.floor(canvas.width * remRatio / 200) + 1);
+      ctx.strokeStyle = getColorByName("--grid", 0.1);
+      ctx.textAlign = "center";
+      ctx.textBaseline = "top";
+      ctx.font = `0.85rem ${fontFamily}`;
+
+      let lastLabelX = -Infinity;
+      const minLabelSpacing = 70 * remRatio; // px
+      for (const v of ticks) {
+        const x = xToScreen(v);
+        // tick mark
+        ctx.beginPath();
+        ctx.moveTo(x, baseY);
+        ctx.lineTo(x, baseY - canvas.height);
+        ctx.stroke();
+
+        // labels: avoid overlap
+        if (x - lastLabelX >= minLabelSpacing) {
+          ctx.fillStyle = v >= 0 ? getColorByName("--text", 1.0) : getColorByName("--muted", 0.7);
+          const label = fmtKHZ(v);
+          ctx.fillText(label, x, baseY + 6 * remRatio);
+          lastLabelX = x;
+        }
+      }
+
+      // Unit on the right
+      const t = i18n[LANG];
+      ctx.font = `bold 0.85rem ${fontFamily}`;
+      const metrics = ctx.measureText(t.xUnit);
+      const padding = 4 * remRatio;
+      const margin = 3 * remRatio;
+      const textWidth = metrics.width + padding * 2;
+      const textHeigh = metrics.actualBoundingBoxAscent + metrics.actualBoundingBoxDescent + padding * 2;
+      ctx.fillStyle = getColorByName("--bg", 0.8);
+      ctx.fillRect(w - textWidth - margin, baseY + margin, textWidth + 2 * margin, textHeigh);
+      ctx.textAlign = "right";
+      ctx.fillStyle = getColorByName("--muted");
+      ctx.fillText(t.xUnit, w - margin * 2, baseY + margin * 2);
+    }
+
+    /* Point-in-polygon pre-bound check */
+    function pointInPolygonFactory(pts) {
+      // ray casting algorithm
+      return function (px, py) {
+        let inside = false;
+        for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+          const xi = pts[i].x, yi = pts[i].y;
+          const xj = pts[j].x, yj = pts[j].y;
+          const intersect = ((yi > py) !== (yj > py)) && (px < (xj - xi) * (py - yi) / (yj - yi + 1e-12) + xi);
+          if (intersect) inside = !inside;
+        }
+        return inside;
+      }
+    }
+
+    /* ---------- Cache and recompute ---------- */
+    let _cachePIM = null;
+    function recomputeAndRedraw() {
+      _cachePIM = computePIM();
+      draw();
+      drawLegend();
+    }
+
+    /* ---------- Interaction: pan & zoom ---------- */
+    function zoomAt(xCenter, zoomFactor) {
+      const span = (view.xMax - view.xMin) * zoomFactor;
+      const minSpan = 1e-3;
+      const maxSpan = 1e12;
+      const newSpan = clamp(span, minSpan, maxSpan);
+      const t = (xCenter - view.xMin) / (view.xMax - view.xMin);
+      view.xMin = xCenter - t * newSpan;
+      view.xMax = view.xMin + newSpan;
+      draw();
+    }
+
+    function clamp(value, min, max) {
+      return Math.max(min, Math.min(max, value));
+    }
+
+    let isTouchZooming = false;
+    let touchStartDist = 0;
+    let lastTouchSpan = 0;
+
+    canvas.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      const mouseX = e.offsetX;
+      const xAtMouse = view.xMin + (mouseX / canvas.clientWidth) * (view.xMax - view.xMin);
+      const zoomFactor = (e.deltaY < 0) ? 0.85 : 1.15;
+      zoomAt(xAtMouse, zoomFactor);
+    }, { passive: false });
+
+    const activeTouches = new Map(); // pointerId -> { x, y }
+    let isPinching = false;
+    let pinchStartDist = 0;
+    let pinchStartSpan = 0;
+
+    const START_DEADZONE_PX = rem2px;
+    const MIN_GESTURE_SCALE = 0.25;
+    const MAX_GESTURE_SCALE = 4;
+    const MAX_STEP = 1.1;
+
+    function allowSelect(allow) {
+      if (allow) {
+        document.body.style.userSelect = '';
+        document.body.style.webkitUserSelect = '';
+        document.body.style.mozUserSelect = '';
+        document.body.style.msUserSelect = '';
+      } else {
+        document.body.style.userSelect = 'none';
+        document.body.style.webkitUserSelect = 'none';
+        document.body.style.mozUserSelect = 'none';
+        document.body.style.msUserSelect = 'none';
+      }
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      canvas.setPointerCapture?.(e.pointerId);
+      activeTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (activeTouches.size === 1) {
+        view.drag.active = true;
+        view.drag.lastX = e.clientX;
+        view.drag.lastY = e.clientY;
+        allowSelect(false);
+      } else if (activeTouches.size === 2) {
+        const [p1, p2] = [...activeTouches.values()];
+        pinchStartDist = Math.hypot(p1.x - p2.x, p1.y - p2.y);
+        pinchStartSpan = view.xMax - view.xMin;
+        isPinching = true;
+      }
+    });
+
+    window.addEventListener("pointermove", (e) => {
+      if (activeTouches.has(e.pointerId)) {
+        activeTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      }
+      if (activeTouches.size === 1) {
+        if (!view.drag.active) return;
+        const dxPx = e.clientX - view.drag.lastX;
+        const dyPx = e.clientY - view.drag.lastY;
+        view.drag.lastX = e.clientX;
+        view.drag.lastY = e.clientY;
+
+        // Horizontal pan in world coords
+        const spanX = (view.xMax - view.xMin);
+        const dxWorld = - dxPx / canvas.clientWidth * spanX;
+        view.xMin += dxWorld;
+        view.xMax += dxWorld;
+
+        draw();
+
+      } else if (isPinching && activeTouches.size === 2) {
+        const [p1, p2] = [...activeTouches.values()];
+        const currentDist = Math.hypot(p1.x - p2.x, p1.y - p2.y);
+        const delta = Math.abs(currentDist - pinchStartDist);
+
+        if (delta < START_DEADZONE_PX) return;
+        let scale = currentDist / pinchStartDist;
+        scale = Math.pow(scale, 0.8); // 0.5 - 0.9, prevent zooming too sensitive
+        scale = clamp(scale, MIN_GESTURE_SCALE, MAX_GESTURE_SCALE);
+
+        const targetSpan = clamp(pinchStartSpan / scale, 1e-3, 1e12);
+        const currentSpan = view.xMax - view.xMin;
+        let factor = targetSpan / currentSpan;
+        factor = clamp(factor, 1 / MAX_STEP, MAX_STEP);
+
+        const rect = canvas.getBoundingClientRect();
+        const centerX = (p1.x + p2.x) / 2;
+        const xFrac = (centerX - rect.left) / rect.width; // 0~1
+        const xAtCenter = view.xMin + xFrac * currentSpan;
+
+        zoomAt(xAtCenter, factor);
+      }
+    });
+
+    function endPointer(e) {
+      view.drag.active = false;
+      if (view.dividerDrag) {
+        view.dividerDrag = false;
+        document.body.style.cursor = 'default';
+        resizeCanvas();
+      }
+
+      allowSelect(true);
+      if (activeTouches.has(e.pointerId)) {
+        activeTouches.delete(e.pointerId);
+      }
+      if (activeTouches.size < 2) {
+        isPinching = false;
+      }
+      canvas.releasePointerCapture?.(e.pointerId);
+    }
+
+    window.addEventListener("pointerup", endPointer);
+    canvas.addEventListener("pointercancel", endPointer);
+    // canvas.addEventListener("pointerout", endPointer);
+
+    let canvasSnapshot = null;
+    function drawHighlight(shape) {
+      if (canvasSnapshot) {
+        ctx.putImageData(canvasSnapshot, 0, 0);
+        resizeCanvas();
+      }
+      ctx.save();
+      canvasSnapshot = ctx.getImageData(0, 0, canvas.width, canvas.height);
+
+      if (shape.kind === "pim") {
+        ctx.fillStyle = getColorByName("--highlight-red", 0.8); // highlight related carriers
+        for (const c of shape.data.components) {
+          const x1 = xToScreen(c.f0 - c.bw / 2);
+          const x2 = xToScreen(c.f0 + c.bw / 2);
+          const y1 = yToScreen(0);
+          const y2 = yToScreen(carrierAmp);
+          const left = Math.min(x1, x2), width = Math.abs(x2 - x1);
+          const top = Math.min(y1, y2), height = Math.abs(y2 - y1);
+          ctx.beginPath();
+          ctx.fillRect(left, top, width, height);
+        }
+        ctx.fillStyle = getColorByName("--highlight", 0.8); // highlight PIM
+        const pts = shape.polygon;
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, pts[0].y);
+        for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+        ctx.closePath();
+        ctx.fill();
+
+      } else if (shape.kind === "carrier") {
+        ctx.fillStyle = getColorByName("--highlight", 0.8); // highlight carrier
+        const { x, y, w, h } = shape.bbox;
+        ctx.fillRect(x, y, w, h);
+      }
+      ctx.restore();
+    }
+
+    /* ---------- Hover tooltip ---------- */
+    function detectHover(e) {
+      const px = e.offsetX, py = e.offsetY;
+      for (let i = shapesScreen.length - 1; i >= 0; i--) {
+        const s = shapesScreen[i];
+        if (s.contains(px, py)) {
+          drawHighlight(s);
+          showTooltip(e, s, $("#tooltip1"));
+          return;
+        }
+      }
+      if (canvasSnapshot) {
+        ctx.putImageData(canvasSnapshot, 0, 0);
+        resizeCanvas();
+        canvasSnapshot = null;
+      }
+      $("#tooltip1").style.display = "none";
+    }
+
+    canvas.addEventListener("pointermove", detectHover);
+    canvas.addEventListener("pointerdown", detectHover);
+
+    function order2Style(order) {
+      const stylePim = orderStyles[order];
+      const rgbPim = stylePim ? stylePim.color : [255, 255, 255];
+      const styleStr = `style="color:rgb(${rgbPim.join(',')});"`;
+      return styleStr;
+    }
+
+    function escapeHtml(s) { return String(s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[m])); }
+    function formulaFc(components) { return escapeHtml(components.map(x => `${x.c >= 0 ? '+' : ''}${x.c}×${x.f0}`).join(' ').replace(/^\+/, '')); }
+    function formulaBw(components) { return escapeHtml(components.map(x => `+${Math.abs(x.c)}×${x.bw}`).join(' ').replace(/^\+/, '')); }
+
+    function showTooltip(evt, shape, tooltip) {
+      const t = i18n[LANG];
+      let html = "";
+      if (shape.kind === "carrier") {
+        const c = shape.data;
+        const label = c.type === "DL" ? t.tooltip.carrierDL : t.tooltip.carrierUL;
+        const labelColor = c.type === "DL" ? dlColor : ulColor;
+        html += `<b style="color:${labelColor};">${label} #${c.id}</b><br/>`;
+        if (c.name) html += `${t.tooltip.name}: ${escapeHtml(c.name)}<br/>`;
+        html += `<hr>`;
+
+        html += `${t.tooltip.center}: ${fmtKHZ(c.f0)} ${t.tooltip.khz}<br/>`;
+        html += `${t.tooltip.bw}: ${fmtKHZ(c.bw)} ${t.tooltip.khz}<br/>`;
+
+        html += `<br/><small>• ${t.tooltip.dblclick}</small>`;
+      } else {
+        const p = shape.data;
+        const formula1 = p.components.map(x => `${x.c >= 0 ? '+' : ''}${x.c}×${x.f0}`).join(' ').replace(/^\+/, '');
+        const formula2 = p.components.map(x => `+${Math.abs(x.c)}×${x.bw}`).join(' ').replace(/^\+/, '');
+
+        html += `<b ${order2Style(p.order)}>${p.components.length > 1 ? t.tooltip.pim : t.tooltip.harmonic} #${p.id} · ${t.tooltip.order}: ${p.order}</b><br/>`;
+        html += `${t.tooltip.center}: ${fmtKHZ(p.center)} ${t.tooltip.khz}<br/>`;
+        html += `${t.tooltip.bw}: ${fmtKHZ(p.bw)} ${t.tooltip.khz}<br/>`;
+        html += `<hr>`;
+
+        html += `<b>${t.tooltip.formula}</b><br/>`;
+        html += `fc = ${formulaFc(p.components)}<br/>`;
+        html += `BW = ${formulaBw(p.components)}<br/>`;
+
+        html += `<br/><small>• ${t.tooltip.dblclick}</small>`;
+      }
+
+      tooltip.innerHTML = html;
+      tooltip.style.display = "block";
+
+      const ttRect = tooltip.getBoundingClientRect();
+      const pad = 12;
+      let left = evt.pageX + pad;
+      let top = evt.pageY - ttRect.height
+
+      if (left + ttRect.width + pad > window.innerWidth) {
+        left = evt.pageX - ttRect.width - pad;
+      }
+      if (top < pad) {
+        top = pad;
+      }
+
+      tooltip.style.left = left + "px";
+      tooltip.style.top = top + "px";
+    }
+
+    canvas.addEventListener("dblclick", (e) => {
+      const px = e.offsetX, py = e.offsetY;
+      for (let i = shapesScreen.length - 1; i >= 0; i--) {
+        const s = shapesScreen[i];
+        if (s.contains(px, py)) {
+          if (!s.data.components) { // is carrier
+            flashOnce($(`#ccard_${s.data.id}`));
+            $(`#ccard_${s.data.id}`).scrollIntoView({ behavior: 'smooth' });
+          } else { // is pim
+            const cidList = s.data.components.map(x => x.cid);
+            const focusCid = cidList.length > 1 ? cidList[Math.floor(cidList.length / 2)] : cidList[0];
+            $(`#ccard_${focusCid}`).scrollIntoView({ behavior: 'smooth' });
+            for (const cid of cidList) flashOnce($(`#ccard_${cid}`));
+          }
+          return;
+        }
+      }
+    });
+
+    /* ---------- Save PNG ---------- */
+    function getNowStr() {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mi = String(now.getMinutes()).padStart(2, '0');
+      const ss = String(now.getSeconds()).padStart(2, '0');
+      return `${yyyy}${mm}${dd}_${hh}${mi}${ss}`
+    }
+
+    function savePNG() {
+      // Create a downloadable PNG from current canvas
+      const uri = canvas.toDataURL("image/png"); // use device-pixel scaled bitmap for crisp export
+      const a = document.createElement("a");
+      a.href = uri;
+      a.download = `pim_view_${getNowStr()}.png`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+    $("#savePngBtn").addEventListener("click", savePNG)
+
+    window.addEventListener("beforeunload", function (e) {
+      if (!contentChanged) return;
+      const t = i18n[LANG];
+      const confirmationMessage = t.hints.quitConfirm;
+      e.preventDefault();
+      e.returnValue = confirmationMessage;
+      return confirmationMessage;
+    });
+
+    /* Save / Load */
+    function init() {
+      applyLang();
+      defaultDraw();
+    }
+
+    function saveData() {
+      const wsjson = {
+        lang: LANG,
+        selectedOrders: [...selectedOrders],
+        carriers: carriers,
+        rangeLeft: rangeLeft,
+        rangeRight: rangeRight
+      };
+      const jsonStr = JSON.stringify(wsjson, null, 2);
+      const blob = new Blob([jsonStr], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `pim_carriers_${getNowStr()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function loadData(data) {
+      const required = ["lang", "selectedOrders", "carriers", "rangeLeft", "rangeRight"];
+      for (const k of required) {
+        if (!(k in data)) {
+          throw new Error("Missing required data: " + k);
+        }
+      }
+      LANG = data.lang;
+      $("#pflInp").value = data.rangeLeft;
+      $("#pfrInp").value = data.rangeRight;
+      selectedOrders = new Set(data.selectedOrders);
+      carriers = data.carriers;
+      applyLang();
+      renderCards();
+      recomputeAndRedraw();
+      fitViewToContent();
+      resizeCanvas();
+      contentChanged = true;
+    }
+
+    function openFilePicker() {
+      const input = document.createElement("input");
+      input.type = "file";
+      input.accept = ".json";
+      input.style.display = "none";
+
+      input.onchange = function (event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          try {
+            const data = JSON.parse(e.target.result);
+            loadData(data);
+          } catch (err) {
+            const t = i18n[LANG];
+            alert(t.errors.parseFailed + ": " + err.message);
+          }
+        };
+        reader.readAsText(file);
+      };
+
+      document.body.appendChild(input);
+      input.click();
+      document.body.removeChild(input);
+    }
+
+    document.addEventListener('dragover', (event) => {
+      event.preventDefault();
+    });
+
+    document.addEventListener('drop', (event) => {
+      event.preventDefault();
+      const files = event.dataTransfer.files;
+      if (!modal.open && files.length > 0) {
+        const file = files[0];
+
+        if (file.type === 'application/json' || file.name.endsWith('.json')) {
+          const reader = new FileReader();
+          reader.onload = function (e) {
+            try {
+              const data = JSON.parse(e.target.result);
+              loadData(data);
+            } catch (err) {
+              const t = i18n[LANG];
+              alert(t.errors.parseFailed + ": " + err.message);
+            }
+          };
+          reader.readAsText(file);
+        }
+      }
+    });
+
+    $("#loadJsonBtn").addEventListener("click", openFilePicker)
+    $("#saveJsonBtn").addEventListener("click", saveData)
+
+    /* ---------- left / right divider ---------- */
+    $("#divider").addEventListener('dblclick', (e) => {
+      if ($("#left").style.visibility == "hidden") {
+        $("#left").style.visibility = "visible";
+        $("#left").style.width = "30%";
+        $("#right").style.width = "70%";
+        $("#divider").style.width = "0.5rem";
+        resizeCanvas();
+      } else {
+        $("#left").style.visibility = "hidden";
+        $("#left").style.width = "0%";
+        $("#right").style.width = "100%"
+        $("#divider").style.width = "1rem";
+        resizeCanvas();
+      }
+    });
+
+    $("#divider").addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      view.dividerDrag = true;
+      document.body.style.cursor = 'ew-resize';
+      allowSelect(false);
+    });
+
+    document.addEventListener("pointermove", (e) => {
+      if (!view.dividerDrag) return;
+      const percent = (e.clientX / window.innerWidth) * 100;
+      if (window.innerWidth * percent / 100 / parseFloat(getComputedStyle(document.documentElement).fontSize) < 16) { // 16 rem is the min width
+        $("#left").style.visibility = "hidden";
+        $("#left").style.width = "0%";
+        $("#right").style.width = "100%"
+        $("#divider").style.width = "1rem";
+        resizeCanvas();
+      } else {
+        $("#left").style.visibility = "visible";
+        $("#left").style.width = `${percent}%`;
+        $("#right").style.width = `${100 - percent}%`;
+        $("#divider").style.width = "0.5rem";
+      }
+    });
+
+    /* ---------- Favicon ---------- */
+    function emojiFavicon(emoji) {
+      const size = 32, dpi = 2;
+      const px = size * dpi;
+      const c = document.createElement('canvas');
+      c.width = c.height = px;
+      const ctx = c.getContext('2d');
+      ctx.font = `${Math.round(px * 0.8)}px ${fontFamily}`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(emoji, px / 2, px / 2);
+
+      const head = document.head;
+      head.querySelectorAll('link[rel*="icon"]').forEach(n => n.remove());
+      const link = document.createElement('link');
+      link.rel = 'icon';
+      link.type = 'image/png';
+      link.sizes = `${size}x${size}`;
+      link.href = c.toDataURL('image/png');
+      head.appendChild(link);
+    }
+
+    /* ---------- Popup report ---------- */
+    $("#analysisBtn").addEventListener('click', (e) => {
+      e.preventDefault();
+      showModal();
+    });
+
+    function showModal() {
+      document.body.classList.add('modal-open');
+      if (!modal.open) {
+        modal.showModal();
+        genPimReport();
+      };
+    }
+
+    function closeModal() {
+      if (modal.open) {
+        $("#modalContent").innerHTML = ""; // release memory
+        modal.close();
+      }
+    }
+
+    $("#closeBtn").addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      closeModal();
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      const t = i18n[LANG];
+      const clone = $("#modalContent").cloneNode(true);
+
+      clone.querySelectorAll("details").forEach(detail => {
+        detail.open = true;
+      });
+
+      const htmlContent = clone.innerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html" }); // copy as html
+      const clipboardItem = new ClipboardItem({ "text/html": blob });
+
+      try {
+        await navigator.clipboard.write([clipboardItem]);
+        const old = copyBtn.textContent;
+        copyBtn.textContent = `✅ ${t.modal.copied}`;
+        setTimeout(() => (copyBtn.textContent = old), 2000);
+      } catch (err) {
+        alert(`${t.modal.copyFailed}: ` + (err && err.message ? err.message : err));
+      }
+    });
+
+    function sortPims(pims, cf0, removeDuplicates = true) {
+      // Create a shallow copy to avoid mutating the original array
+      const sorted = [...pims].sort((a, b) => {
+        const pa = a?.pim ?? {};
+        const pb = b?.pim ?? {};
+
+        // 1. Sort by order (ascending). Missing values are treated as +Infinity
+        const orderA = Number.isFinite(pa.order) ? pa.order : Number.POSITIVE_INFINITY;
+        const orderB = Number.isFinite(pb.order) ? pb.order : Number.POSITIVE_INFINITY;
+        if (orderA !== orderB) return orderA - orderB;
+
+        // 2. Sort by overlapRate (descending). Convert string to number first
+        const rateA = a?.overlapRate;
+        const rateB = b?.overlapRate;
+        if (rateA !== rateB) return rateB - rateA;
+
+        // 3. Sort by distance to cf0 (ascending). Missing values are treated as +Infinity
+        const diff = (center) =>
+          (typeof center === 'number' && Number.isFinite(center))
+            ? Math.abs(center - cf0)
+            : Number.POSITIVE_INFINITY;
+
+        const diffA = diff(pa.center);
+        const diffB = diff(pb.center);
+        if (diffA !== diffB) return diffA - diffB;
+
+        // Final tie-breaker: sort by id (ascending) to ensure deterministic order
+        const idA = Number.isFinite(pa.id) ? pa.id : Number.POSITIVE_INFINITY;
+        const idB = Number.isFinite(pb.id) ? pb.id : Number.POSITIVE_INFINITY;
+        return idA - idB;
+      });
+      if (!removeDuplicates) return sorted;
+      let seen = new Set();
+      const sortedClean = sorted.filter(({ pim }) => {
+        if (seen.has(pim.id)) return false;
+        seen.add(pim.id);
+        return true;
+      });
+      return sortedClean;
+    }
+
+    function pimsSummary(pims) {
+      const t = i18n[LANG];
+      let pimCount = {};
+      pims.forEach(({ pim }) => {
+        pimCount[pim.order] = (pimCount[pim.order] || 0) + 1;
+      });
+      let html = "";
+      Object.entries(pimCount).forEach(([order, count]) => {
+        html += `<span style="padding-left: 0.5rem"><span ${order2Style(order)}>${t.report.order} ${order}</span>: <b>${count}</b> </span>`;
+      });
+      return html;
+    }
+
+    function sortMap(map) {
+      return new Map([...map.entries()].sort((a, b) => {
+        if (a[0] < b[0]) return -1;
+        if (a[0] > b[0]) return 1;
+        return 0;
+      }));
+    }
+
+    function pimsToHtml(pims) {
+      const t = i18n[LANG];
+      let html = "";
+      html += "<table>\n";
+      html += `<tr><th>${t.report.order}</th><th>PIM ID</th><th>${t.report.center} (kHz)</th><th>${t.report.bw} (kHz)</th><th>${t.report.dlIds}</th><th>${t.report.ulId}</th><th>${t.report.ulRate}</th></tr>`;
+      pims.forEach(({ pim, ulId, overlapRate }) => {
+        const cids = pim.components.map(x => x.cid).join(', ');
+        html += "<tr>";
+        html += `<td><b ${order2Style(pim.order)}>${pim.order}</b></td>`;
+        html += `<td>#${pim.id}</td>`;
+        html += `<td><p>${fmtKHZ(pim.center)}</p><p><small>${formulaFc(pim.components)}</small></p></td>`;
+        html += `<td><p>${fmtKHZ(pim.bw)}</p><p><small>${formulaBw(pim.components)}</small></p></td>`;
+        html += `<td>${cids}</td>`;
+        html += `<td>${ulId}</td>`;
+        html += `<td>${(overlapRate * 100).toFixed(1) + '%'}</td>`;
+        html += "</tr>\n";
+      });
+      html += "</table>\n";
+      return html;
+    }
+
+    function genPimReport() {
+      const t = i18n[LANG];
+      const visibleCarriers = carriers.filter(c => c.visible);
+      const ulCarriers = visibleCarriers.filter(c => c.type === 'UL');
+      const dlCarriers = visibleCarriers.filter(c => c.type === 'DL');
+      const formatCarrier = c => `${c.name || t.report.unnamed} • ${t.report.center}: ${fmtKHZ(c.f0)} kHz, ${t.report.bw}: ${fmtKHZ(c.bw)} kHz`;
+      let html = "";
+
+      // List all visible carriers
+      if (visibleCarriers.length === 0) {
+        html += `<h3>${t.report.noCarriers}</h3>\n`;
+        $("#modalContent").innerHTML = html;
+        return;
+      }
+      html += `<h3>${t.report.visibleCarriers}</h3>\n<ul>\n`;
+      visibleCarriers.forEach(c => {
+        html += `    <li><b style="color: ${c.type === "DL" ? dlColor : ulColor};">${c.type === "DL" ? t.report.dlCarrier : t.report.ulCarrier} #${c.id}</b> • ${formatCarrier(c)}</li>\n`;
+      });
+      html += `</ul>\n<hr>\n`;
+
+      // Build maps of carriers for quick lookup
+      const ulMap = new Map();
+      ulCarriers.forEach(c => ulMap.set(c.id, c));
+      const dlMap = new Map();
+      dlCarriers.forEach(c => dlMap.set(c.id, c));
+      const dlImpactMap = new Map();
+      const ulImpactMap = new Map();
+
+      let pimCount = {}; // each order
+      let pimHitCount = {}; // each order
+      _cachePIM.forEach((pim) => {
+        pimCount[pim.order] = (pimCount[pim.order] || 0) + 1;
+        let pimHit = false;
+        // Check which UL carriers this PIM overlaps with
+        ulCarriers.forEach(ul => {
+          const ulStart = ul.f0 - ul.bw / 2;
+          const ulEnd = ul.f0 + ul.bw / 2;
+          const pimStart = pim.center - pim.bw / 2;
+          const pimEnd = pim.center + pim.bw / 2;
+
+          const overlapStart = Math.max(ulStart, pimStart);
+          const overlapEnd = Math.min(ulEnd, pimEnd);
+          const overlapBw = Math.max(0, overlapEnd - overlapStart);
+
+          if (overlapBw > 0) {
+            pimHit = true;
+            pimHitCount[pim.id] = (pimHitCount[pim.id] || 0) + 1;
+            const overlapRate = overlapBw / ul.bw;
+
+            // Get involved DL carriers
+            const involvedDLs = pim.components
+              .map(comp => dlMap.get(comp.cid))
+              .filter(dl => dl);
+
+            involvedDLs.forEach(dl => {
+              // DL → UL
+              if (!dlImpactMap.has(dl.id)) dlImpactMap.set(dl.id, new Map());
+              const ulMapEntry = dlImpactMap.get(dl.id);
+              if (!ulMapEntry.has(ul.id)) ulMapEntry.set(ul.id, []);
+              ulMapEntry.get(ul.id).push({ pim, ulId: ul.id, overlapRate });
+
+              // UL ← DL
+              if (!ulImpactMap.has(ul.id)) ulImpactMap.set(ul.id, new Map());
+              const dlMapEntry = ulImpactMap.get(ul.id);
+              if (!dlMapEntry.has(dl.id)) dlMapEntry.set(dl.id, []);
+              dlMapEntry.get(dl.id).push({ pim, ulId: ul.id, overlapRate });
+            });
+          }
+        });
+        if (pimHit) pimHitCount[pim.order] = (pimHitCount[pim.order] || 0) + 1;
+      });
+
+      if (selectedOrders.size == 0) {
+        html += `<h3>${t.report.noOrders}</h3>\n`;
+      } else {
+
+        html += `<h3>${t.report.stat}</h3>\n`;
+        // Carrier count
+        html += `<ul><li>${t.report.dlCount}: <b style="color:${dlColor}">${dlCarriers.length}</b> • ${t.report.ulCount}: <b style="color:${ulColor}">${ulCarriers.length}</b></li>`
+
+        // PIM count
+        html += `<li>PIM ${t.report.analyzeRange}: <b>${fmtKHZ(rangeLeft)} - ${fmtKHZ(rangeRight)}</b> kHz</li>`;
+        html += `<li style="list-style-type: none;"><table><tr><th>PIM ${t.report.order}</th><th>PIM ${t.report.total}</th><th>PIM ${t.report.hits}</th><tr>`;
+        Object.keys(pimCount).forEach(order => {
+          html += `<tr><td><b ${order2Style(order)}>${order}</b></td><td>${pimCount[order]}</td><td>${pimHitCount[order] || 0}</td></tr>`;
+        });
+        html += `</table></li>\n</ul>\n<hr>\n`;
+
+        // DL → UL analysis
+        html += `<h3>${t.report.aggressorAnalysis} (${t.report.orders}: ${[...selectedOrders].join(', ')})</h3>\n<ul>\n`;
+        sortMap(dlImpactMap).forEach((ulMapEntry, dlId) => {
+          const dl = dlMap.get(dlId);
+          // summary for this DL carrier
+          let summary = [];
+          ulMapEntry.forEach((pims, ulId) => {
+            pims.forEach(pim => {
+              summary.push(pim);
+            });
+          });
+          summary = sortPims(summary, dl.f0, false);
+          html += `<li><details><summary><b style="color:${dlColor}">${t.report.dlCarrier} #${dl.id}</b> • ${formatCarrier(dl)} ${pimsSummary(summary)}</summary>\n<ul>\n`;
+          html += `    <li><details><summary><b style="color:var(--muted)">${t.report.summaryDl}</b></summary>`;
+          html += pimsToHtml(summary);
+          html += `</details></li>\n`;
+
+          sortMap(ulMapEntry).forEach((pims, ulId) => {
+            const ul = ulMap.get(ulId);
+            summary = sortPims(pims, ul.f0);
+            html += `    <li><details><summary><b style="color:${ulColor}">${t.report.affectUl} #${ul.id}</b> • ${formatCarrier(ul)} ${pimsSummary(summary)}</summary>\n`;
+            html += pimsToHtml(summary);
+            html += `\n</details></li>`;
+          });
+          html += `\n</ul></details></li>`;
+        });
+        html += `\n</ul><hr>\n`;
+
+        // UL ← DL analysis
+        html += `<h3>${t.report.victimAnalysis} (${t.report.orders}: ${[...selectedOrders].join(', ')})</h3>\n<ul>\n`;
+        sortMap(ulImpactMap).forEach((dlMapEntry, ulId) => {
+          const ul = ulMap.get(ulId);
+          // summary for this UL carrier
+          let summary = [];
+          dlMapEntry.forEach((pims, ulId) => {
+            pims.forEach(pim => {
+              summary.push(pim);
+            });
+          });
+          summary = sortPims(summary, ul.f0);
+
+          html += `<li><details><summary><b style="color:${ulColor}">${t.report.ulCarrier} #${ul.id}</b> • ${formatCarrier(ul)} ${pimsSummary(summary)}</summary>\n<ul>\n`;
+          html += `    <li><details><summary><b style="color:var(--muted)">${t.report.summaryUl}</b></summary>`;
+          html += pimsToHtml(summary);
+          html += `</details></li>\n`;
+
+          sortMap(dlMapEntry).forEach((pims, dlId) => {
+            const dl = dlMap.get(dlId);
+            summary = sortPims(pims, ul.f0);
+            html += `    <li><details><summary><b style="color:${dlColor}">${t.report.impactedDl} #${dl.id}</b> • ${formatCarrier(dl)} ${pimsSummary(summary)}</summary>\n`;
+            html += pimsToHtml(summary);
+            html += `\n</details></li>`;
+          });
+          html += `\n</ul></details></li>`;
+        });
+        html += `\n</ul><hr>\n`;
+      }
+
+      $("#modalContent").innerHTML = html;
+    }
+
+    /* ---------- Default draw ---------- */
+    function defaultDraw() {
+      // Load carriers from URL hash if present (injected by backend via build_visualizer_url)
+      // Hash format: #data=<url-encoded-json>
+      const hash = window.location.hash;
+      if (hash && hash.startsWith('#data=')) {
+        try {
+          const json = decodeURIComponent(hash.slice(6));
+          const injected = JSON.parse(json);
+          if (Array.isArray(injected) && injected.length > 0) {
+            injected.forEach(c => {
+              carriers.push({ id: uniqId(), type: c.type || 'DL', name: c.name || '', f0: c.f0, bw: c.bw, visible: true });
+            });
+            altTitle = "PIM Visualizer";
+            selectedOrders = new Set([3, 5]);
+            const allF = carriers.flatMap(c => [c.f0 - c.bw / 2, c.f0 + c.bw / 2]);
+            const span = Math.max(...allF) - Math.min(...allF);
+            rangeLeft  = Math.min(...allF) - span * 0.5;
+            rangeRight = Math.max(...allF) + span * 0.5;
+            LANG = "en";
+            return;
+          }
+        } catch (e) { /* fall through to default */ }
+      }
+
+      // some examples:
+      altTitle = "PIM Visualizer Demo";
+      carriers.push({ id: uniqId(), type: "UL", name: "BandIII-nrFdd200", f0: 1727000, bw: 20000, visible: true });
+      carriers.push({ id: uniqId(), type: "DL", name: "BandIII-nrFdd200", f0: 1822000, bw: 20000, visible: true });
+      carriers.push({ id: uniqId(), type: "UL", name: "BandIII-nrFdd100", f0: 1742000, bw: 10000, visible: true });
+      carriers.push({ id: uniqId(), type: "DL", name: "BandIII-nrFdd100", f0: 1837000, bw: 10000, visible: true });
+      carriers.push({ id: uniqId(), type: "UL", name: "BandIII-nrFdd200", f0: 1775000, bw: 20000, visible: true });
+      carriers.push({ id: uniqId(), type: "DL", name: "BandIII-nrFdd200", f0: 1870000, bw: 20000, visible: true });
+
+      // {fill with carriers info}
+
+      selectedOrders = new Set([3, 5]); // default orders
+      rangeLeft = 400000, rangeRight = 4000000; // default analysis range in kHz
+      LANG = "en"; // default language, "en" or "zh"
+    }
+
+    function init() {
+      emojiFavicon('📊');
+      defaultDraw();
+      applyLang();
+      renderCards();
+      _cachePIM = computePIM();
+      drawLegend();
+      fitViewToContent();
+      resizeCanvas();
+    }
+
+    init();
+  </script>
+
+
+</body></html>

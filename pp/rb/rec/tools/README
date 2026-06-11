@@ -1,0 +1,13 @@
+1. What this tools used for?
+  These tools are used to parser the record pcapng files
+  To counter the ebcom pakets and compare the recored file with the original file
+
+2. How to use these tools?
+  for example for the compare tool:
+  First, compile the source file:
+      gcc -o ppcompare pcapng_compare.c
+  Then, compare the files: assume that the original file is ori.pcapng and the recorded
+  file is rec.pcapng:
+      ./ppcaompare ori.pcapng rec.pcapng
+
+

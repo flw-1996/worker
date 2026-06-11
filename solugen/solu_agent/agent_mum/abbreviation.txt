@@ -1,0 +1,115 @@
+RRC: Radio Resource Ctrl
+LIHI: License Handler Interface
+BIRP: Baseband Interconnect Reference Point
+ARP: antenna reference point, where they transmit and receive radio signals
+SCH: Sector and Carrier Group handling
+COAM: CAT OAM
+HWM: HW Management
+APC: Alarm Power Climate
+ASC: Antenna System Control
+IPT: Internal Packet Transport
+RIC: Radio InterConnect
+CRA: Cell Resource Administrator
+RAT: Radio Access Technology
+LRAT: LTE Radio access technology
+BSH: Block Service Handlers
+BSSH: Block Sub-Service Handlers
+BSG: Block service Groups
+DID: Domain Information Data
+AID: Admin Information Data
+BSB: Block Service Brokers
+DCI: Data Context Interaction
+BS: Block Service
+BSB: Block Service Broker
+MSR: Multi Standard RBS
+NPA: Network Performance Analyzer
+SAD: System Architecture & Node Control Description
+CGAI: CarrierGroupAdministrationInterface
+CGCI: CarrierGroupControllInterface
+CGQI: CarrierGroupQueryInterface
+BRSCI: BasebandResourceSetControllInterface
+BCLI: BasebandCommercialLimitsInterface
+RGW: Radio Gateway
+BFF: Beam Forming Function
+L1F: Layer1 Function
+AAS: Advanced Antenna Systems
+ORAN: Open Radio Access Network
+O-RU: Open Radio Unit
+NDS: Network Design Specification
+CAT: Common Architecture Tier
+IEMLI: Internal Ethernet ME Link Interface
+IEPCSI: Internal Ethernet Port Configuration and Status Interface
+IELL: Internal Ethernet Link Layer
+IPT: Internal Packet Transport
+SID: System Interface Description
+ME: Managed Element
+MPID: Module Process Identifier
+PID: Process Identifier
+BDO: Baseband Domain Object
+CM: Capacity Module
+ACL: Access Control List
+BPU: Baseband Processing Unit
+CBM: CPP Basic Module
+CBS: Committed Burst Size
+CIR: Committed Informational Rate
+COLI: Command Line Interface
+CPM: Central Processing Module
+CPRI: Common Public Radio Interface
+CRC: Cyclic Redundancy Check
+CS: Control System
+CTI: Central Topology Interface
+DOS: Denial Of Service
+DPU: Digital Processing Unit
+EBCOM: Ericsson Baseband Communication
+eCPRI: evolved Common Public Radio Interface
+EMI: Endpoint Manager Interface
+eRAN: Elastic RAN(Radio Access Network)
+eRIC: Ethernet Based Radio Interconnect
+ERICI: Ethernet Radio Interface Control Interface
+EPDI: Ethernet Path Discovery Interface
+ESAI: Ethernet Switch Access Interface
+FCS: Frame Check Sequence
+HAL: Hardware Abstraction Level
+HALI: Hardware Abstraction Level Interface
+HQP: High Queue Pre-empt
+IDL: Inter DU Link
+IEDI: Internal Ethernet Discovery Interface
+IELL: Internal Ethernet Link Layer
+IEMACI: Internal Ethernet Media Access Configuration Interface
+IEMLI: Internal Ethernet ME Link Interface
+IEMSI: Internal Ethernet MACsec Interface
+IENTI: Internal Ethernet Node Topology Interface
+IEPHI: Internal Ethernet Packet Handler Interface
+IEPCSI: Internal Ethernet Port Configuration and Status Interface
+IESPI: Internal Ethernet Slow Protocol Interface
+IML: Inter ME Link
+IPT: Internal Packet Transport
+IXRH: IE Switch Handler
+L1CB: Level 1 Control Bus
+L2-SAP: Layer 2 Service Access Point
+LCEP: Logical Connection End Point
+LMSC: Local MACsec Controller
+LMSC PM: Local MACsec Controller Port Manager
+MACI: Media Access Configuration Interface
+MACsec: Media Access Control security
+ME: Managed Element
+MIB: Main Interface Board
+MKA: MACsec Key Agreement protocol
+MTI: MAC Table Interface
+MTU: Maximum Transmission Unit
+NPU: Network Processing Unit
+OFH: Open Front Haul
+O-RAN: Open Radio Access Network
+OSSP: Organization Specific Slow Protocol
+PCEP: Physical Connection End Point
+PCEPI: Physical Connection End Point Interface
+PCX: PC Switch
+PDU: Packet Data Unit
+RTT: Round Trip Time
+SDU: Service Data Unit
+SFP: Small Form-factor Pluggable
+SSI: Simple Services Interface
+STAMP: Simple Trust Anchor Management Protocol
+TMMI: Topology and Meta-MAC Interface
+WRR: Weighted Round Robin
+xRAN: extensible Radio Access Network
